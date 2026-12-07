@@ -1,0 +1,25 @@
+# Environment files
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Next.js
+.next/
+out/
+build/
+
+# Logs
+*.log
+
+# OS files
+.DS_Store
+# Nested Git repository
+client/.git/
+# Local password reset script
+server/resetStudentPassword.js

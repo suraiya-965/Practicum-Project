@@ -3,7 +3,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
 
 const lessons = [
@@ -21,6 +21,27 @@ const lessons = [
 
 export default function LessonsPage() {
   const [profileOpen, setProfileOpen] = useState(false);
+  const [selectedLesson, setSelectedLesson] = useState(1);
+  const [quizUnlocked, setQuizUnlocked] = useState(false);
+
+  // Check Day 10 completion
+  useEffect(() => {
+    const checkQuizUnlock = () => {
+      const completed = localStorage.getItem(
+        "lesson1-day10-completed"
+      );
+
+      setQuizUnlocked(completed === "true");
+    };
+
+    checkQuizUnlock();
+
+    window.addEventListener("storage", checkQuizUnlock);
+
+    return () => {
+      window.removeEventListener("storage", checkQuizUnlock);
+    };
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -28,7 +49,8 @@ export default function LessonsPage() {
     window.location.href = "/";
   };
 
-  const selectedLesson = lessons[0];
+  const currentLesson =
+    lessons.find((lesson) => lesson.id === selectedLesson) || lessons[0];
 
   return (
     <main className="min-h-screen bg-white text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-white">
@@ -135,6 +157,7 @@ export default function LessonsPage() {
             <h1 className="text-3xl font-extrabold text-[#10234d] dark:text-white">
               Lessons
             </h1>
+
             <p className="mt-1 text-sm text-slate-600 dark:text-slate-400 sm:text-base">
               A structured 10-lesson vocabulary curriculum with 1,000 essential words.
             </p>
@@ -199,15 +222,17 @@ export default function LessonsPage() {
 
             <div className="space-y-2">
               {lessons.map((lesson) => {
-                const isUnlocked = lesson.id === 1;
+                const isSelected = selectedLesson === lesson.id;
 
                 return (
-                  <div
+                  <button
+                    type="button"
                     key={lesson.id}
-                    className={`flex items-center justify-between gap-2 rounded-xl border-l-4 p-3 ${
-                      isUnlocked
+                    onClick={() => setSelectedLesson(lesson.id)}
+                    className={`flex w-full items-center justify-between gap-2 rounded-xl border-l-4 p-3 text-left transition ${
+                      isSelected
                         ? "border-blue-600 bg-blue-50 dark:bg-slate-800"
-                        : "border-transparent bg-slate-50 dark:bg-slate-950"
+                        : "border-transparent bg-slate-50 hover:bg-blue-50 dark:bg-slate-950 dark:hover:bg-slate-800"
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-3">
@@ -225,16 +250,10 @@ export default function LessonsPage() {
                       </div>
                     </div>
 
-                    <span
-                      className={`shrink-0 rounded-full px-2.5 py-1 text-[10px] font-bold ${
-                        isUnlocked
-                          ? "bg-green-100 text-green-700 dark:bg-green-950 dark:text-green-400"
-                          : "bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
-                      }`}
-                    >
-                      {isUnlocked ? "✓ Unlocked" : "🔒 Locked"}
+                    <span className="shrink-0 rounded-full bg-green-100 px-2.5 py-1 text-[10px] font-bold text-green-700 dark:bg-green-950 dark:text-green-400">
+                      ✓ Available
                     </span>
-                  </div>
+                  </button>
                 );
               })}
             </div>
@@ -251,22 +270,22 @@ export default function LessonsPage() {
 
                 <div>
                   <p className="font-bold text-blue-600 dark:text-blue-400">
-                    Lesson {selectedLesson.id} — {selectedLesson.level}
+                    Lesson {currentLesson.id} — {currentLesson.level}
                   </p>
 
                   <h2 className="mt-1 text-2xl font-extrabold text-[#10234d] dark:text-white">
-                    {selectedLesson.title}
+                    {currentLesson.title}
                   </h2>
 
                   <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
-                    Words {selectedLesson.range} &nbsp; • &nbsp;
+                    Words {currentLesson.range} &nbsp; • &nbsp;
                     10 Days &nbsp; • &nbsp; 100 Words
                   </p>
                 </div>
               </div>
 
               <span className="w-fit rounded-full bg-green-100 px-4 py-2 text-xs font-bold text-green-700 dark:bg-green-950 dark:text-green-400">
-                ✓ Unlocked
+                ✓ Available
               </span>
             </div>
 
@@ -275,7 +294,7 @@ export default function LessonsPage() {
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-extrabold">Your Progress</h3>
                 <p className="font-bold text-green-700 dark:text-green-400">
-                  0 / 100 Words
+                  Track your progress in each Day
                 </p>
               </div>
 
@@ -292,54 +311,38 @@ export default function LessonsPage() {
             <div className="mb-8">
               <h3 className="mb-4 flex items-center gap-3 text-lg font-extrabold">
                 <span className="text-2xl text-blue-600">▦</span>
-                Days in Lesson 1
+                Days in Lesson {currentLesson.id}
               </h3>
 
               <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-5">
 
                 {Array.from({ length: 10 }, (_, index) => {
                   const day = index + 1;
-                  const isUnlocked = day === 1;
 
                   return (
                     <div
                       key={day}
-                      className={`rounded-2xl border p-4 transition ${
-                        isUnlocked
-                          ? "border-blue-500 bg-blue-50/70 shadow-sm dark:bg-slate-800"
-                          : "border-slate-200 bg-slate-50 dark:border-slate-700 dark:bg-slate-950"
-                      }`}
+                      className="rounded-2xl border border-blue-200 bg-blue-50/70 p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-slate-700 dark:bg-slate-800"
                     >
                       <div className="mb-4 flex items-center justify-between">
                         <h4 className="font-extrabold">Day {day}</h4>
-
-                        <span className="text-lg">
-                          {isUnlocked ? "▶️" : "🔒"}
-                        </span>
+                        <span className="text-lg">▶️</span>
                       </div>
 
-                      <span
-                        className={`inline-block rounded-full px-3 py-1 text-xs font-bold ${
-                          isUnlocked
-                            ? "bg-blue-100 text-blue-700 dark:bg-blue-950 dark:text-blue-300"
-                            : "bg-slate-200 text-slate-600 dark:bg-slate-800 dark:text-slate-400"
-                        }`}
-                      >
-                        {isUnlocked ? "Available" : "Locked"}
+                      <span className="inline-block rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                        Available
                       </span>
 
                       <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
                         10 Words
                       </p>
 
-                      {isUnlocked && (
-                        <Link
-                          href="/lessons/day/1"
-                          className="mt-3 inline-block text-sm font-bold text-blue-600 hover:underline dark:text-blue-400"
-                        >
-                          Start Learning →
-                        </Link>
-                      )}
+                      <Link
+                        href={`/lessons/day/${day}`}
+                        className="mt-3 inline-block text-sm font-bold text-blue-600 hover:underline dark:text-blue-400"
+                      >
+                        Start Learning →
+                      </Link>
                     </div>
                   );
                 })}
@@ -359,7 +362,7 @@ export default function LessonsPage() {
                   </h3>
 
                   <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                    Complete all 10 days to unlock the 20-question review quiz.
+                    Complete Day 10 to unlock the 20-question review quiz.
                   </p>
 
                   <p className="mt-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
@@ -368,9 +371,18 @@ export default function LessonsPage() {
                 </div>
               </div>
 
-              <span className="w-fit shrink-0 rounded-full bg-orange-100 px-4 py-2 text-sm font-bold text-orange-700 dark:bg-orange-900 dark:text-orange-300">
-                🔒 Locked
-              </span>
+              {quizUnlocked ? (
+                <Link
+                  href="/quizzes"
+                  className="w-fit shrink-0 rounded-full bg-green-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-green-700"
+                >
+                  ✓ Start 20-Question Quiz
+                </Link>
+              ) : (
+                <span className="w-fit shrink-0 rounded-full bg-orange-100 px-4 py-2 text-sm font-bold text-orange-700 dark:bg-orange-900 dark:text-orange-300">
+                  🔒 Locked
+                </span>
+              )}
 
             </div>
 

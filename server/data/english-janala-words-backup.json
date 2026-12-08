@@ -1,0 +1,426 @@
+[
+    {
+        "value":  [
+                      {
+                          "wordNumber":  1,
+                          "lessonNumber":  1,
+                          "dayNumber":  1,
+                          "word":  "Abandon",
+                          "banglaMeaning":  "à¦ªà¦°à¦¿à¦¤à§à¦¯à¦¾à¦— à¦•à¦°à¦¾",
+                          "englishMeaning":  "To leave someone or something behind.",
+                          "pronunciation":  "/É™ËˆbÃ¦ndÉ™n/",
+                          "partOfSpeech":  "Verb",
+                          "exampleSentence":  "He had to abandon his plan.",
+                          "exampleTranslation":  "à¦¤à¦¾à¦•à§‡ à¦¤à¦¾à¦° à¦ªà¦°à¦¿à¦•à¦²à§à¦ªà¦¨à¦¾ à¦›à§‡à§œà§‡ à¦¦à¦¿à¦¤à§‡ à¦¹à§Ÿà§‡à¦›à¦¿à¦²à¥¤",
+                          "mnemonic":  "Abandon means to leave something behind.",
+                          "synonyms":  [
+                                           "Leave",
+                                           "Desert"
+                                       ],
+                          "antonyms":  [
+                                           "Keep",
+                                           "Retain"
+                                       ]
+                      },
+                      {
+                          "wordNumber":  2,
+                          "lessonNumber":  1,
+                          "dayNumber":  1,
+                          "word":  "Ability",
+                          "banglaMeaning":  "à¦¸à¦•à§à¦·à¦®à¦¤à¦¾",
+                          "englishMeaning":  "The power or skill to do something.",
+                          "pronunciation":  "/É™ËˆbÉªlÉ™ti/",
+                          "partOfSpeech":  "Noun",
+                          "exampleSentence":  "She has the ability to solve problems.",
+                          "exampleTranslation":  "à¦¤à¦¾à¦° à¦¸à¦®à¦¸à§à¦¯à¦¾ à¦¸à¦®à¦¾à¦§à¦¾à¦¨à§‡à¦° à¦¸à¦•à§à¦·à¦®à¦¤à¦¾ à¦†à¦›à§‡à¥¤",
+                          "mnemonic":  "Ability means having the skill to do something.",
+                          "synonyms":  [
+                                           "Skill",
+                                           "Capability"
+                                       ],
+                          "antonyms":  [
+                                           "Inability",
+                                           "Weakness"
+                                       ]
+                      },
+                      {
+                          "wordNumber":  3,
+                          "lessonNumber":  1,
+                          "dayNumber":  1,
+                          "word":  "Accept",
+                          "banglaMeaning":  "à¦—à§à¦°à¦¹à¦£ à¦•à¦°à¦¾",
+                          "englishMeaning":  "To agree to receive something.",
+                          "pronunciation":  "/É™kËˆsept/",
+                          "partOfSpeech":  "Verb",
+                          "exampleSentence":  "She accepted the invitation.",
+                          "exampleTranslation":  "à¦¸à§‡ à¦†à¦®à¦¨à§à¦¤à§à¦°à¦£à¦Ÿà¦¿ à¦—à§à¦°à¦¹à¦£ à¦•à¦°à§‡à¦›à¦¿à¦²à¥¤",
+                          "mnemonic":  "Accept means to say yes to something.",
+                          "synonyms":  [
+                                           "Receive",
+                                           "Approve"
+                                       ],
+                          "antonyms":  [
+                                           "Reject",
+                                           "Refuse"
+                                       ]
+                      },
+                      {
+                          "wordNumber":  4,
+                          "lessonNumber":  1,
+                          "dayNumber":  1,
+                          "word":  "Achieve",
+                          "banglaMeaning":  "à¦…à¦°à§à¦œà¦¨ à¦•à¦°à¦¾",
+                          "englishMeaning":  "To successfully reach a goal.",
+                          "pronunciation":  "/É™ËˆtÊƒiËv/",
+                          "partOfSpeech":  "Verb",
+                          "exampleSentence":  "You can achieve your goals through hard work.",
+                          "exampleTranslation":  "à¦•à¦ à§‹à¦° à¦ªà¦°à¦¿à¦¶à§à¦°à¦®à§‡à¦° à¦®à¦¾à¦§à§à¦¯à¦®à§‡ à¦¤à§à¦®à¦¿ à¦¤à§‹à¦®à¦¾à¦° à¦²à¦•à§à¦·à§à¦¯ à¦…à¦°à§à¦œà¦¨ à¦•à¦°à¦¤à§‡ à¦ªà¦¾à¦°à§‹à¥¤",
+                          "mnemonic":  "Achieve means to reach a goal.",
+                          "synonyms":  [
+                                           "Accomplish",
+                                           "Attain"
+                                       ],
+                          "antonyms":  [
+                                           "Fail",
+                                           "Lose"
+                                       ]
+                      },
+                      {
+                          "wordNumber":  5,
+                          "lessonNumber":  1,
+                          "dayNumber":  1,
+                          "word":  "Active",
+                          "banglaMeaning":  "à¦¸à¦•à§à¦°à¦¿à¦¯à¦¼",
+                          "englishMeaning":  "Doing things regularly or being energetic.",
+                          "pronunciation":  "/ËˆÃ¦ktÉªv/",
+                          "partOfSpeech":  "Adjective",
+                          "exampleSentence":  "He is an active member of the club.",
+                          "exampleTranslation":  "à¦¸à§‡ à¦•à§à¦²à¦¾à¦¬à§‡à¦° à¦à¦•à¦œà¦¨ à¦¸à¦•à§à¦°à¦¿à¦¯à¦¼ à¦¸à¦¦à¦¸à§à¦¯à¥¤",
+                          "mnemonic":  "Active means doing something, not sitting idle.",
+                          "synonyms":  [
+                                           "Energetic",
+                                           "Dynamic"
+                                       ],
+                          "antonyms":  [
+                                           "Inactive",
+                                           "Passive"
+                                       ]
+                      },
+                      {
+                          "wordNumber":  6,
+                          "lessonNumber":  1,
+                          "dayNumber":  1,
+                          "word":  "Advice",
+                          "banglaMeaning":  "à¦ªà¦°à¦¾à¦®à¦°à§à¦¶",
+                          "englishMeaning":  "A suggestion about what someone should do.",
+                          "pronunciation":  "/É™dËˆvaÉªs/",
+                          "partOfSpeech":  "Noun",
+                          "exampleSentence":  "My teacher gave me useful advice.",
+                          "exampleTranslation":  "à¦†à¦®à¦¾à¦° à¦¶à¦¿à¦•à§à¦·à¦• à¦†à¦®à¦¾à¦•à§‡ à¦‰à¦ªà¦•à¦¾à¦°à§€ à¦ªà¦°à¦¾à¦®à¦°à§à¦¶ à¦¦à¦¿à¦¯à¦¼à§‡à¦›à§‡à¦¨à¥¤",
+                          "mnemonic":  "Advice is a helpful suggestion.",
+                          "synonyms":  [
+                                           "Guidance",
+                                           "Suggestion"
+                                       ],
+                          "antonyms":  [
+
+                                       ]
+                      },
+                      {
+                          "wordNumber":  7,
+                          "lessonNumber":  1,
+                          "dayNumber":  1,
+                          "word":  "Afraid",
+                          "banglaMeaning":  "à¦­à§€à¦¤",
+                          "englishMeaning":  "Feeling fear or worry.",
+                          "pronunciation":  "/É™ËˆfreÉªd/",
+                          "partOfSpeech":  "Adjective",
+                          "exampleSentence":  "The child is afraid of the dark.",
+                          "exampleTranslation":  "à¦¶à¦¿à¦¶à§à¦Ÿà¦¿ à¦…à¦¨à§à¦§à¦•à¦¾à¦°à¦•à§‡ à¦­à¦¯à¦¼ à¦ªà¦¾à¦¯à¦¼à¥¤",
+                          "mnemonic":  "Afraid means feeling scared.",
+                          "synonyms":  [
+                                           "Scared",
+                                           "Frightened"
+                                       ],
+                          "antonyms":  [
+                                           "Brave",
+                                           "Fearless"
+                                       ]
+                      },
+                      {
+                          "wordNumber":  8,
+                          "lessonNumber":  1,
+                          "dayNumber":  1,
+                          "word":  "Agree",
+                          "banglaMeaning":  "à¦à¦•à¦®à¦¤ à¦¹à¦“à¦¯à¦¼à¦¾",
+                          "englishMeaning":  "To have the same opinion as someone.",
+                          "pronunciation":  "/É™ËˆÉ¡riË/",
+                          "partOfSpeech":  "Verb",
+                          "exampleSentence":  "I agree with your opinion.",
+                          "exampleTranslation":  "à¦†à¦®à¦¿ à¦¤à§‹à¦®à¦¾à¦° à¦®à¦¤à¦¾à¦®à¦¤à§‡à¦° à¦¸à¦™à§à¦—à§‡ à¦à¦•à¦®à¦¤à¥¤",
+                          "mnemonic":  "Agree means to share the same opinion.",
+                          "synonyms":  [
+                                           "Accept",
+                                           "Consent"
+                                       ],
+                          "antonyms":  [
+                                           "Disagree",
+                                           "Object"
+                                       ]
+                      },
+                      {
+                          "wordNumber":  9,
+                          "lessonNumber":  1,
+                          "dayNumber":  1,
+                          "word":  "Allow",
+                          "banglaMeaning":  "à¦…à¦¨à§à¦®à¦¤à¦¿ à¦¦à§‡à¦“à¦¯à¦¼à¦¾",
+                          "englishMeaning":  "To let someone do something.",
+                          "pronunciation":  "/É™ËˆlaÊŠ/",
+                          "partOfSpeech":  "Verb",
+                          "exampleSentence":  "My parents allow me to travel.",
+                          "exampleTranslation":  "à¦†à¦®à¦¾à¦° à¦¬à¦¾à¦¬à¦¾-à¦®à¦¾ à¦†à¦®à¦¾à¦•à§‡ à¦­à§à¦°à¦®à¦£à§‡à¦° à¦…à¦¨à§à¦®à¦¤à¦¿ à¦¦à§‡à¦¨à¥¤",
+                          "mnemonic":  "Allow means to give permission.",
+                          "synonyms":  [
+                                           "Permit",
+                                           "Let"
+                                       ],
+                          "antonyms":  [
+                                           "Forbid",
+                                           "Prohibit"
+                                       ]
+                      },
+                      {
+                          "wordNumber":  10,
+                          "lessonNumber":  1,
+                          "dayNumber":  1,
+                          "word":  "Amazing",
+                          "banglaMeaning":  "à¦¬à¦¿à¦¸à§à¦®à¦¯à¦¼à¦•à¦°",
+                          "englishMeaning":  "Causing great surprise or admiration.",
+                          "pronunciation":  "/É™ËˆmeÉªzÉªÅ‹/",
+                          "partOfSpeech":  "Adjective",
+                          "exampleSentence":  "She gave an amazing performance.",
+                          "exampleTranslation":  "à¦¸à§‡ à¦à¦•à¦Ÿà¦¿ à¦…à¦¸à¦¾à¦§à¦¾à¦°à¦£ à¦ªà¦°à¦¿à¦¬à§‡à¦¶à¦¨à¦¾ à¦‰à¦ªà¦¹à¦¾à¦° à¦¦à¦¿à¦¯à¦¼à§‡à¦›à§‡à¥¤",
+                          "mnemonic":  "Amazing means extremely impressive.",
+                          "synonyms":  [
+                                           "Wonderful",
+                                           "Incredible"
+                                       ],
+                          "antonyms":  [
+                                           "Ordinary",
+                                           "Unimpressive"
+                                       ]
+                      }
+                  ],
+        "Count":  10
+    },
+    {
+        "word":  "Borrow",
+        "lessonNumber":  1,
+        "exampleTranslation":  "আমি কি তোমার কলমটি ধার নিতে পারি?",
+        "englishMeaning":  "To take something from someone with the intention of returning it.",
+        "wordNumber":  11,
+        "synonyms":  [
+                         "Take",
+                         "Use temporarily"
+                     ],
+        "banglaMeaning":  "ধার নেওয়া",
+        "pronunciation":  "/ˈbɒrəʊ/",
+        "exampleSentence":  "Can I borrow your pen?",
+        "dayNumber":  2,
+        "mnemonic":  "Borrow means taking something temporarily and returning it later.",
+        "antonyms":  [
+                         "Lend",
+                         "Give"
+                     ],
+        "partOfSpeech":  "Verb"
+    },
+    {
+        "word":  "Carry",
+        "lessonNumber":  1,
+        "exampleTranslation":  "সে স্কুলে একটি ব্যাগ নিয়ে যায়।",
+        "englishMeaning":  "To hold something and take it from one place to another.",
+        "wordNumber":  12,
+        "synonyms":  [
+                         "Transport",
+                         "Bring"
+                     ],
+        "banglaMeaning":  "বহন করা",
+        "pronunciation":  "/ˈkæri/",
+        "exampleSentence":  "She carries a bag to school.",
+        "dayNumber":  2,
+        "mnemonic":  "Carry means to take something with you.",
+        "antonyms":  [
+                         "Drop",
+                         "Leave"
+                     ],
+        "partOfSpeech":  "Verb"
+    },
+    {
+        "word":  "Decide",
+        "lessonNumber":  1,
+        "exampleTranslation":  "আমি ইংরেজি পড়ার সিদ্ধান্ত নিয়েছি।",
+        "englishMeaning":  "To choose something after thinking about it.",
+        "wordNumber":  13,
+        "synonyms":  [
+                         "Choose",
+                         "Determine"
+                     ],
+        "banglaMeaning":  "সিদ্ধান্ত নেওয়া",
+        "pronunciation":  "/dɪˈsaɪd/",
+        "exampleSentence":  "I decided to study English.",
+        "dayNumber":  2,
+        "mnemonic":  "Decide means to make a choice.",
+        "antonyms":  [
+                         "Hesitate",
+                         "Waver"
+                     ],
+        "partOfSpeech":  "Verb"
+    },
+    {
+        "word":  "Enjoy",
+        "lessonNumber":  1,
+        "exampleTranslation":  "আমরা গান শুনতে উপভোগ করি।",
+        "englishMeaning":  "To get pleasure or satisfaction from something.",
+        "wordNumber":  14,
+        "synonyms":  [
+                         "Like",
+                         "Appreciate"
+                     ],
+        "banglaMeaning":  "উপভোগ করা",
+        "pronunciation":  "/ɪnˈdʒɔɪ/",
+        "exampleSentence":  "We enjoy listening to music.",
+        "dayNumber":  2,
+        "mnemonic":  "Enjoy means to have pleasure from an activity.",
+        "antonyms":  [
+                         "Dislike",
+                         "Hate"
+                     ],
+        "partOfSpeech":  "Verb"
+    },
+    {
+        "word":  "Forget",
+        "lessonNumber":  1,
+        "exampleTranslation":  "তোমার বাড়ির কাজ ভুলে যেও না।",
+        "englishMeaning":  "To fail to remember something.",
+        "wordNumber":  15,
+        "synonyms":  [
+                         "Overlook",
+                         "Fail to remember"
+                     ],
+        "banglaMeaning":  "ভুলে যাওয়া",
+        "pronunciation":  "/fəˈɡet/",
+        "exampleSentence":  "Do not forget your homework.",
+        "dayNumber":  2,
+        "mnemonic":  "Forget means something slips from your memory.",
+        "antonyms":  [
+                         "Remember",
+                         "Recall"
+                     ],
+        "partOfSpeech":  "Verb"
+    },
+    {
+        "word":  "Happen",
+        "lessonNumber":  1,
+        "exampleTranslation":  "দুর্ঘটনা যেকোনো সময় ঘটতে পারে।",
+        "englishMeaning":  "To take place or occur.",
+        "wordNumber":  16,
+        "synonyms":  [
+                         "Occur",
+                         "Take place"
+                     ],
+        "banglaMeaning":  "ঘটা",
+        "pronunciation":  "/ˈhæpən/",
+        "exampleSentence":  "Accidents can happen anytime.",
+        "dayNumber":  2,
+        "mnemonic":  "Happen means something takes place.",
+        "antonyms":  [
+                         "Cease",
+                         "Stop"
+                     ],
+        "partOfSpeech":  "Verb"
+    },
+    {
+        "word":  "Invite",
+        "lessonNumber":  1,
+        "exampleTranslation":  "আমি আমার বন্ধুদের পার্টিতে আমন্ত্রণ জানাব।",
+        "englishMeaning":  "To ask someone to come to an event or place.",
+        "wordNumber":  17,
+        "synonyms":  [
+                         "Ask",
+                         "Welcome"
+                     ],
+        "banglaMeaning":  "আমন্ত্রণ জানানো",
+        "pronunciation":  "/ɪnˈvaɪt/",
+        "exampleSentence":  "I will invite my friends to the party.",
+        "dayNumber":  2,
+        "mnemonic":  "Invite means asking someone to join an event.",
+        "antonyms":  [
+                         "Exclude",
+                         "Dismiss"
+                     ],
+        "partOfSpeech":  "Verb"
+    },
+    {
+        "word":  "Join",
+        "lessonNumber":  1,
+        "exampleTranslation":  "সে ইংরেজি ক্লাবে যোগ দিতে চায়।",
+        "englishMeaning":  "To become a member of a group or take part in an activity.",
+        "wordNumber":  18,
+        "synonyms":  [
+                         "Participate",
+                         "Connect"
+                     ],
+        "banglaMeaning":  "যোগদান করা",
+        "pronunciation":  "/dʒɔɪn/",
+        "exampleSentence":  "She wants to join the English club.",
+        "dayNumber":  2,
+        "mnemonic":  "Join means becoming part of a group.",
+        "antonyms":  [
+                         "Separate",
+                         "Leave"
+                     ],
+        "partOfSpeech":  "Verb"
+    },
+    {
+        "word":  "Listen",
+        "lessonNumber":  1,
+        "exampleTranslation":  "দয়া করে তোমার শিক্ষকের কথা মনোযোগ দিয়ে শোনো।",
+        "englishMeaning":  "To pay attention to a sound or someone speaking.",
+        "wordNumber":  19,
+        "synonyms":  [
+                         "Hear",
+                         "Pay attention"
+                     ],
+        "banglaMeaning":  "মনোযোগ দিয়ে শোনা",
+        "pronunciation":  "/ˈlɪsən/",
+        "exampleSentence":  "Please listen to your teacher.",
+        "dayNumber":  2,
+        "mnemonic":  "Listen means hearing with attention.",
+        "antonyms":  [
+                         "Ignore",
+                         "Disregard"
+                     ],
+        "partOfSpeech":  "Verb"
+    },
+    {
+        "word":  "Move",
+        "lessonNumber":  1,
+        "exampleTranslation":  "দয়া করে চেয়ারটি জানালার কাছে সরাও।",
+        "englishMeaning":  "To change position or go from one place to another.",
+        "wordNumber":  20,
+        "synonyms":  [
+                         "Shift",
+                         "Relocate"
+                     ],
+        "banglaMeaning":  "নড়াচড়া করা; সরানো",
+        "pronunciation":  "/muːv/",
+        "exampleSentence":  "Please move the chair near the window.",
+        "dayNumber":  2,
+        "mnemonic":  "Move means changing position or location.",
+        "antonyms":  [
+                         "Stay",
+                         "Remain"
+                     ],
+        "partOfSpeech":  "Verb"
+    }
+]

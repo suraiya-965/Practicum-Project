@@ -1,0 +1,239 @@
+[
+  {
+    "_id": "6b180efdeb99a06f9fa063bb",
+    "word": "Abandon",
+    "dayNumber": 1,
+    "lessonNumber": 1,
+    "__v": 0,
+    "antonyms": [
+      "Keep",
+      "Retain"
+    ],
+    "banglaMeaning": "পরিত্যাগ করা",
+    "createdAt": "2026-12-08T14:06:53.005Z",
+    "englishMeaning": "To leave someone or something behind.",
+    "exampleSentence": "He had to abandon his plan.",
+    "exampleTranslation": "তাকে তার পরিকল্পনা ছেড়ে দিতে হয়েছিল।",
+    "mnemonic": "Abandon means to leave something behind.",
+    "partOfSpeech": "Verb",
+    "pronunciation": "/əˈbændən/",
+    "synonyms": [
+      "Leave",
+      "Desert"
+    ],
+    "updatedAt": "2026-12-08T14:06:53.005Z"
+  },
+  {
+    "_id": "6b180efdeb99a06f9fa063bc",
+    "lessonNumber": 1,
+    "dayNumber": 1,
+    "word": "Ability",
+    "__v": 0,
+    "antonyms": [
+      "Inability",
+      "Weakness"
+    ],
+    "banglaMeaning": "সক্ষমতা",
+    "createdAt": "2026-12-08T14:06:53.005Z",
+    "englishMeaning": "The power or skill to do something.",
+    "exampleSentence": "She has the ability to solve problems.",
+    "exampleTranslation": "তার সমস্যা সমাধানের সক্ষমতা আছে।",
+    "mnemonic": "Ability means having the skill to do something.",
+    "partOfSpeech": "Noun",
+    "pronunciation": "/əˈbɪləti/",
+    "synonyms": [
+      "Skill",
+      "Capability"
+    ],
+    "updatedAt": "2026-12-08T14:06:53.005Z"
+  },
+  {
+    "_id": "6b180efdeb99a06f9fa063bd",
+    "lessonNumber": 1,
+    "dayNumber": 1,
+    "word": "Accept",
+    "__v": 0,
+    "antonyms": [
+      "Reject",
+      "Refuse"
+    ],
+    "banglaMeaning": "গ্রহণ করা",
+    "createdAt": "2026-12-08T14:06:53.005Z",
+    "englishMeaning": "To agree to receive something.",
+    "exampleSentence": "She accepted the invitation.",
+    "exampleTranslation": "সে আমন্ত্রণটি গ্রহণ করেছিল।",
+    "mnemonic": "Accept means to say yes to something.",
+    "partOfSpeech": "Verb",
+    "pronunciation": "/əkˈsept/",
+    "synonyms": [
+      "Receive",
+      "Approve"
+    ],
+    "updatedAt": "2026-12-08T14:06:53.005Z"
+  },
+  {
+    "_id": "6b180efdeb99a06f9fa063be",
+    "lessonNumber": 1,
+    "dayNumber": 1,
+    "word": "Achieve",
+    "__v": 0,
+    "antonyms": [
+      "Fail",
+      "Lose"
+    ],
+    "banglaMeaning": "অর্জন করা",
+    "createdAt": "2026-12-08T14:06:53.005Z",
+    "englishMeaning": "To successfully reach a goal.",
+    "exampleSentence": "You can achieve your goals through hard work.",
+    "exampleTranslation": "কঠোর পরিশ্রমের মাধ্যমে তুমি তোমার লক্ষ্য অর্জন করতে পারো।",
+    "mnemonic": "Achieve means to reach a goal.",
+    "partOfSpeech": "Verb",
+    "pronunciation": "/əˈtʃiːv/",
+    "synonyms": [
+      "Accomplish",
+      "Attain"
+    ],
+    "updatedAt": "2026-12-08T14:06:53.005Z"
+  },
+  {
+    "_id": "6b180efdeb99a06f9fa063bf",
+    "lessonNumber": 1,
+    "dayNumber": 1,
+    "word": "Active",
+    "__v": 0,
+    "antonyms": [
+      "Inactive",
+      "Passive"
+    ],
+    "banglaMeaning": "সক্রিয়",
+    "createdAt": "2026-12-08T14:06:53.005Z",
+    "englishMeaning": "Doing things regularly or being energetic.",
+    "exampleSentence": "He is an active member of the club.",
+    "exampleTranslation": "সে ক্লাবের একজন সক্রিয় সদস্য।",
+    "mnemonic": "Active means doing something, not sitting idle.",
+    "partOfSpeech": "Adjective",
+    "pronunciation": "/ˈæktɪv/",
+    "synonyms": [
+      "Energetic",
+      "Dynamic"
+    ],
+    "updatedAt": "2026-12-08T14:06:53.005Z"
+  },
+  {
+    "_id": "6b180efdeb99a06f9fa063c0",
+    "lessonNumber": 1,
+    "dayNumber": 1,
+    "word": "Advice",
+    "__v": 0,
+    "antonyms": [],
+    "banglaMeaning": "পরামর্শ",
+    "createdAt": "2026-12-08T14:06:53.005Z",
+    "englishMeaning": "A suggestion about what someone should do.",
+    "exampleSentence": "My teacher gave me useful advice.",
+    "exampleTranslation": "আমার শিক্ষক আমাকে উপকারী পরামর্শ দিয়েছেন।",
+    "mnemonic": "Advice is a helpful suggestion.",
+    "partOfSpeech": "Noun",
+    "pronunciation": "/ədˈvaɪs/",
+    "synonyms": [
+      "Guidance",
+      "Suggestion"
+    ],
+    "updatedAt": "2026-12-08T14:06:53.005Z"
+  },
+  {
+    "_id": "6b180efdeb99a06f9fa063c1",
+    "lessonNumber": 1,
+    "dayNumber": 1,
+    "word": "Afraid",
+    "__v": 0,
+    "antonyms": [
+      "Brave",
+      "Fearless"
+    ],
+    "banglaMeaning": "ভীত",
+    "createdAt": "2026-12-08T14:06:53.005Z",
+    "englishMeaning": "Feeling fear or worry.",
+    "exampleSentence": "The child is afraid of the dark.",
+    "exampleTranslation": "শিশুটি অন্ধকারকে ভয় পায়।",
+    "mnemonic": "Afraid means feeling scared.",
+    "partOfSpeech": "Adjective",
+    "pronunciation": "/əˈfreɪd/",
+    "synonyms": [
+      "Scared",
+      "Frightened"
+    ],
+    "updatedAt": "2026-12-08T14:06:53.005Z"
+  },
+  {
+    "_id": "6b180efdeb99a06f9fa063c2",
+    "lessonNumber": 1,
+    "dayNumber": 1,
+    "word": "Agree",
+    "__v": 0,
+    "antonyms": [
+      "Disagree",
+      "Object"
+    ],
+    "banglaMeaning": "একমত হওয়া",
+    "createdAt": "2026-12-08T14:06:53.005Z",
+    "englishMeaning": "To have the same opinion as someone.",
+    "exampleSentence": "I agree with your opinion.",
+    "exampleTranslation": "আমি তোমার মতামতের সঙ্গে একমত।",
+    "mnemonic": "Agree means to share the same opinion.",
+    "partOfSpeech": "Verb",
+    "pronunciation": "/əˈɡriː/",
+    "synonyms": [
+      "Accept",
+      "Consent"
+    ],
+    "updatedAt": "2026-12-08T14:06:53.005Z"
+  },
+  {
+    "_id": "6b180efdeb99a06f9fa063c3",
+    "lessonNumber": 1,
+    "dayNumber": 1,
+    "word": "Allow",
+    "__v": 0,
+    "antonyms": [
+      "Forbid",
+      "Prohibit"
+    ],
+    "banglaMeaning": "অনুমতি দেওয়া",
+    "createdAt": "2026-12-08T14:06:53.005Z",
+    "englishMeaning": "To let someone do something.",
+    "exampleSentence": "My parents allow me to travel.",
+    "exampleTranslation": "আমার বাবা-মা আমাকে ভ্রমণের অনুমতি দেন।",
+    "mnemonic": "Allow means to give permission.",
+    "partOfSpeech": "Verb",
+    "pronunciation": "/əˈlaʊ/",
+    "synonyms": [
+      "Permit",
+      "Let"
+    ],
+    "updatedAt": "2026-12-08T14:06:53.005Z"
+  },
+  {
+    "_id": "6b180efdeb99a06f9fa063c4",
+    "lessonNumber": 1,
+    "dayNumber": 1,
+    "word": "Amazing",
+    "__v": 0,
+    "antonyms": [
+      "Ordinary",
+      "Unimpressive"
+    ],
+    "banglaMeaning": "বিস্ময়কর",
+    "createdAt": "2026-12-08T14:06:53.005Z",
+    "englishMeaning": "Causing great surprise or admiration.",
+    "exampleSentence": "She gave an amazing performance.",
+    "exampleTranslation": "সে একটি অসাধারণ পরিবেশনা উপহার দিয়েছে।",
+    "mnemonic": "Amazing means extremely impressive.",
+    "partOfSpeech": "Adjective",
+    "pronunciation": "/əˈmeɪzɪŋ/",
+    "synonyms": [
+      "Wonderful",
+      "Incredible"
+    ],
+    "updatedAt": "2026-12-08T14:06:53.005Z"
+  }
+]

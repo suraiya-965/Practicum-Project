@@ -1,7 +1,16 @@
+
 const mongoose = require("mongoose");
 
 const wordSchema = new mongoose.Schema(
   {
+    wordNumber: {
+      type: Number,
+      required: true,
+      min: 1,
+      max: 1000,
+    
+    },
+
     word: {
       type: String,
       required: true,
@@ -75,8 +84,8 @@ const wordSchema = new mongoose.Schema(
 );
 
 wordSchema.index(
-  { word: 1, lessonNumber: 1, dayNumber: 1 },
-  { unique: true }
+  { wordNumber: 1 },
+  { unique: true, sparse: true }
 );
 
 module.exports = mongoose.model("Word", wordSchema);

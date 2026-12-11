@@ -8,6 +8,15 @@ const connectDB = require("./config/db");
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const wordRoutes = require("./routes/wordRoutes");
+const quizRoutes = require("./routes/quizRoutes");
+
+console.log(
+  "QUIZ ROUTE DETAILS:",
+  quizRoutes.stack.map((layer) => ({
+    path: layer.route?.path,
+    methods: layer.route?.methods,
+  }))
+);
 
 const app = express();
 
@@ -24,6 +33,7 @@ app.get("/", (req, res) => {
 app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/words", wordRoutes);
+app.use("/api/quiz", quizRoutes);
 
 // Start Server
 const PORT = process.env.PORT || 5000;

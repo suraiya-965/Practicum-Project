@@ -2,7 +2,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams } from "next/navigation";
 
 interface Word {
@@ -23,7 +23,7 @@ interface Word {
 
 interface WordProgress {
   _id: string;
-  word: string;
+  word: string | { _id: string };
   status: "learned" | "weak" | "bookmarked";
   reviewCount: number;
 }
@@ -48,9 +48,21 @@ export default function DayPage() {
   const [actionError, setActionError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
+  // Day completion states
+  const [dayCompleted, setDayCompleted] = useState(false);
+  const [completingDay, setCompletingDay] = useState(false);
+  const [completionError, setCompletionError] = useState("");
+
+  // Prevent duplicate completion requests
+  const completionAttempted = useRef(false);
+
   // Load words and saved progress
   useEffect(() => {
-    if (!Number.isInteger(dayNumber) || dayNumber < 1 || dayNumber > 10) {
+    if (
+      !Number.isInteger(dayNumber) ||
+      dayNumber < 1 ||
+      dayNumber > 10
+    ) {
       setError("Invalid Day. Please select a day between 1 and 10.");
       setLoading(false);
       return;
@@ -58,6 +70,13 @@ export default function DayPage() {
 
     const fetchData = async () => {
       try {
+        setLoading(true);
+        setError("");
+        setActionError("");
+        setDayCompleted(false);
+        setCompletionError("");
+        completionAttempted.current = false;
+
         const response = await fetch(
           `${API_URL}/lesson/1/day/${dayNumber}`
         );
@@ -68,11 +87,17 @@ export default function DayPage() {
 
         const data = await response.json();
 
-        if (!Array.isArray(data.words)) {
+        const fetchedWords = Array.isArray(data)
+          ? data
+          : data.words;
+
+        if (!Array.isArray(fetchedWords)) {
           throw new Error("Invalid API response.");
         }
 
-        setWords(data.words);
+        setWords(fetchedWords);
+        setCurrentIndex(0);
+        setFlipped(false);
 
         const token = localStorage.getItem("token");
 
@@ -83,6 +108,7 @@ export default function DayPage() {
           return;
         }
 
+        // Fetch saved word and day progress
         const progressResponse = await fetch(
           `${API_URL}/progress/lesson/1/day/${dayNumber}`,
           {
@@ -98,7 +124,8 @@ export default function DayPage() {
             .catch(() => ({}));
 
           throw new Error(
-            errorData.message || "Unable to load saved progress."
+            errorData.message ||
+              "Unable to load saved progress."
           );
         }
 
@@ -108,12 +135,31 @@ export default function DayPage() {
           throw new Error("Invalid progress response.");
         }
 
+        // Restore saved day completion after refresh
+        const savedDayCompleted = Boolean(
+          progressData.isCompleted
+        );
+
+        setDayCompleted(savedDayCompleted);
+
+        // Prevent duplicate completion request
+        completionAttempted.current = savedDayCompleted;
+
+        // If already completed, show the last word
+        if (savedDayCompleted && fetchedWords.length > 0) {
+          setCurrentIndex(fetchedWords.length - 1);
+        }
+
+        // Restore learned and weak word statuses
         const learnedIds: string[] = [];
         const reviewIds: string[] = [];
 
         progressData.progress.forEach(
           (item: WordProgress) => {
-            const wordId = String(item.word);
+            const wordId =
+              typeof item.word === "string"
+                ? item.word
+                : item.word._id;
 
             if (item.status === "learned") {
               learnedIds.push(wordId);
@@ -145,11 +191,85 @@ export default function DayPage() {
 
   const currentWord = words[currentIndex];
 
-  // Progress depends on current card position, not learned count
+  // Progress depends on current card position
   const progress =
     words.length > 0
-      ? Math.round(((currentIndex + 1) / words.length) * 100)
+      ? Math.round(
+          ((currentIndex + 1) / words.length) * 100
+        )
       : 0;
+
+  // Complete day after reaching the last word
+  const completeDay = async () => {
+    if (
+      dayCompleted ||
+      completingDay ||
+      completionAttempted.current
+    ) {
+      return;
+    }
+
+    const token = localStorage.getItem("token");
+
+    if (!token) {
+      setCompletionError(
+        "Please login to save your day completion."
+      );
+      return;
+    }
+
+    completionAttempted.current = true;
+    setCompletingDay(true);
+    setCompletionError("");
+
+    try {
+      const response = await fetch(
+        `${API_URL}/complete-day`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            lessonNumber: 1,
+            dayNumber,
+          }),
+        }
+      );
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || "Unable to complete this day."
+        );
+      }
+
+      setDayCompleted(true);
+    } catch (err) {
+      completionAttempted.current = false;
+
+      setCompletionError(
+        err instanceof Error
+          ? err.message
+          : "Unable to save day completion."
+      );
+    } finally {
+      setCompletingDay(false);
+    }
+  };
+
+  // Automatically complete day when last word is reached
+  useEffect(() => {
+    if (
+      words.length === 10 &&
+      currentIndex === words.length - 1 &&
+      !dayCompleted
+    ) {
+      completeDay();
+    }
+  }, [currentIndex, words.length, dayCompleted]);
 
   // Next Word
   const nextWord = () => {
@@ -171,7 +291,7 @@ export default function DayPage() {
     }
   };
 
-  // Save progress to MongoDB
+  // Save word progress to MongoDB
   const saveProgress = async (
     status: "learned" | "weak"
   ) => {
@@ -180,7 +300,9 @@ export default function DayPage() {
     const token = localStorage.getItem("token");
 
     if (!token) {
-      setActionError("Please login first to save your progress.");
+      setActionError(
+        "Please login first to save your progress."
+      );
       return;
     }
 
@@ -287,12 +409,15 @@ export default function DayPage() {
       <main className="flex min-h-screen items-center justify-center bg-slate-50 px-5 dark:bg-slate-950">
         <div className="max-w-md rounded-2xl bg-white p-8 text-center shadow-lg dark:bg-slate-900">
           <div className="mb-3 text-4xl">😕</div>
+
           <h2 className="text-xl font-bold text-slate-800 dark:text-white">
             Unable to Load Words
           </h2>
+
           <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
             {error || "No vocabulary words found."}
           </p>
+
           <button
             onClick={() => window.location.reload()}
             className="mt-5 rounded-xl bg-blue-600 px-6 py-3 font-bold text-white hover:bg-blue-700"
@@ -528,7 +653,9 @@ export default function DayPage() {
 
           <button
             onClick={nextWord}
-            disabled={currentIndex === words.length - 1 || saving}
+            disabled={
+              currentIndex === words.length - 1 || saving
+            }
             className="rounded-xl bg-blue-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-blue-700 disabled:cursor-not-allowed disabled:opacity-40"
           >
             Next →
@@ -543,12 +670,55 @@ export default function DayPage() {
             </h3>
 
             <p className="mt-2 text-sm text-slate-600 dark:text-slate-400">
-              Known: {learned.length} · Need Review: {review.length}
+              You have viewed all 10 words of Day {dayNumber}.
             </p>
 
-            <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-              Your progress is saved to your account.
-            </p>
+            {completingDay && (
+              <p className="mt-4 text-sm font-semibold text-blue-600 dark:text-blue-400">
+                Saving your day completion...
+              </p>
+            )}
+
+            {completionError && (
+              <p className="mt-4 text-sm text-red-600 dark:text-red-400">
+                {completionError}
+              </p>
+            )}
+
+            {dayCompleted && (
+              <>
+                <p className="mt-3 font-semibold text-emerald-600 dark:text-emerald-400">
+                  ✓ Day {dayNumber} Completed!
+                </p>
+
+                {dayNumber < 10 ? (
+                  <Link
+                    href={`/lessons/day/${dayNumber + 1}`}
+                    className="mt-5 inline-block rounded-xl bg-blue-600 px-7 py-3 font-bold text-white transition hover:bg-blue-700"
+                  >
+                    Go to Next Day →
+                  </Link>
+                ) : (
+                  <Link
+                    href="/lessons/quiz/1"
+                    className="mt-5 inline-block rounded-xl bg-emerald-600 px-7 py-3 font-bold text-white transition hover:bg-emerald-700"
+                  >
+                    Unlock Final Quiz →
+                  </Link>
+                )}
+              </>
+            )}
+
+            {!dayCompleted &&
+              !completingDay &&
+              completionError && (
+                <button
+                  onClick={completeDay}
+                  className="mt-5 rounded-xl bg-blue-600 px-7 py-3 font-bold text-white transition hover:bg-blue-700"
+                >
+                  Retry Completion
+                </button>
+              )}
           </div>
         )}
       </section>

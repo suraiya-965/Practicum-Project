@@ -8,30 +8,28 @@ const {
   getWordsByLessonAndDay,
   getDailyProgress,
   updateWordProgress,
+  completeDailyDay,
 } = require("../controllers/wordController");
 
 const { protect } = require("../middleware/auth");
 
-// Get all vocabulary words
 router.get("/", getAllWords);
 
-// Get words by lesson and day
 router.get(
   "/lesson/:lessonNumber/day/:dayNumber",
   getWordsByLessonAndDay
 );
 
-// Get logged-in user's daily progress
 router.get(
   "/progress/lesson/:lessonNumber/day/:dayNumber",
   protect,
   getDailyProgress
 );
 
-// Save or update word progress
 router.put("/progress", protect, updateWordProgress);
 
-// Get a single word by ID (keep this last)
+router.post("/complete-day", protect, completeDailyDay);
+
 router.get("/:id", getWordById);
 
 module.exports = router;

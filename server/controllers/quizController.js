@@ -1,0 +1,366 @@
+
+const mongoose = require("mongoose");
+const Word = require("../models/Word");
+const Progress = require("../models/Progress");
+
+// Fisher-Yates shuffle
+const shuffle = (array) => {
+  const result = [...array];
+
+  for (let i = result.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+
+    [result[i], result[j]] = [
+      result[j],
+      result[i],
+    ];
+  }
+
+  return result;
+};
+
+// Check all 10 days completed
+const hasCompletedAllDays = (userProgress, lessonNumber) => {
+  const completedDays = userProgress.completedDays
+    .filter(
+      (day) =>
+        day.lessonNumber === lessonNumber &&
+        day.isCompleted
+    )
+    .map((day) => day.dayNumber);
+
+  return new Set(completedDays).size === 10;
+};
+
+// Generate 20 random MCQ questions
+const generateQuiz = async (req, res) => {
+  try {
+    const lessonNumber = Number(req.params.lessonNumber);
+    const userId = req.user.id;
+
+    if (
+      !Number.isInteger(lessonNumber) ||
+      lessonNumber < 1 ||
+      lessonNumber > 10
+    ) {
+      return res.status(400).json({
+        message: "Invalid lesson number.",
+      });
+    }
+
+    const userProgress = await Progress.findOne({
+      user: userId,
+    });
+
+    if (!userProgress) {
+      return res.status(403).json({
+        message: "User progress not found.",
+      });
+    }
+
+    // Check lesson access
+    if (!userProgress.unlockedLessons.includes(lessonNumber)) {
+      return res.status(403).json({
+        message: "This lesson is locked.",
+      });
+    }
+
+    // Check all 10 days completed
+    if (!hasCompletedAllDays(userProgress, lessonNumber)) {
+      return res.status(403).json({
+        message: "Complete all 10 days before starting the quiz.",
+      });
+    }
+
+    // Prevent retaking a completed quiz
+    const existingQuiz = userProgress.finalQuizzes.find(
+      (quiz) =>
+        quiz.lessonNumber === lessonNumber &&
+        quiz.isCompleted
+    );
+
+    if (existingQuiz) {
+      return res.status(409).json({
+        message: "This lesson quiz has already been completed.",
+      });
+    }
+
+    // Get all lesson words
+    const words = await Word.find({
+      lessonNumber,
+    }).select("_id word banglaMeaning");
+
+    if (words.length !== 100) {
+      return res.status(400).json({
+        message: "This lesson must contain exactly 100 words.",
+      });
+    }
+
+    // Select 20 random questions
+    const selectedWords = shuffle(words).slice(0, 20);
+
+    const sessionQuestions = [];
+
+    const publicQuestions = selectedWords.map(
+      (word, index) => {
+        const distractors = shuffle(
+          words.filter(
+            (item) =>
+              item._id.toString() !== word._id.toString()
+          )
+        ).slice(0, 3);
+
+        const optionWords = shuffle([
+          word,
+          ...distractors,
+        ]);
+
+        const options = optionWords.map((item) => ({
+          optionId: item._id.toString(),
+          meaning: item.banglaMeaning,
+        }));
+
+        // Save correct answer privately
+        sessionQuestions.push({
+          wordId: word._id,
+          correctOptionId: word._id,
+          allowedOptionIds: optionWords.map(
+            (item) => item._id
+          ),
+        });
+
+        return {
+          questionNumber: index + 1,
+          wordId: word._id.toString(),
+          question: word.word,
+          options,
+        };
+      }
+    );
+
+    // Save active quiz session
+    userProgress.activeQuiz = {
+      lessonNumber,
+      questions: sessionQuestions,
+      createdAt: new Date(),
+    };
+
+    await userProgress.save();
+
+    res.status(200).json({
+      message: "Quiz generated successfully.",
+      lessonNumber,
+      totalQuestions: 20,
+      questions: publicQuestions,
+    });
+  } catch (error) {
+    console.error("Generate quiz error:", error);
+
+    res.status(500).json({
+      message: "Failed to generate quiz.",
+      error: error.message,
+    });
+  }
+};
+
+// Submit quiz and calculate result
+const submitQuiz = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const lessonNumber = Number(req.params.lessonNumber);
+    const { answers } = req.body;
+
+    if (
+      !Number.isInteger(lessonNumber) ||
+      lessonNumber < 1 ||
+      lessonNumber > 10
+    ) {
+      return res.status(400).json({
+        message: "Invalid lesson number.",
+      });
+    }
+
+    if (!Array.isArray(answers) || answers.length !== 20) {
+      return res.status(400).json({
+        message: "Exactly 20 answers are required.",
+      });
+    }
+
+    // Validate answer format
+    if (
+      answers.some(
+        (answer) =>
+          !answer ||
+          !mongoose.Types.ObjectId.isValid(answer.wordId) ||
+          !mongoose.Types.ObjectId.isValid(
+            answer.selectedOptionId
+          )
+      )
+    ) {
+      return res.status(400).json({
+        message: "Invalid answer format.",
+      });
+    }
+
+    // Prevent duplicate question IDs
+    const questionIds = answers.map((answer) =>
+      String(answer.wordId)
+    );
+
+    if (new Set(questionIds).size !== 20) {
+      return res.status(400).json({
+        message: "Duplicate questions are not allowed.",
+      });
+    }
+
+    // Find user's saved progress
+    const userProgress = await Progress.findOne({
+      user: userId,
+    });
+
+    if (!userProgress) {
+      return res.status(404).json({
+        message: "User progress not found.",
+      });
+    }
+
+    // Prevent resubmission
+    const existingQuiz = userProgress.finalQuizzes.find(
+      (quiz) =>
+        quiz.lessonNumber === lessonNumber &&
+        quiz.isCompleted
+    );
+
+    if (existingQuiz) {
+      return res.status(409).json({
+        message: "This quiz has already been submitted.",
+      });
+    }
+
+    // Verify active quiz session
+    const activeQuiz = userProgress.activeQuiz;
+
+    if (
+      !activeQuiz ||
+      activeQuiz.lessonNumber !== lessonNumber ||
+      activeQuiz.questions.length !== 20
+    ) {
+      return res.status(400).json({
+        message: "No valid active quiz session found. Start a new quiz.",
+      });
+    }
+
+    // Verify all 10 days completed
+    if (!hasCompletedAllDays(userProgress, lessonNumber)) {
+      return res.status(403).json({
+        message: "Complete all 10 days before submitting the quiz.",
+      });
+    }
+
+    const sessionQuestions = activeQuiz.questions;
+
+    // Calculate score using server-side saved answers
+    let score = 0;
+
+    for (const sessionQuestion of sessionQuestions) {
+      const submittedAnswer = answers.find(
+        (answer) =>
+          String(answer.wordId) ===
+          sessionQuestion.wordId.toString()
+      );
+
+      if (!submittedAnswer) {
+        return res.status(400).json({
+          message: "All original quiz questions must be answered.",
+        });
+      }
+
+      const selectedOptionId = String(
+        submittedAnswer.selectedOptionId
+      );
+
+      const allowedOptions =
+        sessionQuestion.allowedOptionIds.map(
+          (id) => id.toString()
+        );
+
+      // Check selected option belongs to this question
+      if (!allowedOptions.includes(selectedOptionId)) {
+        return res.status(400).json({
+          message: "Invalid option selected.",
+        });
+      }
+
+      // Compare with server-side correct answer
+      if (
+        selectedOptionId ===
+        sessionQuestion.correctOptionId.toString()
+      ) {
+        score++;
+      }
+    }
+
+    const percentage = (score / 20) * 100;
+
+    // Save quiz result
+    userProgress.finalQuizzes.push({
+      lessonNumber,
+      score,
+      totalQuestions: 20,
+      percentage,
+      isCompleted: true,
+      completedAt: new Date(),
+    });
+
+    // Clear active quiz session
+    userProgress.activeQuiz = null;
+
+    // Unlock next lesson regardless of score
+    if (lessonNumber < 10) {
+      if (
+        !userProgress.unlockedLessons.includes(
+          lessonNumber + 1
+        )
+      ) {
+        userProgress.unlockedLessons.push(
+          lessonNumber + 1
+        );
+      }
+
+      userProgress.currentLesson = Math.max(
+        userProgress.currentLesson,
+        lessonNumber + 1
+      );
+
+      userProgress.currentDay = 1;
+    }
+
+    await userProgress.save();
+
+    res.status(200).json({
+      message: "Quiz submitted successfully.",
+      lessonNumber,
+      score,
+      totalQuestions: 20,
+      percentage,
+      isCompleted: true,
+      unlockedNextLesson: lessonNumber < 10,
+      nextLesson:
+        lessonNumber < 10
+          ? lessonNumber + 1
+          : null,
+    });
+  } catch (error) {
+    console.error("Submit quiz error:", error);
+
+    res.status(500).json({
+      message: "Failed to submit quiz.",
+      error: error.message,
+    });
+  }
+};
+
+module.exports = {
+  generateQuiz,
+  submitQuiz,
+};

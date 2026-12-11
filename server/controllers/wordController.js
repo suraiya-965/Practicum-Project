@@ -2,159 +2,249 @@
 const mongoose = require("mongoose");
 const Word = require("../models/Word");
 const UserWord = require("../models/UserWord");
+const Progress = require("../models/Progress");
 
-// Get All Words
+// Get all words
 const getAllWords = async (req, res) => {
   try {
     const words = await Word.find().sort({
       lessonNumber: 1,
       dayNumber: 1,
-      word: 1,
+      wordNumber: 1,
     });
 
-    return res.status(200).json({
-      message: "Words fetched successfully!",
-      totalWords: words.length,
-      words,
-    });
+    res.status(200).json(words);
   } catch (error) {
-    console.error("Get all words error:", error);
-
-    return res.status(500).json({
-      message: "Failed to fetch words.",
+    res.status(500).json({
+      message: "Failed to fetch words",
+      error: error.message,
     });
   }
 };
 
-// Get Single Word
+// Get a single word
 const getWordById = async (req, res) => {
   try {
     const word = await Word.findById(req.params.id);
 
     if (!word) {
       return res.status(404).json({
-        message: "Word not found.",
+        message: "Word not found",
       });
     }
 
-    return res.status(200).json({
-      message: "Word fetched successfully!",
-      word,
-    });
+    res.status(200).json(word);
   } catch (error) {
-    console.error("Get single word error:", error);
-
-    return res.status(500).json({
-      message: "Failed to fetch word.",
+    res.status(500).json({
+      message: "Failed to fetch word",
+      error: error.message,
     });
   }
 };
 
-// Get Words by Lesson and Day
+// Get words by lesson and day
 const getWordsByLessonAndDay = async (req, res) => {
   try {
-    const { lessonNumber, dayNumber } = req.params;
+    const lessonNumber = Number(req.params.lessonNumber);
+    const dayNumber = Number(req.params.dayNumber);
 
     const words = await Word.find({
-      lessonNumber: Number(lessonNumber),
-      dayNumber: Number(dayNumber),
-    }).sort({ word: 1 });
+      lessonNumber,
+      dayNumber,
+    }).sort({ wordNumber: 1 });
 
-    return res.status(200).json({
-      message: "Daily words fetched successfully!",
-      lessonNumber: Number(lessonNumber),
-      dayNumber: Number(dayNumber),
-      totalWords: words.length,
-      words,
-    });
+    res.status(200).json(words);
   } catch (error) {
-    console.error("Get daily words error:", error);
-
-    return res.status(500).json({
-      message: "Failed to fetch daily words.",
+    res.status(500).json({
+      message: "Failed to fetch daily words",
+      error: error.message,
     });
   }
 };
 
-// Get Logged-in User's Progress for a Lesson Day
+// Complete a day after viewing all 10 words
+const completeDailyDay = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const lessonNumber = Number(req.body.lessonNumber);
+    const dayNumber = Number(req.body.dayNumber);
+
+    if (
+      !Number.isInteger(lessonNumber) ||
+      lessonNumber < 1 ||
+      lessonNumber > 10 ||
+      !Number.isInteger(dayNumber) ||
+      dayNumber < 1 ||
+      dayNumber > 10
+    ) {
+      return res.status(400).json({
+        message: "Invalid lesson or day number",
+      });
+    }
+
+    const totalWords = await Word.countDocuments({
+      lessonNumber,
+      dayNumber,
+    });
+
+    if (totalWords !== 10) {
+      return res.status(400).json({
+        message: "This day does not contain exactly 10 words",
+      });
+    }
+
+    let userProgress = await Progress.findOne({
+      user: userId,
+    });
+
+    if (!userProgress) {
+      userProgress = await Progress.create({
+        user: userId,
+      });
+    }
+
+    const existingDay = userProgress.completedDays.find(
+      (day) =>
+        day.lessonNumber === lessonNumber &&
+        day.dayNumber === dayNumber
+    );
+
+    if (!existingDay) {
+      userProgress.completedDays.push({
+        lessonNumber,
+        dayNumber,
+        quizScore: 0,
+        isCompleted: true,
+        completedAt: new Date(),
+      });
+    } else {
+      existingDay.isCompleted = true;
+      existingDay.completedAt =
+        existingDay.completedAt || new Date();
+    }
+
+    await userProgress.save();
+
+    res.status(200).json({
+      message: "Day completed successfully",
+      isCompleted: true,
+      lessonNumber,
+      dayNumber,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to complete day",
+      error: error.message,
+    });
+  }
+};
+
+// Get daily progress including saved day completion
 const getDailyProgress = async (req, res) => {
   try {
-    const { lessonNumber, dayNumber } = req.params;
+    const userId = req.user.id;
+    const lessonNumber = Number(req.params.lessonNumber);
+    const dayNumber = Number(req.params.dayNumber);
 
     const words = await Word.find({
-      lessonNumber: Number(lessonNumber),
-      dayNumber: Number(dayNumber),
+      lessonNumber,
+      dayNumber,
     }).select("_id");
 
     const wordIds = words.map((word) => word._id);
 
+    // Get user's word progress
     const progress = await UserWord.find({
-      user: req.user.id,
+      user: userId,
       word: { $in: wordIds },
+    }).populate("word");
+
+    const learnedCount = progress.filter(
+      (item) => item.status === "learned"
+    ).length;
+
+    // Get user's saved daily completion
+    const userProgress = await Progress.findOne({
+      user: userId,
     });
 
-    return res.status(200).json({
-      message: "Daily progress fetched successfully!",
+    const completedDay = userProgress?.completedDays.find(
+      (day) =>
+        day.lessonNumber === lessonNumber &&
+        day.dayNumber === dayNumber
+    );
+
+    res.status(200).json({
+      message: "Daily progress fetched successfully",
+      lessonNumber,
+      dayNumber,
+      totalWords: words.length,
+      learnedCount,
+      isCompleted: completedDay?.isCompleted || false,
+      completedAt: completedDay?.completedAt || null,
       progress,
     });
   } catch (error) {
-    console.error("Get daily progress error:", error);
-
-    return res.status(500).json({
-      message: "Failed to fetch daily progress.",
+    res.status(500).json({
+      message: "Failed to fetch daily progress",
+      error: error.message,
     });
   }
 };
 
-// Save or Update Word Progress
+// Update word progress
 const updateWordProgress = async (req, res) => {
   try {
+    const userId = req.user.id;
     const { wordId, status } = req.body;
 
-    if (
-      !wordId ||
-      !mongoose.Types.ObjectId.isValid(wordId) ||
-      !["learned", "weak"].includes(status)
-    ) {
+    if (!mongoose.Types.ObjectId.isValid(wordId)) {
       return res.status(400).json({
-        message: "Valid wordId and status are required.",
+        message: "Invalid word ID",
       });
     }
 
-    const wordExists = await Word.findById(wordId);
+    if (!["learned", "weak"].includes(status)) {
+      return res.status(400).json({
+        message: "Status must be learned or weak",
+      });
+    }
 
-    if (!wordExists) {
+    const word = await Word.findById(wordId);
+
+    if (!word) {
       return res.status(404).json({
-        message: "Word not found.",
+        message: "Word not found",
       });
     }
 
     const existingProgress = await UserWord.findOne({
-      user: req.user.id,
+      user: userId,
       word: wordId,
     });
 
     const update = {
-      $set: {
-        status,
-        lastReviewedAt: new Date(),
-      },
-      $setOnInsert: {
-        user: req.user.id,
-        word: wordId,
-      },
+      status,
+      lastReviewedAt: new Date(),
     };
 
-    if (status === "weak" && existingProgress?.status !== "weak") {
-      update.$inc = { reviewCount: 1 };
+    if (existingProgress) {
+      if (existingProgress.status !== status) {
+        update.reviewCount =
+          (existingProgress.reviewCount || 0) + 1;
+      }
+    } else {
+      update.reviewCount = 1;
     }
 
-    const progress = await UserWord.findOneAndUpdate(
+    const savedProgress = await UserWord.findOneAndUpdate(
       {
-        user: req.user.id,
+        user: userId,
         word: wordId,
       },
-      update,
+      {
+        $set: update,
+      },
       {
         new: true,
         upsert: true,
@@ -162,15 +252,14 @@ const updateWordProgress = async (req, res) => {
       }
     );
 
-    return res.status(200).json({
-      message: "Word progress saved successfully!",
-      progress,
+    res.status(200).json({
+      message: "Word progress updated successfully",
+      progress: savedProgress,
     });
   } catch (error) {
-    console.error("Update word progress error:", error);
-
-    return res.status(500).json({
-      message: "Failed to save word progress.",
+    res.status(500).json({
+      message: "Failed to update word progress",
+      error: error.message,
     });
   }
 };
@@ -181,4 +270,5 @@ module.exports = {
   getWordsByLessonAndDay,
   getDailyProgress,
   updateWordProgress,
+  completeDailyDay,
 };

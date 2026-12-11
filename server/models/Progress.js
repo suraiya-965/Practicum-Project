@@ -1,5 +1,7 @@
+
 const mongoose = require("mongoose");
 
+// Daily progress schema
 const dailyProgressSchema = new mongoose.Schema(
   {
     lessonNumber: {
@@ -32,6 +34,88 @@ const dailyProgressSchema = new mongoose.Schema(
   { _id: false }
 );
 
+// Final quiz result schema
+const finalQuizSchema = new mongoose.Schema(
+  {
+    lessonNumber: {
+      type: Number,
+      required: true,
+      min: 1,
+      max: 10,
+    },
+
+    score: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 20,
+    },
+
+    totalQuestions: {
+      type: Number,
+      default: 20,
+    },
+
+    percentage: {
+      type: Number,
+      default: 0,
+      min: 0,
+      max: 100,
+    },
+
+    isCompleted: {
+      type: Boolean,
+      default: false,
+    },
+
+    completedAt: {
+      type: Date,
+      default: null,
+    },
+  },
+  { _id: false }
+);
+
+// Active quiz session schema
+const activeQuizSchema = new mongoose.Schema(
+  {
+    lessonNumber: {
+      type: Number,
+      required: true,
+    },
+
+    questions: [
+      {
+        wordId: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "Word",
+          required: true,
+        },
+
+        correctOptionId: {
+          type: mongoose.Schema.Types.ObjectId,
+          ref: "Word",
+          required: true,
+        },
+
+        allowedOptionIds: [
+          {
+            type: mongoose.Schema.Types.ObjectId,
+            ref: "Word",
+          },
+        ],
+      },
+    ],
+
+    createdAt: {
+      type: Date,
+      default: Date.now,
+    },
+  },
+  { _id: false }
+);
+
+// Main progress schema
 const progressSchema = new mongoose.Schema(
   {
     user: {
@@ -44,6 +128,17 @@ const progressSchema = new mongoose.Schema(
     completedDays: {
       type: [dailyProgressSchema],
       default: [],
+    },
+
+    finalQuizzes: {
+      type: [finalQuizSchema],
+      default: [],
+    },
+
+    // Store active quiz session securely
+    activeQuiz: {
+      type: activeQuizSchema,
+      default: null,
     },
 
     currentLesson: {

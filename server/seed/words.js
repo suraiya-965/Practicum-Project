@@ -1,183 +1,193 @@
-const dns = require("dns");
-dns.setServers(["8.8.8.8", "8.8.4.4"]);
 
+const mongoose = require("mongoose");
+const fs = require("fs");
+const path = require("path");
 require("dotenv").config();
 
-const connectDB = require("../config/db");
 const Word = require("../models/Word");
 
-const words = [
-  {
-    word: "Abandon",
-    banglaMeaning: "পরিত্যাগ করা",
-    englishMeaning: "To leave someone or something behind.",
-    partOfSpeech: "Verb",
-    pronunciation: "/əˈbændən/",
-    exampleSentence: "He had to abandon his plan.",
-    exampleTranslation: "তাকে তার পরিকল্পনা ছেড়ে দিতে হয়েছিল।",
-    synonyms: ["Leave", "Desert"],
-    antonyms: ["Keep", "Retain"],
-    mnemonic: "Abandon means to leave something behind.",
-    lessonNumber: 1,
-    dayNumber: 1,
-  },
-  {
-    word: "Ability",
-    banglaMeaning: "সক্ষমতা",
-    englishMeaning: "The power or skill to do something.",
-    partOfSpeech: "Noun",
-    pronunciation: "/əˈbɪləti/",
-    exampleSentence: "She has the ability to solve problems.",
-    exampleTranslation: "তার সমস্যা সমাধানের সক্ষমতা আছে।",
-    synonyms: ["Skill", "Capability"],
-    antonyms: ["Inability", "Weakness"],
-    mnemonic: "Ability means having the skill to do something.",
-    lessonNumber: 1,
-    dayNumber: 1,
-  },
-  {
-    word: "Accept",
-    banglaMeaning: "গ্রহণ করা",
-    englishMeaning: "To agree to receive something.",
-    partOfSpeech: "Verb",
-    pronunciation: "/əkˈsept/",
-    exampleSentence: "She accepted the invitation.",
-    exampleTranslation: "সে আমন্ত্রণটি গ্রহণ করেছিল।",
-    synonyms: ["Receive", "Approve"],
-    antonyms: ["Reject", "Refuse"],
-    mnemonic: "Accept means to say yes to something.",
-    lessonNumber: 1,
-    dayNumber: 1,
-  },
-  {
-    word: "Achieve",
-    banglaMeaning: "অর্জন করা",
-    englishMeaning: "To successfully reach a goal.",
-    partOfSpeech: "Verb",
-    pronunciation: "/əˈtʃiːv/",
-    exampleSentence: "You can achieve your goals through hard work.",
-    exampleTranslation: "কঠোর পরিশ্রমের মাধ্যমে তুমি তোমার লক্ষ্য অর্জন করতে পারো।",
-    synonyms: ["Accomplish", "Attain"],
-    antonyms: ["Fail", "Lose"],
-    mnemonic: "Achieve means to reach a goal.",
-    lessonNumber: 1,
-    dayNumber: 1,
-  },
-  {
-    word: "Active",
-    banglaMeaning: "সক্রিয়",
-    englishMeaning: "Doing things regularly or being energetic.",
-    partOfSpeech: "Adjective",
-    pronunciation: "/ˈæktɪv/",
-    exampleSentence: "He is an active member of the club.",
-    exampleTranslation: "সে ক্লাবের একজন সক্রিয় সদস্য।",
-    synonyms: ["Energetic", "Dynamic"],
-    antonyms: ["Inactive", "Passive"],
-    mnemonic: "Active means doing something, not sitting idle.",
-    lessonNumber: 1,
-    dayNumber: 1,
-  },
-  {
-    word: "Advice",
-    banglaMeaning: "পরামর্শ",
-    englishMeaning: "A suggestion about what someone should do.",
-    partOfSpeech: "Noun",
-    pronunciation: "/ədˈvaɪs/",
-    exampleSentence: "My teacher gave me useful advice.",
-    exampleTranslation: "আমার শিক্ষক আমাকে উপকারী পরামর্শ দিয়েছেন।",
-    synonyms: ["Guidance", "Suggestion"],
-    antonyms: [],
-    mnemonic: "Advice is a helpful suggestion.",
-    lessonNumber: 1,
-    dayNumber: 1,
-  },
-  {
-    word: "Afraid",
-    banglaMeaning: "ভীত",
-    englishMeaning: "Feeling fear or worry.",
-    partOfSpeech: "Adjective",
-    pronunciation: "/əˈfreɪd/",
-    exampleSentence: "The child is afraid of the dark.",
-    exampleTranslation: "শিশুটি অন্ধকারকে ভয় পায়।",
-    synonyms: ["Scared", "Frightened"],
-    antonyms: ["Brave", "Fearless"],
-    mnemonic: "Afraid means feeling scared.",
-    lessonNumber: 1,
-    dayNumber: 1,
-  },
-  {
-    word: "Agree",
-    banglaMeaning: "একমত হওয়া",
-    englishMeaning: "To have the same opinion as someone.",
-    partOfSpeech: "Verb",
-    pronunciation: "/əˈɡriː/",
-    exampleSentence: "I agree with your opinion.",
-    exampleTranslation: "আমি তোমার মতামতের সঙ্গে একমত।",
-    synonyms: ["Accept", "Consent"],
-    antonyms: ["Disagree", "Object"],
-    mnemonic: "Agree means to share the same opinion.",
-    lessonNumber: 1,
-    dayNumber: 1,
-  },
-  {
-    word: "Allow",
-    banglaMeaning: "অনুমতি দেওয়া",
-    englishMeaning: "To let someone do something.",
-    partOfSpeech: "Verb",
-    pronunciation: "/əˈlaʊ/",
-    exampleSentence: "My parents allow me to travel.",
-    exampleTranslation: "আমার বাবা-মা আমাকে ভ্রমণের অনুমতি দেন।",
-    synonyms: ["Permit", "Let"],
-    antonyms: ["Forbid", "Prohibit"],
-    mnemonic: "Allow means to give permission.",
-    lessonNumber: 1,
-    dayNumber: 1,
-  },
-  {
-    word: "Amazing",
-    banglaMeaning: "বিস্ময়কর",
-    englishMeaning: "Causing great surprise or admiration.",
-    partOfSpeech: "Adjective",
-    pronunciation: "/əˈmeɪzɪŋ/",
-    exampleSentence: "She gave an amazing performance.",
-    exampleTranslation: "সে একটি অসাধারণ পরিবেশনা উপহার দিয়েছে।",
-    synonyms: ["Wonderful", "Incredible"],
-    antonyms: ["Ordinary", "Unimpressive"],
-    mnemonic: "Amazing means extremely impressive.",
-    lessonNumber: 1,
-    dayNumber: 1,
-  },
-];
+// MongoDB connection
+const MONGODB_URI =
+  process.env.MONGODB_URI ||
+  "mongodb://127.0.0.1:27017/english_janala";
 
-const seedWords = async () => {
+// JSON file path
+const JSON_FILE_PATH = path.join(
+  __dirname,
+  "../data/english-janala-words.json"
+);
+
+const importWords = async () => {
   try {
-    await connectDB();
+    console.log("Connecting to MongoDB...");
 
-    const operations = words.map((word) => ({
+    await mongoose.connect(MONGODB_URI);
+
+    console.log("MongoDB connected successfully!");
+
+    // Check JSON file
+    if (!fs.existsSync(JSON_FILE_PATH)) {
+      throw new Error("Vocabulary JSON file not found!");
+    }
+
+    const words = JSON.parse(
+      fs.readFileSync(JSON_FILE_PATH, "utf-8")
+    );
+
+    // Validate total words
+    if (!Array.isArray(words) || words.length !== 200) {
+      throw new Error(
+        `Expected 200 words, found ${words.length}`
+      );
+    }
+
+    // Validate lesson distribution
+    for (let lesson = 1; lesson <= 2; lesson++) {
+      const lessonWords = words.filter(
+        (item) => item.lessonNumber === lesson
+      );
+
+      if (lessonWords.length !== 100) {
+        throw new Error(
+          `Lesson ${lesson} must contain exactly 100 words.`
+        );
+      }
+
+      for (let day = 1; day <= 10; day++) {
+        const dayWords = lessonWords.filter(
+          (item) => item.dayNumber === day
+        );
+
+        if (dayWords.length !== 10) {
+          throw new Error(
+            `Lesson ${lesson}, Day ${day} must contain 10 words.`
+          );
+        }
+      }
+    }
+
+    // Check duplicate words in JSON
+    const wordNames = words.map((item) =>
+      item.word.trim().toLowerCase()
+    );
+
+    if (new Set(wordNames).size !== words.length) {
+      throw new Error("Duplicate vocabulary words found!");
+    }
+
+    // Check duplicate word numbers
+    const wordNumbers = words.map(
+      (item) => item.wordNumber
+    );
+
+    if (new Set(wordNumbers).size !== words.length) {
+      throw new Error("Duplicate wordNumber values found!");
+    }
+
+    // Check existing wordNumber conflicts in MongoDB
+    const existingNumbers = await Word.find({
+      wordNumber: { $in: wordNumbers },
+    }).select("wordNumber word");
+
+    const existingByNumber = new Map(
+      existingNumbers.map((item) => [
+        item.wordNumber,
+        item.word,
+      ])
+    );
+
+    for (const item of words) {
+      const existingWord = existingByNumber.get(
+        item.wordNumber
+      );
+
+      if (
+        existingWord &&
+        existingWord.toLowerCase() !== item.word.toLowerCase()
+      ) {
+        throw new Error(
+          `wordNumber ${item.wordNumber} is already assigned to "${existingWord}", not "${item.word}".`
+        );
+      }
+    }
+
+    console.log("JSON validation successful!");
+    console.log("Total words:", words.length);
+
+    // Prepare bulk operations
+    const operations = words.map((item) => ({
       updateOne: {
         filter: {
-          word: word.word,
-          lessonNumber: word.lessonNumber,
-          dayNumber: word.dayNumber,
+          word: item.word,
         },
         update: {
-          $setOnInsert: word,
+          $set: {
+            wordNumber: item.wordNumber,
+            lessonNumber: item.lessonNumber,
+            dayNumber: item.dayNumber,
+            word: item.word,
+            banglaMeaning: item.banglaMeaning,
+            englishMeaning: item.englishMeaning,
+            partOfSpeech: item.partOfSpeech,
+            pronunciation: item.pronunciation,
+            exampleSentence: item.exampleSentence,
+            exampleTranslation: item.exampleTranslation,
+            synonyms: item.synonyms || [],
+            antonyms: item.antonyms || [],
+            mnemonic: item.mnemonic || "",
+          },
         },
         upsert: true,
       },
     }));
 
-    const result = await Word.bulkWrite(operations);
+    // Insert new words and update existing words
+    const result = await Word.bulkWrite(
+      operations,
+      { ordered: true }
+    );
 
-    console.log("Vocabulary seeding completed!");
-    console.log("New words added:", result.upsertedCount);
-    console.log("Total words in this dataset:", words.length);
+    console.log("\nVocabulary import completed!");
+    console.log("Inserted:", result.upsertedCount);
+    console.log("Updated:", result.modifiedCount);
+    console.log("Matched:", result.matchedCount);
 
-    process.exit(0);
+    // Verify database totals
+    const totalWords = await Word.countDocuments();
+
+    const lesson1Count = await Word.countDocuments({
+      lessonNumber: 1,
+    });
+
+    const lesson2Count = await Word.countDocuments({
+      lessonNumber: 2,
+    });
+
+    console.log("\nDatabase verification:");
+    console.log("Total words:", totalWords);
+    console.log("Lesson 1:", lesson1Count);
+    console.log("Lesson 2:", lesson2Count);
+
+    if (
+      totalWords !== 200 ||
+      lesson1Count !== 100 ||
+      lesson2Count !== 100
+    ) {
+      throw new Error(
+        "Database count verification failed!"
+      );
+    }
+
+    console.log("\nSUCCESS: All 200 words are saved!");
+
   } catch (error) {
-    console.error("Vocabulary seeding failed:", error);
-    process.exit(1);
+    console.error("\nImport failed:", error.message);
+    process.exitCode = 1;
+
+  } finally {
+    await mongoose.disconnect();
+    console.log("MongoDB connection closed.");
   }
 };
 
-seedWords();
+importWords();

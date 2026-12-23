@@ -1,17 +1,48 @@
 
 const mongoose = require("mongoose");
 
+// Daily learning activities schema
+const dailyActivitiesSchema = new mongoose.Schema(
+  {
+    wordsCompleted: {
+      type: Boolean,
+      default: false,
+    },
+
+    storyCompleted: {
+      type: Boolean,
+      default: false,
+    },
+
+    writingCompleted: {
+      type: Boolean,
+      default: false,
+    },
+  },
+  { _id: false }
+);
+
 // Daily progress schema
 const dailyProgressSchema = new mongoose.Schema(
   {
     lessonNumber: {
       type: Number,
       required: true,
+      min: 1,
+      max: 10,
     },
 
     dayNumber: {
       type: Number,
       required: true,
+      min: 1,
+      max: 10,
+    },
+
+    // Three daily learning activities
+    activities: {
+      type: dailyActivitiesSchema,
+      default: () => ({}),
     },
 
     quizScore: {
@@ -34,7 +65,7 @@ const dailyProgressSchema = new mongoose.Schema(
   { _id: false }
 );
 
-// Final quiz result schema
+// Final lesson quiz result schema
 const finalQuizSchema = new mongoose.Schema(
   {
     lessonNumber: {

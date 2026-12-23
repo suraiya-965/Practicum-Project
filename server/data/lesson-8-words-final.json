@@ -1,0 +1,2002 @@
+[
+  {
+    "wordNumber": 701,
+    "word": "abrogate",
+    "pronunciation": "/ˈæbrʌɡˌeɪt/",
+    "banglaMeaning": "বাতিল করা",
+    "englishMeaning": "to formally end or cancel a law or agreement",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will abrogate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "repeal",
+      "annul"
+    ],
+    "antonyms": [
+      "enact"
+    ],
+    "mnemonic": "Remember 'abrogate' by connecting it with: to formally end or cancel a law or agreement.",
+    "lessonNumber": 8,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 702,
+    "word": "abstruse",
+    "pronunciation": "/ʌbstrˈus/",
+    "banglaMeaning": "দুর্বোধ্য",
+    "englishMeaning": "difficult to understand because it is complex",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of abstruse in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় দুর্বোধ্য ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "obscure",
+      "esoteric"
+    ],
+    "antonyms": [
+      "clear"
+    ],
+    "mnemonic": "Remember 'abstruse' by connecting it with: difficult to understand because it is complex.",
+    "lessonNumber": 8,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 703,
+    "word": "acquiesce",
+    "pronunciation": "/ˌækwiˈɛs/",
+    "banglaMeaning": "নীরবে মেনে নেওয়া",
+    "englishMeaning": "to accept something reluctantly without protest",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will acquiesce the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "comply",
+      "submit"
+    ],
+    "antonyms": [
+      "resist"
+    ],
+    "mnemonic": "Remember 'acquiesce' by connecting it with: to accept something reluctantly without protest.",
+    "lessonNumber": 8,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 704,
+    "word": "anomaly",
+    "pronunciation": "/ʌnˈɑmʌli/",
+    "banglaMeaning": "ব্যতিক্রমী অস্বাভাবিকতা",
+    "englishMeaning": "something that differs from what is normal or expected",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of anomaly in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় ব্যতিক্রমী অস্বাভাবিকতা ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "irregularity",
+      "deviation"
+    ],
+    "antonyms": [
+      "normality"
+    ],
+    "mnemonic": "Remember 'anomaly' by connecting it with: something that differs from what is normal or expected.",
+    "lessonNumber": 8,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 705,
+    "word": "adversarial",
+    "pronunciation": "/ˌædvɝsˈɛriʌl/",
+    "banglaMeaning": "বিরোধমূলক",
+    "englishMeaning": "involving opposition or conflict between parties",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a adversarial approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি বিরোধমূলক পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "opposing",
+      "hostile"
+    ],
+    "antonyms": [
+      "cooperative"
+    ],
+    "mnemonic": "Remember 'adversarial' by connecting it with: involving opposition or conflict between parties.",
+    "lessonNumber": 8,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 706,
+    "word": "ascertain",
+    "pronunciation": "/ˌæsɝtˈeɪn/",
+    "banglaMeaning": "নিশ্চিতভাবে জানা",
+    "englishMeaning": "to discover or establish something with certainty",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will ascertain the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "determine",
+      "verify"
+    ],
+    "antonyms": [
+      "misunderstand"
+    ],
+    "mnemonic": "Remember 'ascertain' by connecting it with: to discover or establish something with certainty.",
+    "lessonNumber": 8,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 707,
+    "word": "assimilate",
+    "pronunciation": "/ʌsˈɪmʌlˌeɪt/",
+    "banglaMeaning": "আত্মস্থ করা; একীভূত করা",
+    "englishMeaning": "to absorb information or become part of a group or culture",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will assimilate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "absorb",
+      "integrate"
+    ],
+    "antonyms": [
+      "separate"
+    ],
+    "mnemonic": "Remember 'assimilate' by connecting it with: to absorb information or become part of a group or culture.",
+    "lessonNumber": 8,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 708,
+    "word": "ameliorate",
+    "pronunciation": "/ʌmˈiljɝˌeɪt/",
+    "banglaMeaning": "উন্নত করা; অবস্থার উন্নতি ঘটানো",
+    "englishMeaning": "to make a bad situation better",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will ameliorate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "improve",
+      "alleviate"
+    ],
+    "antonyms": [
+      "worsen"
+    ],
+    "mnemonic": "Remember 'ameliorate' by connecting it with: to make a bad situation better.",
+    "lessonNumber": 8,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 709,
+    "word": "augment",
+    "pronunciation": "/ɔɡmˈɛnt/",
+    "banglaMeaning": "বৃদ্ধি করা",
+    "englishMeaning": "to make something greater by adding to it",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will augment the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "increase",
+      "enhance"
+    ],
+    "antonyms": [
+      "reduce"
+    ],
+    "mnemonic": "Remember 'augment' by connecting it with: to make something greater by adding to it.",
+    "lessonNumber": 8,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 710,
+    "word": "anachronism",
+    "pronunciation": "/ʌnˈækrʌnˌɪzʌm/",
+    "banglaMeaning": "কালবৈষম্য",
+    "englishMeaning": "something placed in the wrong historical period",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of anachronism in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় কালবৈষম্য ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "misplacement",
+      "incongruity"
+    ],
+    "antonyms": [
+      "—"
+    ],
+    "mnemonic": "Remember 'anachronism' by connecting it with: something placed in the wrong historical period.",
+    "lessonNumber": 8,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 711,
+    "word": "averse",
+    "pronunciation": "/ʌvˈɝs/",
+    "banglaMeaning": "বিমুখ",
+    "englishMeaning": "strongly opposed to or unwilling to do something",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a averse approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি বিমুখ পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "reluctant",
+      "opposed"
+    ],
+    "antonyms": [
+      "inclined"
+    ],
+    "mnemonic": "Remember 'averse' by connecting it with: strongly opposed to or unwilling to do something.",
+    "lessonNumber": 8,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 712,
+    "word": "antithesis",
+    "pronunciation": "/æntˈɪθʌsʌs/",
+    "banglaMeaning": "বিপরীত ধারণা",
+    "englishMeaning": "the direct opposite of something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of antithesis in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় বিপরীত ধারণা ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "opposite",
+      "contrast"
+    ],
+    "antonyms": [
+      "equivalent"
+    ],
+    "mnemonic": "Remember 'antithesis' by connecting it with: the direct opposite of something.",
+    "lessonNumber": 8,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 713,
+    "word": "assiduous",
+    "pronunciation": "/ʌsˈɪdwʌs/",
+    "banglaMeaning": "পরিশ্রমী ও অধ্যবসায়ী",
+    "englishMeaning": "showing great care, effort, and perseverance",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a assiduous approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি পরিশ্রমী ও অধ্যবসায়ী পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "diligent",
+      "industrious"
+    ],
+    "antonyms": [
+      "lazy"
+    ],
+    "mnemonic": "Remember 'assiduous' by connecting it with: showing great care, effort, and perseverance.",
+    "lessonNumber": 8,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 714,
+    "word": "axiom",
+    "pronunciation": "/ˈæksiʌm/",
+    "banglaMeaning": "স্বতঃসিদ্ধ সত্য",
+    "englishMeaning": "a statement accepted as true without proof",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of axiom in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় স্বতঃসিদ্ধ সত্য ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "principle",
+      "postulate"
+    ],
+    "antonyms": [
+      "—"
+    ],
+    "mnemonic": "Remember 'axiom' by connecting it with: a statement accepted as true without proof.",
+    "lessonNumber": 8,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 715,
+    "word": "capricious",
+    "pronunciation": "/kʌprˈɪʃʌs/",
+    "banglaMeaning": "খামখেয়ালি",
+    "englishMeaning": "changing suddenly and unpredictably",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a capricious approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি খামখেয়ালি পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "fickle",
+      "impulsive"
+    ],
+    "antonyms": [
+      "consistent"
+    ],
+    "mnemonic": "Remember 'capricious' by connecting it with: changing suddenly and unpredictably.",
+    "lessonNumber": 8,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 716,
+    "word": "catalyst",
+    "pronunciation": "/kˈætʌlʌst/",
+    "banglaMeaning": "পরিবর্তনের অনুঘটক",
+    "englishMeaning": "a person or thing that causes an important change",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of catalyst in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় পরিবর্তনের অনুঘটক ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "stimulus",
+      "trigger"
+    ],
+    "antonyms": [
+      "deterrent"
+    ],
+    "mnemonic": "Remember 'catalyst' by connecting it with: a person or thing that causes an important change.",
+    "lessonNumber": 8,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 717,
+    "word": "conceive",
+    "pronunciation": "/kʌnsˈiv/",
+    "banglaMeaning": "কল্পনা করা; ধারণা করা",
+    "englishMeaning": "to form an idea or plan in the mind",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will conceive the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "imagine",
+      "envision"
+    ],
+    "antonyms": [
+      "misconceive"
+    ],
+    "mnemonic": "Remember 'conceive' by connecting it with: to form an idea or plan in the mind.",
+    "lessonNumber": 8,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 718,
+    "word": "circumspect",
+    "pronunciation": "/sˈɝkʌmspˌɛkt/",
+    "banglaMeaning": "সতর্ক ও বিচক্ষণ",
+    "englishMeaning": "careful to consider risks before acting",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a circumspect approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি সতর্ক ও বিচক্ষণ পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "cautious",
+      "prudent"
+    ],
+    "antonyms": [
+      "reckless"
+    ],
+    "mnemonic": "Remember 'circumspect' by connecting it with: careful to consider risks before acting.",
+    "lessonNumber": 8,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 719,
+    "word": "conundrum",
+    "pronunciation": "/kʌnˈʌndrʌm/",
+    "banglaMeaning": "জটিল সমস্যা",
+    "englishMeaning": "a confusing and difficult problem or question",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of conundrum in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় জটিল সমস্যা ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "puzzle",
+      "dilemma"
+    ],
+    "antonyms": [
+      "solution"
+    ],
+    "mnemonic": "Remember 'conundrum' by connecting it with: a confusing and difficult problem or question.",
+    "lessonNumber": 8,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 720,
+    "word": "corroborate",
+    "pronunciation": "/kɝˈɑbɝˌeɪt/",
+    "banglaMeaning": "সমর্থনকারী প্রমাণ দেওয়া",
+    "englishMeaning": "to confirm a statement with supporting evidence",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will corroborate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "confirm",
+      "substantiate"
+    ],
+    "antonyms": [
+      "refute"
+    ],
+    "mnemonic": "Remember 'corroborate' by connecting it with: to confirm a statement with supporting evidence.",
+    "lessonNumber": 8,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 721,
+    "word": "criterion",
+    "pronunciation": "/kraɪtˈɪriʌn/",
+    "banglaMeaning": "মানদণ্ড",
+    "englishMeaning": "a standard used to judge or decide something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of criterion in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় মানদণ্ড ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "standard",
+      "measure"
+    ],
+    "antonyms": [
+      "—"
+    ],
+    "mnemonic": "Remember 'criterion' by connecting it with: a standard used to judge or decide something.",
+    "lessonNumber": 8,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 722,
+    "word": "deleterious",
+    "pronunciation": "/dˌɛlʌtˈɪriʌs/",
+    "banglaMeaning": "ক্ষতিকর",
+    "englishMeaning": "causing harm or damage",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a deleterious approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি ক্ষতিকর পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "harmful",
+      "damaging"
+    ],
+    "antonyms": [
+      "beneficial"
+    ],
+    "mnemonic": "Remember 'deleterious' by connecting it with: causing harm or damage.",
+    "lessonNumber": 8,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 723,
+    "word": "deem",
+    "pronunciation": "/dˈim/",
+    "banglaMeaning": "মনে করা; বিবেচনা করা",
+    "englishMeaning": "to regard or judge something in a particular way",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of deem in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় মনে করা; বিবেচনা করা ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "consider",
+      "regard"
+    ],
+    "antonyms": [
+      "disregard"
+    ],
+    "mnemonic": "Remember 'deem' by connecting it with: to regard or judge something in a particular way.",
+    "lessonNumber": 8,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 724,
+    "word": "delineate",
+    "pronunciation": "/dɪlˈɪniˌeɪt/",
+    "banglaMeaning": "সুস্পষ্টভাবে বর্ণনা করা",
+    "englishMeaning": "to describe or show something precisely",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will delineate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "outline",
+      "define"
+    ],
+    "antonyms": [
+      "obscure"
+    ],
+    "mnemonic": "Remember 'delineate' by connecting it with: to describe or show something precisely.",
+    "lessonNumber": 8,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 725,
+    "word": "demarcate",
+    "pronunciation": "/ˈdiːmɑːrkeɪt/",
+    "banglaMeaning": "সীমানা নির্ধারণ করা",
+    "englishMeaning": "to set or mark the boundaries of something",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will demarcate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "define",
+      "delimit"
+    ],
+    "antonyms": [
+      "blur"
+    ],
+    "mnemonic": "Remember 'demarcate' by connecting it with: to set or mark the boundaries of something.",
+    "lessonNumber": 8,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 726,
+    "word": "derivative",
+    "pronunciation": "/dɝˈɪvʌtɪv/",
+    "banglaMeaning": "অনুকরণনির্ভর; উদ্ভূত",
+    "englishMeaning": "based on or copied from something else",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a derivative approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি অনুকরণনির্ভর; উদ্ভূত পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "derived",
+      "imitative"
+    ],
+    "antonyms": [
+      "original"
+    ],
+    "mnemonic": "Remember 'derivative' by connecting it with: based on or copied from something else.",
+    "lessonNumber": 8,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 727,
+    "word": "diatribe",
+    "pronunciation": "/dˈaɪʌtrˌaɪb/",
+    "banglaMeaning": "তীব্র নিন্দামূলক বক্তৃতা",
+    "englishMeaning": "a forceful and bitter verbal attack",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of diatribe in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় তীব্র নিন্দামূলক বক্তৃতা ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "tirade",
+      "denunciation"
+    ],
+    "antonyms": [
+      "praise"
+    ],
+    "mnemonic": "Remember 'diatribe' by connecting it with: a forceful and bitter verbal attack.",
+    "lessonNumber": 8,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 728,
+    "word": "dichotomy",
+    "pronunciation": "/daɪkˈɑtʌmi/",
+    "banglaMeaning": "দ্বিবিভাজন",
+    "englishMeaning": "a division into two contrasting or separate parts",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of dichotomy in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় দ্বিবিভাজন ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "division",
+      "split"
+    ],
+    "antonyms": [
+      "unity"
+    ],
+    "mnemonic": "Remember 'dichotomy' by connecting it with: a division into two contrasting or separate parts.",
+    "lessonNumber": 8,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 729,
+    "word": "differentiate",
+    "pronunciation": "/dˌɪfɝˈɛnʃiˌeɪt/",
+    "banglaMeaning": "পার্থক্য নির্ণয় করা",
+    "englishMeaning": "to recognize or show the difference between things",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will differentiate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "distinguish",
+      "separate"
+    ],
+    "antonyms": [
+      "confuse"
+    ],
+    "mnemonic": "Remember 'differentiate' by connecting it with: to recognize or show the difference between things.",
+    "lessonNumber": 8,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 730,
+    "word": "diffuse",
+    "pronunciation": "/dɪfjˈus/",
+    "banglaMeaning": "ছড়িয়ে দেওয়া; বিস্তৃত",
+    "englishMeaning": "to spread over a wide area or make less concentrated",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will diffuse the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "disperse",
+      "scatter"
+    ],
+    "antonyms": [
+      "concentrate"
+    ],
+    "mnemonic": "Remember 'diffuse' by connecting it with: to spread over a wide area or make less concentrated.",
+    "lessonNumber": 8,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 731,
+    "word": "dogmatic",
+    "pronunciation": "/dɑɡmˈætɪk/",
+    "banglaMeaning": "গোঁড়া মতবাদী",
+    "englishMeaning": "strongly stating opinions as if they cannot be questioned",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a dogmatic approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি গোঁড়া মতবাদী পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "opinionated",
+      "rigid"
+    ],
+    "antonyms": [
+      "open-minded"
+    ],
+    "mnemonic": "Remember 'dogmatic' by connecting it with: strongly stating opinions as if they cannot be questioned.",
+    "lessonNumber": 8,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 732,
+    "word": "disseminate",
+    "pronunciation": "/dɪsˈɛmʌnˌeɪt/",
+    "banglaMeaning": "ছড়িয়ে দেওয়া",
+    "englishMeaning": "to spread information, ideas, or knowledge widely",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will disseminate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "distribute",
+      "circulate"
+    ],
+    "antonyms": [
+      "collect"
+    ],
+    "mnemonic": "Remember 'disseminate' by connecting it with: to spread information, ideas, or knowledge widely.",
+    "lessonNumber": 8,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 733,
+    "word": "eclectic",
+    "pronunciation": "/ɪklˈɛktɪk/",
+    "banglaMeaning": "বিভিন্ন উৎস থেকে নির্বাচিত",
+    "englishMeaning": "drawing ideas or styles from a wide range of sources",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a eclectic approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি বিভিন্ন উৎস থেকে নির্বাচিত পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "varied",
+      "selective"
+    ],
+    "antonyms": [
+      "uniform"
+    ],
+    "mnemonic": "Remember 'eclectic' by connecting it with: drawing ideas or styles from a wide range of sources.",
+    "lessonNumber": 8,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 734,
+    "word": "domain",
+    "pronunciation": "/doʊmˈeɪn/",
+    "banglaMeaning": "ক্ষেত্র; পরিসর",
+    "englishMeaning": "an area of knowledge, activity, or influence",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of domain in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় ক্ষেত্র; পরিসর ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "field",
+      "sphere"
+    ],
+    "antonyms": [
+      "—"
+    ],
+    "mnemonic": "Remember 'domain' by connecting it with: an area of knowledge, activity, or influence.",
+    "lessonNumber": 8,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 735,
+    "word": "efficacy",
+    "pronunciation": "/ˈɛfɪkˌæsi/",
+    "banglaMeaning": "কার্যকারিতা",
+    "englishMeaning": "the ability to produce the intended result",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of efficacy in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় কার্যকারিতা ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "effectiveness",
+      "success"
+    ],
+    "antonyms": [
+      "ineffectiveness"
+    ],
+    "mnemonic": "Remember 'efficacy' by connecting it with: the ability to produce the intended result.",
+    "lessonNumber": 8,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 736,
+    "word": "egregious",
+    "pronunciation": "/ɪɡrˈidʒʌs/",
+    "banglaMeaning": "চরমভাবে খারাপ",
+    "englishMeaning": "outstandingly bad or shocking",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a egregious approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি চরমভাবে খারাপ পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "flagrant",
+      "appalling"
+    ],
+    "antonyms": [
+      "commendable"
+    ],
+    "mnemonic": "Remember 'egregious' by connecting it with: outstandingly bad or shocking.",
+    "lessonNumber": 8,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 737,
+    "word": "elucidate",
+    "pronunciation": "/ɪlˈusʌdˌeɪt/",
+    "banglaMeaning": "স্পষ্ট করে ব্যাখ্যা করা",
+    "englishMeaning": "to make something clear by explaining it",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will elucidate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "clarify",
+      "explain"
+    ],
+    "antonyms": [
+      "obscure"
+    ],
+    "mnemonic": "Remember 'elucidate' by connecting it with: to make something clear by explaining it.",
+    "lessonNumber": 8,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 738,
+    "word": "ephemeral",
+    "pronunciation": "/ɪfˈɛmɝʌl/",
+    "banglaMeaning": "ক্ষণস্থায়ী",
+    "englishMeaning": "lasting for a very short time",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a ephemeral approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি ক্ষণস্থায়ী পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "fleeting",
+      "transient"
+    ],
+    "antonyms": [
+      "permanent"
+    ],
+    "mnemonic": "Remember 'ephemeral' by connecting it with: lasting for a very short time.",
+    "lessonNumber": 8,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 739,
+    "word": "exacerbate",
+    "pronunciation": "/ɪɡzˈæsɝbˌeɪt/",
+    "banglaMeaning": "আরও খারাপ করা",
+    "englishMeaning": "to make a problem or situation worse",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will exacerbate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "aggravate",
+      "intensify"
+    ],
+    "antonyms": [
+      "alleviate"
+    ],
+    "mnemonic": "Remember 'exacerbate' by connecting it with: to make a problem or situation worse.",
+    "lessonNumber": 8,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 740,
+    "word": "extrapolate",
+    "pronunciation": "/ɛkstrˈæpʌlˌeɪt/",
+    "banglaMeaning": "তথ্য থেকে অনুমান করে প্রসারিত করা",
+    "englishMeaning": "to estimate unknown values using known information",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will extrapolate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "project",
+      "infer"
+    ],
+    "antonyms": [
+      "—"
+    ],
+    "mnemonic": "Remember 'extrapolate' by connecting it with: to estimate unknown values using known information.",
+    "lessonNumber": 8,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 741,
+    "word": "fastidious",
+    "pronunciation": "/fæstˈɪdiʌs/",
+    "banglaMeaning": "খুঁতখুঁতে ও সূক্ষ্মদর্শী",
+    "englishMeaning": "very attentive to detail and difficult to please",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a fastidious approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি খুঁতখুঁতে ও সূক্ষ্মদর্শী পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "meticulous",
+      "demanding"
+    ],
+    "antonyms": [
+      "careless"
+    ],
+    "mnemonic": "Remember 'fastidious' by connecting it with: very attentive to detail and difficult to please.",
+    "lessonNumber": 8,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 742,
+    "word": "gregarious",
+    "pronunciation": "/ɡrʌɡˈɛriʌs/",
+    "banglaMeaning": "মিশুক",
+    "englishMeaning": "fond of the company of other people",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a gregarious approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি মিশুক পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "sociable",
+      "outgoing"
+    ],
+    "antonyms": [
+      "reserved"
+    ],
+    "mnemonic": "Remember 'gregarious' by connecting it with: fond of the company of other people.",
+    "lessonNumber": 8,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 743,
+    "word": "idiosyncrasy",
+    "pronunciation": "/ˌɪdioʊsˈɪnkrʌsˌi/",
+    "banglaMeaning": "ব্যক্তিবিশেষের স্বতন্ত্র বৈশিষ্ট্য",
+    "englishMeaning": "a distinctive habit or characteristic of an individual",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of idiosyncrasy in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় ব্যক্তিবিশেষের স্বতন্ত্র বৈশিষ্ট্য ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "quirk",
+      "peculiarity"
+    ],
+    "antonyms": [
+      "conformity"
+    ],
+    "mnemonic": "Remember 'idiosyncrasy' by connecting it with: a distinctive habit or characteristic of an individual.",
+    "lessonNumber": 8,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 744,
+    "word": "juxtapose",
+    "pronunciation": "/dʒˌʌkstʌpˈoʊz/",
+    "banglaMeaning": "পাশাপাশি স্থাপন করা",
+    "englishMeaning": "to place two things side by side for comparison",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will juxtapose the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "compare",
+      "contrast"
+    ],
+    "antonyms": [
+      "separate"
+    ],
+    "mnemonic": "Remember 'juxtapose' by connecting it with: to place two things side by side for comparison.",
+    "lessonNumber": 8,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 745,
+    "word": "laconic",
+    "pronunciation": "/lɑkˈɑnɪk/",
+    "banglaMeaning": "অল্পভাষী",
+    "englishMeaning": "using very few words",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a laconic approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি অল্পভাষী পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "concise",
+      "terse"
+    ],
+    "antonyms": [
+      "verbose"
+    ],
+    "mnemonic": "Remember 'laconic' by connecting it with: using very few words.",
+    "lessonNumber": 8,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 746,
+    "word": "latent",
+    "pronunciation": "/lˈeɪtʌnt/",
+    "banglaMeaning": "সুপ্ত",
+    "englishMeaning": "existing but not yet visible or active",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a latent approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি সুপ্ত পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "dormant",
+      "hidden"
+    ],
+    "antonyms": [
+      "manifest"
+    ],
+    "mnemonic": "Remember 'latent' by connecting it with: existing but not yet visible or active.",
+    "lessonNumber": 8,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 747,
+    "word": "lucid",
+    "pronunciation": "/lˈusʌd/",
+    "banglaMeaning": "সহজবোধ্য ও স্পষ্ট",
+    "englishMeaning": "expressed clearly and easy to understand",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a lucid approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি সহজবোধ্য ও স্পষ্ট পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "clear",
+      "intelligible"
+    ],
+    "antonyms": [
+      "confusing"
+    ],
+    "mnemonic": "Remember 'lucid' by connecting it with: expressed clearly and easy to understand.",
+    "lessonNumber": 8,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 748,
+    "word": "mundane",
+    "pronunciation": "/mʌndˈeɪn/",
+    "banglaMeaning": "নিত্যদিনের; সাধারণ",
+    "englishMeaning": "ordinary and lacking excitement",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a mundane approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি নিত্যদিনের; সাধারণ পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "routine",
+      "commonplace"
+    ],
+    "antonyms": [
+      "extraordinary"
+    ],
+    "mnemonic": "Remember 'mundane' by connecting it with: ordinary and lacking excitement.",
+    "lessonNumber": 8,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 749,
+    "word": "nebulous",
+    "pronunciation": "/nˈɛbjʌlʌs/",
+    "banglaMeaning": "অস্পষ্ট ও অনির্দিষ্ট",
+    "englishMeaning": "unclear, vague, or not well defined",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a nebulous approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি অস্পষ্ট ও অনির্দিষ্ট পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "vague",
+      "hazy"
+    ],
+    "antonyms": [
+      "definite"
+    ],
+    "mnemonic": "Remember 'nebulous' by connecting it with: unclear, vague, or not well defined.",
+    "lessonNumber": 8,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 750,
+    "word": "nuance",
+    "pronunciation": "/nˈuɑns/",
+    "banglaMeaning": "সূক্ষ্ম পার্থক্য",
+    "englishMeaning": "a subtle difference in meaning, feeling, or expression",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of nuance in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় সূক্ষ্ম পার্থক্য ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "subtlety",
+      "distinction"
+    ],
+    "antonyms": [
+      "bluntness"
+    ],
+    "mnemonic": "Remember 'nuance' by connecting it with: a subtle difference in meaning, feeling, or expression.",
+    "lessonNumber": 8,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 751,
+    "word": "ostensible",
+    "pronunciation": "/ɑstˈɛnsʌbʌl/",
+    "banglaMeaning": "আপাতদৃষ্টিতে",
+    "englishMeaning": "appearing to be true, but possibly not the actual reason",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a ostensible approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি আপাতদৃষ্টিতে পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "apparent",
+      "supposed"
+    ],
+    "antonyms": [
+      "actual"
+    ],
+    "mnemonic": "Remember 'ostensible' by connecting it with: appearing to be true, but possibly not the actual reason.",
+    "lessonNumber": 8,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 752,
+    "word": "pervasive",
+    "pronunciation": "/pɝvˈeɪsɪv/",
+    "banglaMeaning": "সর্বত্র বিস্তৃত",
+    "englishMeaning": "spreading widely throughout an area or group",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a pervasive approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি সর্বত্র বিস্তৃত পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "widespread",
+      "prevalent"
+    ],
+    "antonyms": [
+      "limited"
+    ],
+    "mnemonic": "Remember 'pervasive' by connecting it with: spreading widely throughout an area or group.",
+    "lessonNumber": 8,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 753,
+    "word": "pragmatic",
+    "pronunciation": "/præɡmˈætɪk/",
+    "banglaMeaning": "বাস্তববাদী",
+    "englishMeaning": "dealing with problems in a practical way",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a pragmatic approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি বাস্তববাদী পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "practical",
+      "realistic"
+    ],
+    "antonyms": [
+      "idealistic"
+    ],
+    "mnemonic": "Remember 'pragmatic' by connecting it with: dealing with problems in a practical way.",
+    "lessonNumber": 8,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 754,
+    "word": "preclude",
+    "pronunciation": "/prɪklˈud/",
+    "banglaMeaning": "আগেই বাধা দেওয়া",
+    "englishMeaning": "to prevent something from happening",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will preclude the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "prevent",
+      "prohibit"
+    ],
+    "antonyms": [
+      "allow"
+    ],
+    "mnemonic": "Remember 'preclude' by connecting it with: to prevent something from happening.",
+    "lessonNumber": 8,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 755,
+    "word": "insufficient",
+    "pronunciation": "/ˌɪnsʌfˈɪʃʌnt/",
+    "banglaMeaning": "অপর্যাপ্ত",
+    "englishMeaning": "not enough for a particular purpose",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a insufficient approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি অপর্যাপ্ত পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "inadequate",
+      "lacking"
+    ],
+    "antonyms": [
+      "sufficient"
+    ],
+    "mnemonic": "Remember 'insufficient' by connecting it with: not enough for a particular purpose.",
+    "lessonNumber": 8,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 756,
+    "word": "intact",
+    "pronunciation": "/ˌɪntˈækt/",
+    "banglaMeaning": "অক্ষত",
+    "englishMeaning": "not damaged or altered",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a intact approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি অক্ষত পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "whole",
+      "undamaged"
+    ],
+    "antonyms": [
+      "damaged"
+    ],
+    "mnemonic": "Remember 'intact' by connecting it with: not damaged or altered.",
+    "lessonNumber": 8,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 757,
+    "word": "proliferate",
+    "pronunciation": "/proʊlˈɪfɝˌeɪt/",
+    "banglaMeaning": "দ্রুত বৃদ্ধি পাওয়া",
+    "englishMeaning": "to increase rapidly in number or amount",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will proliferate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "multiply",
+      "expand"
+    ],
+    "antonyms": [
+      "dwindle"
+    ],
+    "mnemonic": "Remember 'proliferate' by connecting it with: to increase rapidly in number or amount.",
+    "lessonNumber": 8,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 758,
+    "word": "rebut",
+    "pronunciation": "/rɪbˈʌt/",
+    "banglaMeaning": "খণ্ডন করা",
+    "englishMeaning": "to argue against a statement or claim",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will rebut the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "refute",
+      "counter"
+    ],
+    "antonyms": [
+      "support"
+    ],
+    "mnemonic": "Remember 'rebut' by connecting it with: to argue against a statement or claim.",
+    "lessonNumber": 8,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 759,
+    "word": "manifest",
+    "pronunciation": "/mˈænʌfˌɛst/",
+    "banglaMeaning": "প্রকাশ পাওয়া; সুস্পষ্ট",
+    "englishMeaning": "to show or demonstrate clearly; obvious",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of manifest in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় প্রকাশ পাওয়া; সুস্পষ্ট ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "display",
+      "evident"
+    ],
+    "antonyms": [
+      "conceal"
+    ],
+    "mnemonic": "Remember 'manifest' by connecting it with: to show or demonstrate clearly; obvious.",
+    "lessonNumber": 8,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 760,
+    "word": "notwithstanding",
+    "pronunciation": "/nˌɑtwɪθstˈændɪŋ/",
+    "banglaMeaning": "সত্ত্বেও",
+    "englishMeaning": "in spite of something",
+    "partOfSpeech": "adverb",
+    "exampleSentence": "The report discussed the role of notwithstanding in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় সত্ত্বেও ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "despite",
+      "nevertheless"
+    ],
+    "antonyms": [
+      "because of"
+    ],
+    "mnemonic": "Remember 'notwithstanding' by connecting it with: in spite of something.",
+    "lessonNumber": 8,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 761,
+    "word": "recalcitrant",
+    "pronunciation": "/rɪkˈælsɪtrʌnt/",
+    "banglaMeaning": "অবাধ্য ও নিয়ন্ত্রণে অনিচ্ছুক",
+    "englishMeaning": "stubbornly refusing to obey rules or authority",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a recalcitrant approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি অবাধ্য ও নিয়ন্ত্রণে অনিচ্ছুক পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "defiant",
+      "obstinate"
+    ],
+    "antonyms": [
+      "compliant"
+    ],
+    "mnemonic": "Remember 'recalcitrant' by connecting it with: stubbornly refusing to obey rules or authority.",
+    "lessonNumber": 8,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 762,
+    "word": "offset",
+    "pronunciation": "/ɔfsˈɛt/",
+    "banglaMeaning": "ক্ষতিপূরণ করা; ভারসাম্য আনা",
+    "englishMeaning": "to counterbalance or compensate for something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of offset in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় ক্ষতিপূরণ করা; ভারসাম্য আনা ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "counteract",
+      "balance"
+    ],
+    "antonyms": [
+      "worsen"
+    ],
+    "mnemonic": "Remember 'offset' by connecting it with: to counterbalance or compensate for something.",
+    "lessonNumber": 8,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 763,
+    "word": "paradigm",
+    "pronunciation": "/pˈɛrʌdˌaɪm/",
+    "banglaMeaning": "ধারণাগত কাঠামো",
+    "englishMeaning": "a typical example or model of something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of paradigm in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় ধারণাগত কাঠামো ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "model",
+      "pattern"
+    ],
+    "antonyms": [
+      "—"
+    ],
+    "mnemonic": "Remember 'paradigm' by connecting it with: a typical example or model of something.",
+    "lessonNumber": 8,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 764,
+    "word": "reciprocal",
+    "pronunciation": "/rɪsˈɪprʌkʌl/",
+    "banglaMeaning": "পারস্পরিক",
+    "englishMeaning": "given, felt, or done in return",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a reciprocal approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি পারস্পরিক পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "mutual",
+      "shared"
+    ],
+    "antonyms": [
+      "one-sided"
+    ],
+    "mnemonic": "Remember 'reciprocal' by connecting it with: given, felt, or done in return.",
+    "lessonNumber": 8,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 765,
+    "word": "redundant",
+    "pronunciation": "/rɪdˈʌndʌnt/",
+    "banglaMeaning": "অপ্রয়োজনীয় পুনরাবৃত্ত",
+    "englishMeaning": "not needed because it is repeated or no longer useful",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a redundant approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি অপ্রয়োজনীয় পুনরাবৃত্ত পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "superfluous",
+      "unnecessary"
+    ],
+    "antonyms": [
+      "essential"
+    ],
+    "mnemonic": "Remember 'redundant' by connecting it with: not needed because it is repeated or no longer useful.",
+    "lessonNumber": 8,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 766,
+    "word": "potential",
+    "pronunciation": "/pʌtˈɛnʃʌl/",
+    "banglaMeaning": "সম্ভাবনা; সম্ভাব্য",
+    "englishMeaning": "having the capacity to develop or become something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of potential in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় সম্ভাবনা; সম্ভাব্য ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "possible",
+      "prospective"
+    ],
+    "antonyms": [
+      "impossible"
+    ],
+    "mnemonic": "Remember 'potential' by connecting it with: having the capacity to develop or become something.",
+    "lessonNumber": 8,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 767,
+    "word": "precede",
+    "pronunciation": "/prɪsˈid/",
+    "banglaMeaning": "পূর্বে ঘটা",
+    "englishMeaning": "to come before something in time or order",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of precede in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় পূর্বে ঘটা ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "predate",
+      "lead"
+    ],
+    "antonyms": [
+      "follow"
+    ],
+    "mnemonic": "Remember 'precede' by connecting it with: to come before something in time or order.",
+    "lessonNumber": 8,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 768,
+    "word": "salient",
+    "pronunciation": "/sˈeɪliʌnt/",
+    "banglaMeaning": "বিশেষভাবে গুরুত্বপূর্ণ",
+    "englishMeaning": "most noticeable or important",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a salient approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি বিশেষভাবে গুরুত্বপূর্ণ পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "prominent",
+      "notable"
+    ],
+    "antonyms": [
+      "insignificant"
+    ],
+    "mnemonic": "Remember 'salient' by connecting it with: most noticeable or important.",
+    "lessonNumber": 8,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 769,
+    "word": "predict",
+    "pronunciation": "/prɪdˈɪkt/",
+    "banglaMeaning": "পূর্বাভাস দেওয়া",
+    "englishMeaning": "to say what is likely to happen in the future",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will predict the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "forecast",
+      "anticipate"
+    ],
+    "antonyms": [
+      "recount"
+    ],
+    "mnemonic": "Remember 'predict' by connecting it with: to say what is likely to happen in the future.",
+    "lessonNumber": 8,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 770,
+    "word": "principle",
+    "pronunciation": "/prˈɪnsʌpʌl/",
+    "banglaMeaning": "নীতি; মূলনীতি",
+    "englishMeaning": "a basic truth, rule, or belief that guides behaviour",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of principle in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় নীতি; মূলনীতি ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "rule",
+      "doctrine"
+    ],
+    "antonyms": [
+      "exception"
+    ],
+    "mnemonic": "Remember 'principle' by connecting it with: a basic truth, rule, or belief that guides behaviour.",
+    "lessonNumber": 8,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 771,
+    "word": "sporadic",
+    "pronunciation": "/spɝˈædɪk/",
+    "banglaMeaning": "বিক্ষিপ্ত ও অনিয়মিত",
+    "englishMeaning": "happening occasionally and at irregular intervals",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a sporadic approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি বিক্ষিপ্ত ও অনিয়মিত পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "occasional",
+      "intermittent"
+    ],
+    "antonyms": [
+      "constant"
+    ],
+    "mnemonic": "Remember 'sporadic' by connecting it with: happening occasionally and at irregular intervals.",
+    "lessonNumber": 8,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 772,
+    "word": "promote",
+    "pronunciation": "/prʌmˈoʊt/",
+    "banglaMeaning": "উন্নীত করা; প্রসার করা",
+    "englishMeaning": "to support, encourage, or help something develop",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will promote the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "advance",
+      "encourage"
+    ],
+    "antonyms": [
+      "hinder"
+    ],
+    "mnemonic": "Remember 'promote' by connecting it with: to support, encourage, or help something develop.",
+    "lessonNumber": 8,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 773,
+    "word": "proportion",
+    "pronunciation": "/prʌpˈɔrʃʌn/",
+    "banglaMeaning": "অনুপাত",
+    "englishMeaning": "the relationship of one part to the whole in size or amount",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of proportion in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় অনুপাত ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "ratio",
+      "fraction"
+    ],
+    "antonyms": [
+      "disproportion"
+    ],
+    "mnemonic": "Remember 'proportion' by connecting it with: the relationship of one part to the whole in size or amount.",
+    "lessonNumber": 8,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 774,
+    "word": "publish",
+    "pronunciation": "/pˈʌblɪʃ/",
+    "banglaMeaning": "প্রকাশ করা",
+    "englishMeaning": "to prepare and issue written or digital material for the public",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will publish the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "issue",
+      "release"
+    ],
+    "antonyms": [
+      "suppress"
+    ],
+    "mnemonic": "Remember 'publish' by connecting it with: to prepare and issue written or digital material for the public.",
+    "lessonNumber": 8,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 775,
+    "word": "pursue",
+    "pronunciation": "/pɝsˈu/",
+    "banglaMeaning": "অনুসরণ করা; চেষ্টা চালানো",
+    "englishMeaning": "to follow or work toward achieving something",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will pursue the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "seek",
+      "chase"
+    ],
+    "antonyms": [
+      "abandon"
+    ],
+    "mnemonic": "Remember 'pursue' by connecting it with: to follow or work toward achieving something.",
+    "lessonNumber": 8,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 776,
+    "word": "qualify",
+    "pronunciation": "/kwˈɑlʌfˌaɪ/",
+    "banglaMeaning": "যোগ্যতা অর্জন করা",
+    "englishMeaning": "to meet the requirements for a role or activity",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will qualify the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "meet criteria",
+      "certify"
+    ],
+    "antonyms": [
+      "disqualify"
+    ],
+    "mnemonic": "Remember 'qualify' by connecting it with: to meet the requirements for a role or activity.",
+    "lessonNumber": 8,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 777,
+    "word": "random",
+    "pronunciation": "/rˈændʌm/",
+    "banglaMeaning": "এলোমেলো",
+    "englishMeaning": "made or chosen without a particular pattern or plan",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a random approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি এলোমেলো পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "arbitrary",
+      "haphazard"
+    ],
+    "antonyms": [
+      "systematic"
+    ],
+    "mnemonic": "Remember 'random' by connecting it with: made or chosen without a particular pattern or plan.",
+    "lessonNumber": 8,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 778,
+    "word": "regulate",
+    "pronunciation": "/rˈɛɡjʌlˌeɪt/",
+    "banglaMeaning": "নিয়ন্ত্রণ করা",
+    "englishMeaning": "to control an activity or process by rules",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will regulate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "control",
+      "govern"
+    ],
+    "antonyms": [
+      "disregulate"
+    ],
+    "mnemonic": "Remember 'regulate' by connecting it with: to control an activity or process by rules.",
+    "lessonNumber": 8,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 779,
+    "word": "substantiate",
+    "pronunciation": "/sʌbstˈæntʃiˌeɪt/",
+    "banglaMeaning": "প্রমাণ দিয়ে প্রতিষ্ঠা করা",
+    "englishMeaning": "to provide evidence supporting a claim",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will substantiate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "verify",
+      "corroborate"
+    ],
+    "antonyms": [
+      "refute"
+    ],
+    "mnemonic": "Remember 'substantiate' by connecting it with: to provide evidence supporting a claim.",
+    "lessonNumber": 8,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 780,
+    "word": "ubiquitous",
+    "pronunciation": "/jubˈɪkwɪtʌs/",
+    "banglaMeaning": "সর্বত্র বিদ্যমান",
+    "englishMeaning": "present or found everywhere",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a ubiquitous approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি সর্বত্র বিদ্যমান পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "omnipresent",
+      "universal"
+    ],
+    "antonyms": [
+      "rare"
+    ],
+    "mnemonic": "Remember 'ubiquitous' by connecting it with: present or found everywhere.",
+    "lessonNumber": 8,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 781,
+    "word": "unequivocal",
+    "pronunciation": "/ˌʌnɪkwˈɪvʌkʌl/",
+    "banglaMeaning": "দ্ব্যর্থহীন",
+    "englishMeaning": "leaving no doubt or uncertainty",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a unequivocal approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি দ্ব্যর্থহীন পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "unambiguous",
+      "definite"
+    ],
+    "antonyms": [
+      "ambiguous"
+    ],
+    "mnemonic": "Remember 'unequivocal' by connecting it with: leaving no doubt or uncertainty.",
+    "lessonNumber": 8,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 782,
+    "word": "reside",
+    "pronunciation": "/rɪzˈaɪd/",
+    "banglaMeaning": "বাস করা",
+    "englishMeaning": "to live in a particular place",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will reside the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "live",
+      "dwell"
+    ],
+    "antonyms": [
+      "depart"
+    ],
+    "mnemonic": "Remember 'reside' by connecting it with: to live in a particular place.",
+    "lessonNumber": 8,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 783,
+    "word": "unprecedented",
+    "pronunciation": "/ʌnprˈɛsɪdˌɛntɪd/",
+    "banglaMeaning": "নজিরবিহীন",
+    "englishMeaning": "never having happened or existed before",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a unprecedented approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি নজিরবিহীন পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "unparalleled",
+      "novel"
+    ],
+    "antonyms": [
+      "common"
+    ],
+    "mnemonic": "Remember 'unprecedented' by connecting it with: never having happened or existed before.",
+    "lessonNumber": 8,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 784,
+    "word": "venerate",
+    "pronunciation": "/vˈɛnɝˌeɪt/",
+    "banglaMeaning": "শ্রদ্ধা করা",
+    "englishMeaning": "to regard with deep respect",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will venerate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "revere",
+      "honour"
+    ],
+    "antonyms": [
+      "despise"
+    ],
+    "mnemonic": "Remember 'venerate' by connecting it with: to regard with deep respect.",
+    "lessonNumber": 8,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 785,
+    "word": "retrospective",
+    "pronunciation": "/rˌɛtrʌspˈɛktɪv/",
+    "banglaMeaning": "অতীতমুখী; পশ্চাৎদৃষ্টিমূলক",
+    "englishMeaning": "looking back on or dealing with past events",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a retrospective approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি অতীতমুখী; পশ্চাৎদৃষ্টিমূলক পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "backward-looking",
+      "reflective"
+    ],
+    "antonyms": [
+      "prospective"
+    ],
+    "mnemonic": "Remember 'retrospective' by connecting it with: looking back on or dealing with past events.",
+    "lessonNumber": 8,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 786,
+    "word": "robust",
+    "pronunciation": "/roʊbˈʌst/",
+    "banglaMeaning": "মজবুত; শক্তিশালী",
+    "englishMeaning": "strong and effective, or able to withstand difficult conditions",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a robust approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি মজবুত; শক্তিশালী পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "strong",
+      "resilient"
+    ],
+    "antonyms": [
+      "fragile"
+    ],
+    "mnemonic": "Remember 'robust' by connecting it with: strong and effective, or able to withstand difficult conditions.",
+    "lessonNumber": 8,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 787,
+    "word": "sequence",
+    "pronunciation": "/sˈikwʌns/",
+    "banglaMeaning": "ধারাবাহিক ক্রম",
+    "englishMeaning": "a particular order in which things follow one another",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of sequence in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় ধারাবাহিক ক্রম ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "series",
+      "succession"
+    ],
+    "antonyms": [
+      "disorder"
+    ],
+    "mnemonic": "Remember 'sequence' by connecting it with: a particular order in which things follow one another.",
+    "lessonNumber": 8,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 788,
+    "word": "significant",
+    "pronunciation": "/sʌɡnˈɪfɪkʌnt/",
+    "banglaMeaning": "তাৎপর্যপূর্ণ",
+    "englishMeaning": "important or large enough to have an effect",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a significant approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি তাৎপর্যপূর্ণ পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "important",
+      "notable"
+    ],
+    "antonyms": [
+      "insignificant"
+    ],
+    "mnemonic": "Remember 'significant' by connecting it with: important or large enough to have an effect.",
+    "lessonNumber": 8,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 789,
+    "word": "solely",
+    "pronunciation": "/sˈoʊʌli/",
+    "banglaMeaning": "শুধুমাত্র",
+    "englishMeaning": "only and not involving anything or anyone else",
+    "partOfSpeech": "adverb",
+    "exampleSentence": "The report discussed the role of solely in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় শুধুমাত্র ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "exclusively",
+      "merely"
+    ],
+    "antonyms": [
+      "jointly"
+    ],
+    "mnemonic": "Remember 'solely' by connecting it with: only and not involving anything or anyone else.",
+    "lessonNumber": 8,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 790,
+    "word": "spectrum",
+    "pronunciation": "/spˈɛktrʌm/",
+    "banglaMeaning": "বিস্তৃত পরিসর",
+    "englishMeaning": "a broad range of related ideas, qualities, or objects",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of spectrum in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় বিস্তৃত পরিসর ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "range",
+      "scope"
+    ],
+    "antonyms": [
+      "—"
+    ],
+    "mnemonic": "Remember 'spectrum' by connecting it with: a broad range of related ideas, qualities, or objects.",
+    "lessonNumber": 8,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 791,
+    "word": "submit",
+    "pronunciation": "/sʌbmˈɪt/",
+    "banglaMeaning": "জমা দেওয়া; মেনে নেওয়া",
+    "englishMeaning": "to present something for consideration or accept authority",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will submit the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "present",
+      "yield"
+    ],
+    "antonyms": [
+      "withhold"
+    ],
+    "mnemonic": "Remember 'submit' by connecting it with: to present something for consideration or accept authority.",
+    "lessonNumber": 8,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 792,
+    "word": "supplement",
+    "pronunciation": "/sˈʌplʌmʌnt/",
+    "banglaMeaning": "পরিপূরক হিসেবে যোগ করা",
+    "englishMeaning": "to add something extra to improve or complete it",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will supplement the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "complement",
+      "add to"
+    ],
+    "antonyms": [
+      "reduce"
+    ],
+    "mnemonic": "Remember 'supplement' by connecting it with: to add something extra to improve or complete it.",
+    "lessonNumber": 8,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 793,
+    "word": "surpass",
+    "pronunciation": "/sɝpˈæs/",
+    "banglaMeaning": "ছাড়িয়ে যাওয়া",
+    "englishMeaning": "to be better or greater than something else",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will surpass the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "exceed",
+      "outdo"
+    ],
+    "antonyms": [
+      "fall short"
+    ],
+    "mnemonic": "Remember 'surpass' by connecting it with: to be better or greater than something else.",
+    "lessonNumber": 8,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 794,
+    "word": "vindicate",
+    "pronunciation": "/vˈɪndʌkeɪt/",
+    "banglaMeaning": "ন্যায়সঙ্গত প্রমাণ করা",
+    "englishMeaning": "to clear someone of blame or prove something justified",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will vindicate the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "exonerate",
+      "justify"
+    ],
+    "antonyms": [
+      "condemn"
+    ],
+    "mnemonic": "Remember 'vindicate' by connecting it with: to clear someone of blame or prove something justified.",
+    "lessonNumber": 8,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 795,
+    "word": "transmit",
+    "pronunciation": "/trænzmˈɪt/",
+    "banglaMeaning": "প্রেরণ করা",
+    "englishMeaning": "to send or pass something from one person or place to another",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will transmit the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "convey",
+      "transfer"
+    ],
+    "antonyms": [
+      "withhold"
+    ],
+    "mnemonic": "Remember 'transmit' by connecting it with: to send or pass something from one person or place to another.",
+    "lessonNumber": 8,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 796,
+    "word": "trigger",
+    "pronunciation": "/trˈɪɡɝ/",
+    "banglaMeaning": "সূচনা করা; উদ্দীপিত করা",
+    "englishMeaning": "to cause something to start or happen",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The committee will trigger the proposal after reviewing all available evidence.",
+    "exampleTranslation": "সব প্রমাণ পর্যালোচনার পর কমিটি প্রস্তাবটি নিয়ে সিদ্ধান্ত নেবে।",
+    "synonyms": [
+      "cause",
+      "initiate"
+    ],
+    "antonyms": [
+      "prevent"
+    ],
+    "mnemonic": "Remember 'trigger' by connecting it with: to cause something to start or happen.",
+    "lessonNumber": 8,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 797,
+    "word": "volatile",
+    "pronunciation": "/vˈɑlʌtʌl/",
+    "banglaMeaning": "অস্থির; দ্রুত পরিবর্তনশীল",
+    "englishMeaning": "likely to change suddenly or become dangerous",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The researchers adopted a volatile approach to examine the complex issue.",
+    "exampleTranslation": "জটিল বিষয়টি বিশ্লেষণ করতে গবেষকেরা একটি অস্থির; দ্রুত পরিবর্তনশীল পদ্ধতি গ্রহণ করেন।",
+    "synonyms": [
+      "unstable",
+      "unpredictable"
+    ],
+    "antonyms": [
+      "stable"
+    ],
+    "mnemonic": "Remember 'volatile' by connecting it with: likely to change suddenly or become dangerous.",
+    "lessonNumber": 8,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 798,
+    "word": "wane",
+    "pronunciation": "/wˈeɪn/",
+    "banglaMeaning": "ক্ষীণ হওয়া",
+    "englishMeaning": "to decrease gradually in strength or intensity",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of wane in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় ক্ষীণ হওয়া ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "diminish",
+      "decline"
+    ],
+    "antonyms": [
+      "wax"
+    ],
+    "mnemonic": "Remember 'wane' by connecting it with: to decrease gradually in strength or intensity.",
+    "lessonNumber": 8,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 799,
+    "word": "viable",
+    "pronunciation": "/vˈaɪʌbʌl/",
+    "banglaMeaning": "কার্যকর ও বাস্তবসম্মত",
+    "englishMeaning": "capable of working successfully or being done",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of viable in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় কার্যকর ও বাস্তবসম্মত ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "feasible",
+      "workable"
+    ],
+    "antonyms": [
+      "impractical"
+    ],
+    "mnemonic": "Remember 'viable' by connecting it with: capable of working successfully or being done.",
+    "lessonNumber": 8,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 800,
+    "word": "widespread",
+    "pronunciation": "/wˈaɪdsprˈɛd/",
+    "banglaMeaning": "ব্যাপকভাবে বিস্তৃত",
+    "englishMeaning": "existing or happening over a large area or among many people",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report discussed the role of widespread in the research process.",
+    "exampleTranslation": "প্রতিবেদনে গবেষণা প্রক্রিয়ায় ব্যাপকভাবে বিস্তৃত ভূমিকা আলোচনা করা হয়েছে।",
+    "synonyms": [
+      "prevalent",
+      "extensive"
+    ],
+    "antonyms": [
+      "limited"
+    ],
+    "mnemonic": "Remember 'widespread' by connecting it with: existing or happening over a large area or among many people.",
+    "lessonNumber": 8,
+    "dayNumber": 10
+  }
+]

@@ -5,18 +5,12 @@ const express = require("express");
 const cors = require("cors");
 const connectDB = require("./config/db");
 
+// Routes
 const authRoutes = require("./routes/authRoutes");
 const userRoutes = require("./routes/userRoutes");
 const wordRoutes = require("./routes/wordRoutes");
 const quizRoutes = require("./routes/quizRoutes");
-
-console.log(
-  "QUIZ ROUTE DETAILS:",
-  quizRoutes.stack.map((layer) => ({
-    path: layer.route?.path,
-    methods: layer.route?.methods,
-  }))
-);
+const geminiRoutes = require("./routes/geminiRoutes");
 
 const app = express();
 
@@ -34,6 +28,7 @@ app.use("/api/auth", authRoutes);
 app.use("/api/users", userRoutes);
 app.use("/api/words", wordRoutes);
 app.use("/api/quiz", quizRoutes);
+app.use("/api/gemini", geminiRoutes);
 
 // Start Server
 const PORT = process.env.PORT || 5000;

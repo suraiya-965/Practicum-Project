@@ -10,10 +10,7 @@ const shuffle = (array) => {
   for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
 
-    [result[i], result[j]] = [
-      result[j],
-      result[i],
-    ];
+    [result[i], result[j]] = [result[j], result[i]];
   }
 
   return result;
@@ -72,7 +69,7 @@ const generateQuiz = async (req, res) => {
       });
     }
 
-    // Prevent retaking a completed quiz
+    // Prevent retaking completed quiz
     const existingQuiz = userProgress.finalQuizzes.find(
       (quiz) =>
         quiz.lessonNumber === lessonNumber &&
@@ -101,42 +98,33 @@ const generateQuiz = async (req, res) => {
 
     const sessionQuestions = [];
 
-    const publicQuestions = selectedWords.map(
-      (word, index) => {
-        const distractors = shuffle(
-          words.filter(
-            (item) =>
-              item._id.toString() !== word._id.toString()
-          )
-        ).slice(0, 3);
+    const publicQuestions = selectedWords.map((word, index) => {
+      const distractors = shuffle(
+        words.filter(
+          (item) => item._id.toString() !== word._id.toString()
+        )
+      ).slice(0, 3);
 
-        const optionWords = shuffle([
-          word,
-          ...distractors,
-        ]);
+      const optionWords = shuffle([word, ...distractors]);
 
-        const options = optionWords.map((item) => ({
-          optionId: item._id.toString(),
-          meaning: item.banglaMeaning,
-        }));
+      const options = optionWords.map((item) => ({
+        optionId: item._id.toString(),
+        meaning: item.banglaMeaning,
+      }));
 
-        // Save correct answer privately
-        sessionQuestions.push({
-          wordId: word._id,
-          correctOptionId: word._id,
-          allowedOptionIds: optionWords.map(
-            (item) => item._id
-          ),
-        });
+      sessionQuestions.push({
+        wordId: word._id,
+        correctOptionId: word._id,
+        allowedOptionIds: optionWords.map((item) => item._id),
+      });
 
-        return {
-          questionNumber: index + 1,
-          wordId: word._id.toString(),
-          question: word.word,
-          options,
-        };
-      }
-    );
+      return {
+        questionNumber: index + 1,
+        wordId: word._id.toString(),
+        question: word.word,
+        options,
+      };
+    });
 
     // Save active quiz session
     userProgress.activeQuiz = {
@@ -147,7 +135,7 @@ const generateQuiz = async (req, res) => {
 
     await userProgress.save();
 
-    res.status(200).json({
+    return res.status(200).json({
       message: "Quiz generated successfully.",
       lessonNumber,
       totalQuestions: 20,
@@ -156,9 +144,8 @@ const generateQuiz = async (req, res) => {
   } catch (error) {
     console.error("Generate quiz error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       message: "Failed to generate quiz.",
-      error: error.message,
     });
   }
 };
@@ -192,9 +179,7 @@ const submitQuiz = async (req, res) => {
         (answer) =>
           !answer ||
           !mongoose.Types.ObjectId.isValid(answer.wordId) ||
-          !mongoose.Types.ObjectId.isValid(
-            answer.selectedOptionId
-          )
+          !mongoose.Types.ObjectId.isValid(answer.selectedOptionId)
       )
     ) {
       return res.status(400).json({
@@ -213,7 +198,6 @@ const submitQuiz = async (req, res) => {
       });
     }
 
-    // Find user's saved progress
     const userProgress = await Progress.findOne({
       user: userId,
     });
@@ -221,6 +205,13 @@ const submitQuiz = async (req, res) => {
     if (!userProgress) {
       return res.status(404).json({
         message: "User progress not found.",
+      });
+    }
+
+    // Verify lesson is unlocked
+    if (!userProgress.unlockedLessons.includes(lessonNumber)) {
+      return res.status(403).json({
+        message: "This lesson is locked.",
       });
     }
 
@@ -280,18 +271,14 @@ const submitQuiz = async (req, res) => {
       );
 
       const allowedOptions =
-        sessionQuestion.allowedOptionIds.map(
-          (id) => id.toString()
-        );
+        sessionQuestion.allowedOptionIds.map((id) => id.toString());
 
-      // Check selected option belongs to this question
       if (!allowedOptions.includes(selectedOptionId)) {
         return res.status(400).json({
           message: "Invalid option selected.",
         });
       }
 
-      // Compare with server-side correct answer
       if (
         selectedOptionId ===
         sessionQuestion.correctOptionId.toString()
@@ -302,7 +289,7 @@ const submitQuiz = async (req, res) => {
 
     const percentage = (score / 20) * 100;
 
-    // Save quiz result
+    // Save completed quiz
     userProgress.finalQuizzes.push({
       lessonNumber,
       score,
@@ -317,14 +304,8 @@ const submitQuiz = async (req, res) => {
 
     // Unlock next lesson regardless of score
     if (lessonNumber < 10) {
-      if (
-        !userProgress.unlockedLessons.includes(
-          lessonNumber + 1
-        )
-      ) {
-        userProgress.unlockedLessons.push(
-          lessonNumber + 1
-        );
+      if (!userProgress.unlockedLessons.includes(lessonNumber + 1)) {
+        userProgress.unlockedLessons.push(lessonNumber + 1);
       }
 
       userProgress.currentLesson = Math.max(
@@ -335,27 +316,62 @@ const submitQuiz = async (req, res) => {
       userProgress.currentDay = 1;
     }
 
+    // Calculate aggregate score
+    const completedQuizzes = userProgress.finalQuizzes.filter(
+      (quiz) => quiz.isCompleted
+    );
+
+    const totalObtainedMarks = completedQuizzes.reduce(
+      (total, quiz) => total + quiz.score,
+      0
+    );
+
+    const totalFullMarks = completedQuizzes.reduce(
+      (total, quiz) => total + quiz.totalQuestions,
+      0
+    );
+
+    const overallScore =
+      totalFullMarks > 0
+        ? (totalObtainedMarks / totalFullMarks) * 100
+        : 0;
+
+    // Course completion
+    const courseCompleted =
+      lessonNumber === 10 &&
+      completedQuizzes.length === 10;
+
+    // Certificate eligibility
+    const certificateEligible =
+      courseCompleted && overallScore >= 70;
+
     await userProgress.save();
 
-    res.status(200).json({
+    return res.status(200).json({
       message: "Quiz submitted successfully.",
       lessonNumber,
       score,
       totalQuestions: 20,
       percentage,
       isCompleted: true,
+
       unlockedNextLesson: lessonNumber < 10,
       nextLesson:
-        lessonNumber < 10
-          ? lessonNumber + 1
-          : null,
+        lessonNumber < 10 ? lessonNumber + 1 : null,
+
+      completedQuizCount: completedQuizzes.length,
+      totalObtainedMarks,
+      totalFullMarks,
+      overallScore: Number(overallScore.toFixed(2)),
+
+      courseCompleted,
+      certificateEligible,
     });
   } catch (error) {
     console.error("Submit quiz error:", error);
 
-    res.status(500).json({
+    return res.status(500).json({
       message: "Failed to submit quiz.",
-      error: error.message,
     });
   }
 };

@@ -3,40 +3,55 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
+
+interface DailyActivities {
+  wordsCompleted: boolean;
+  storyCompleted: boolean;
+  writingCompleted: boolean;
+}
+
+interface TodayLearningPlan {
+  dayNumber: number;
+  activities: DailyActivities;
+  completedActivities: number;
+  totalActivities: number;
+  progressPercentage: number;
+  isCompleted: boolean;
+}
+
+interface ProgressResponse {
+  message: string;
+  currentLesson: number;
+  currentDay: number;
+  todayLearningPlan: TodayLearningPlan;
+  lessons: {
+    lessonNumber: number;
+    isUnlocked: boolean;
+    completedDays: number;
+  }[];
+}
 
 const learningTasks = [
   {
     title: "Learn 10 New Words",
-    description: "Day 1 vocabulary list",
-    time: "Completed",
-    completed: true,
+    description: "Complete all 10 vocabulary words",
+    time: "10 min",
+    key: "wordsCompleted" as const,
   },
   {
     title: "Read AI Story",
     description: "Practice with a short, AI-generated story",
     time: "5 min",
-    completed: false,
+    key: "storyCompleted" as const,
   },
   {
     title: "AI Writing Practice",
     description: "Write a short paragraph with AI support",
     time: "10 min",
-    completed: false,
+    key: "writingCompleted" as const,
   },
-  {
-    title: "Daily Quiz",
-    description: "Test your learning and track progress",
-    time: "5 min",
-    completed: false,
-  },
-];
-
-const lessons = [
-  { id: 1, title: "Lesson 1: Basic Vocabulary", progress: 30 },
-  { id: 2, title: "Lesson 2: Daily Life", progress: 0 },
-  { id: 3, title: "Lesson 3: At Home", progress: 0 },
 ];
 
 const weakWords = [
@@ -49,7 +64,60 @@ const weakWords = [
 
 export default function DashboardPage() {
   const [profileOpen, setProfileOpen] = useState(false);
-  const [tasks, setTasks] = useState(learningTasks);
+
+  const [progressData, setProgressData] =
+    useState<ProgressResponse | null>(null);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Fetch learning progress from backend
+  useEffect(() => {
+    const fetchLearningProgress = async () => {
+      try {
+        const token = localStorage.getItem("token");
+
+        if (!token) {
+          window.location.href = "/login";
+          return;
+        }
+
+        const response = await fetch(
+          "http://localhost:5000/api/users/progress",
+          {
+            method: "GET",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            },
+            cache: "no-store",
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.message || "Failed to fetch learning progress."
+          );
+        }
+
+        setProgressData(data);
+      } catch (err) {
+        console.error("Dashboard progress error:", err);
+
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Something went wrong."
+        );
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchLearningProgress();
+  }, []);
 
   const handleLogout = () => {
     localStorage.removeItem("token");
@@ -57,15 +125,22 @@ export default function DashboardPage() {
     window.location.href = "/";
   };
 
-  const toggleTask = (index: number) => {
-    setTasks((previous) =>
-      previous.map((task, i) =>
-        i === index ? { ...task, completed: !task.completed } : task
-      )
-    );
-  };
+  const activities = progressData?.todayLearningPlan?.activities;
 
-  const completedTasks = tasks.filter((task) => task.completed).length;
+  const completedTasks = learningTasks.filter(
+    (task) => activities?.[task.key] === true
+  ).length;
+
+  const totalTasks = learningTasks.length;
+
+  const dailyProgress = Math.round(
+    (completedTasks / totalTasks) * 100
+  );
+
+  const currentLesson = progressData?.currentLesson ?? 1;
+  const currentDay = progressData?.currentDay ?? 1;
+
+  const lessons = progressData?.lessons ?? [];
 
   return (
     <main className="min-h-screen bg-white text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-white">
@@ -74,7 +149,6 @@ export default function DashboardPage() {
       <header className="border-b border-slate-100 bg-white transition-colors duration-300 dark:border-slate-800 dark:bg-slate-900">
         <nav className="mx-auto flex max-w-[1500px] items-center justify-between gap-4 px-5 py-3 md:px-10 lg:px-14">
 
-          {/* Logo */}
           <Link href="/dashboard" className="shrink-0">
             <Image
               src="/images/logo.png"
@@ -86,7 +160,6 @@ export default function DashboardPage() {
             />
           </Link>
 
-          {/* Navigation */}
           <div className="flex items-center gap-2 sm:gap-4 lg:gap-6">
 
             <Link
@@ -110,7 +183,6 @@ export default function DashboardPage() {
               Quizzes
             </Link>
 
-            {/* Search */}
             <button
               type="button"
               aria-label="Search"
@@ -119,7 +191,6 @@ export default function DashboardPage() {
               🔍
             </button>
 
-            {/* Theme */}
             <ThemeToggle />
 
             {/* Profile Dropdown */}
@@ -170,6 +241,7 @@ export default function DashboardPage() {
           <h1 className="text-2xl font-extrabold text-[#10234d] dark:text-white sm:text-3xl">
             Welcome to your Dashboard!
           </h1>
+
           <p className="mt-2 text-base text-slate-600 dark:text-slate-300 sm:text-lg">
             Your learning journey starts here.
           </p>
@@ -211,10 +283,12 @@ export default function DashboardPage() {
                 Lessons Completed
               </p>
               <h2 className="mt-2 text-2xl font-extrabold text-[#10234d] dark:text-white">
-                8 / 20
+                {lessons.filter(
+                  (lesson) => lesson.completedDays === 10
+                ).length} / 10
               </h2>
               <p className="mt-1 text-xs font-semibold text-purple-600">
-                40% Completed
+                Lesson progress
               </p>
             </div>
             <span className="text-4xl">🎓</span>
@@ -226,10 +300,10 @@ export default function DashboardPage() {
                 Quizzes Taken
               </p>
               <h2 className="mt-2 text-2xl font-extrabold text-[#10234d] dark:text-white">
-                6
+                —
               </h2>
               <p className="mt-1 text-xs font-semibold text-orange-600">
-                85% Average
+                Quiz statistics
               </p>
             </div>
             <span className="text-4xl">📋</span>
@@ -245,71 +319,112 @@ export default function DashboardPage() {
 
             <div className="mb-5 flex items-center gap-3">
               <span className="text-3xl text-blue-600">🎯</span>
+
               <div>
                 <h2 className="text-xl font-extrabold text-[#10234d] dark:text-white">
                   Today&apos;s Learning Plan
                 </h2>
+
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
-                  A small plan for big progress.
+                  Lesson {currentLesson} · Day {currentDay}
                 </p>
               </div>
             </div>
 
-            <div className="mb-5">
-              {tasks.map((task, index) => (
-                <div
-                  key={task.title}
-                  className="flex items-center justify-between gap-3 border-b border-slate-100 py-4 last:border-0 dark:border-slate-800"
-                >
-                  <label className="flex min-w-0 flex-1 cursor-pointer items-start gap-3">
-                    <input
-                      type="checkbox"
-                      checked={task.completed}
-                      onChange={() => toggleTask(index)}
-                      className="mt-1 h-5 w-5 shrink-0 cursor-pointer accent-blue-600"
-                    />
+            {loading ? (
+              <div className="py-10 text-center text-sm text-slate-500">
+                Loading your learning progress...
+              </div>
+            ) : error ? (
+              <div className="rounded-xl bg-red-50 p-4 text-sm text-red-600 dark:bg-red-950/30 dark:text-red-300">
+                {error}
+              </div>
+            ) : (
+              <>
+                <div className="mb-5">
 
-                    <span className="min-w-0">
-                      <span className="block text-sm font-bold text-slate-800 dark:text-white sm:text-base">
-                        {task.title}
-                      </span>
-                      <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
-                        {task.description}
-                      </span>
-                    </span>
-                  </label>
+                  {learningTasks.map((task) => {
+                    const completed =
+                      activities?.[task.key] === true;
 
-                  <span
-                    className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${
-                      task.completed
-                        ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300"
-                        : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
-                    }`}
-                  >
-                    {task.completed ? "✓ Completed" : task.time}
+                    return (
+                      <div
+                        key={task.key}
+                        className="flex items-center justify-between gap-3 border-b border-slate-100 py-4 last:border-0 dark:border-slate-800"
+                      >
+                        <div className="flex min-w-0 flex-1 items-start gap-3">
+
+                          <span
+                            className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
+                              completed
+                                ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300"
+                                : "bg-slate-100 text-slate-400 dark:bg-slate-800"
+                            }`}
+                          >
+                            {completed ? "✓" : "○"}
+                          </span>
+
+                          <span className="min-w-0">
+                            <span className="block text-sm font-bold text-slate-800 dark:text-white sm:text-base">
+                              {task.title}
+                            </span>
+
+                            <span className="mt-1 block text-xs text-slate-500 dark:text-slate-400 sm:text-sm">
+                              {task.description}
+                            </span>
+                          </span>
+                        </div>
+
+                        <span
+                          className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-semibold ${
+                            completed
+                              ? "bg-emerald-100 text-emerald-700 dark:bg-emerald-900/50 dark:text-emerald-300"
+                              : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                          }`}
+                        >
+                          {completed ? "✓ Completed" : task.time}
+                        </span>
+                      </div>
+                    );
+                  })}
+
+                </div>
+
+                {/* Daily Progress */}
+                <div className="mb-4 flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
+                  <span>Daily progress</span>
+                  <span>
+                    {completedTasks} / {totalTasks} completed
                   </span>
                 </div>
-              ))}
-            </div>
 
-            <div className="mb-4 flex items-center justify-between text-xs font-semibold text-slate-500 dark:text-slate-400">
-              <span>Daily progress</span>
-              <span>{completedTasks} / {tasks.length} completed</span>
-            </div>
+                <div className="mb-2 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
+                  <div
+                    className="h-full rounded-full bg-blue-600 transition-all duration-500"
+                    style={{
+                      width: `${dailyProgress}%`,
+                    }}
+                  />
+                </div>
 
-            <div className="mb-5 h-2 overflow-hidden rounded-full bg-slate-100 dark:bg-slate-800">
-              <div
-                className="h-full rounded-full bg-blue-600 transition-all duration-300"
-                style={{ width: `${(completedTasks / tasks.length) * 100}%` }}
-              />
-            </div>
+                <p className="mb-5 text-right text-xs font-bold text-blue-600 dark:text-blue-400">
+                  {dailyProgress}% completed
+                </p>
 
-            <Link
-              href="/lessons"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-blue-700"
-            >
-              ▶ Start Today&apos;s Plan
-            </Link>
+                {progressData?.todayLearningPlan?.isCompleted ? (
+                  <div className="rounded-xl bg-emerald-50 p-4 text-center text-sm font-bold text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300">
+                    🎉 Congratulations! You completed today&apos;s learning plan.
+                  </div>
+                ) : (
+                  <Link
+                    href="/lessons"
+                    className="flex w-full items-center justify-center gap-2 rounded-xl bg-blue-600 px-5 py-3.5 text-sm font-bold text-white shadow-md transition hover:bg-blue-700"
+                  >
+                    ▶ Continue Today&apos;s Plan
+                  </Link>
+                )}
+              </>
+            )}
 
           </div>
 
@@ -318,10 +433,12 @@ export default function DashboardPage() {
 
             <div className="mb-5 flex items-center gap-3">
               <span className="text-3xl">📖</span>
+
               <div>
                 <h2 className="text-xl font-extrabold text-[#10234d] dark:text-white">
                   Continue Learning
                 </h2>
+
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                   Pick up where you left off.
                 </p>
@@ -329,46 +446,69 @@ export default function DashboardPage() {
             </div>
 
             <div className="space-y-3">
-              {lessons.map((lesson) => (
-                <div
-                  key={lesson.id}
-                  className="flex flex-col gap-3 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/70 sm:flex-row sm:items-center sm:justify-between"
-                >
-                  <div className="flex min-w-0 items-center gap-3">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-xl dark:bg-blue-900/50">
-                      📘
-                    </span>
-                    <div className="min-w-0">
-                      <h3 className="truncate text-sm font-bold text-slate-800 dark:text-white">
-                        {lesson.title}
-                      </h3>
-                      <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
-                        Day 1 – 10 Words
-                      </p>
-                    </div>
-                  </div>
 
-                  <div className="flex items-center gap-3 sm:ml-3">
-                    <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700 sm:w-24 sm:flex-none">
-                      <div
-                        className="h-full rounded-full bg-blue-600"
-                        style={{ width: `${lesson.progress}%` }}
-                      />
-                    </div>
+              {lessons
+                .filter((lesson) => lesson.isUnlocked)
+                .map((lesson) => {
+                  const lessonProgress =
+                    lesson.completedDays * 10;
 
-                    <span className="w-10 text-xs font-semibold text-slate-600 dark:text-slate-300">
-                      {lesson.progress}%
-                    </span>
-
-                    <Link
-                      href={`/lessons`}
-                      className="shrink-0 rounded-lg border-2 border-blue-600 px-3 py-2 text-xs font-bold text-blue-600 transition hover:bg-blue-600 hover:text-white dark:border-blue-400 dark:text-blue-400 dark:hover:bg-blue-500 dark:hover:text-white"
+                  return (
+                    <div
+                      key={lesson.lessonNumber}
+                      className="flex flex-col gap-3 rounded-xl bg-slate-50 p-4 dark:bg-slate-800/70 sm:flex-row sm:items-center sm:justify-between"
                     >
-                      Continue →
-                    </Link>
-                  </div>
-                </div>
-              ))}
+
+                      <div className="flex min-w-0 items-center gap-3">
+                        <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-xl dark:bg-blue-900/50">
+                          📘
+                        </span>
+
+                        <div className="min-w-0">
+                          <h3 className="truncate text-sm font-bold text-slate-800 dark:text-white">
+                            Lesson {lesson.lessonNumber}
+                          </h3>
+
+                          <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">
+                            {lesson.completedDays} / 10 Days completed
+                          </p>
+                        </div>
+                      </div>
+
+                      <div className="flex items-center gap-3 sm:ml-3">
+
+                        <div className="h-2 min-w-0 flex-1 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700 sm:w-24 sm:flex-none">
+                          <div
+                            className="h-full rounded-full bg-blue-600"
+                            style={{
+                              width: `${lessonProgress}%`,
+                            }}
+                          />
+                        </div>
+
+                        <span className="w-10 text-xs font-semibold text-slate-600 dark:text-slate-300">
+                          {lessonProgress}%
+                        </span>
+
+                        <Link
+                          href="/lessons"
+                          className="shrink-0 rounded-lg border-2 border-blue-600 px-3 py-2 text-xs font-bold text-blue-600 transition hover:bg-blue-600 hover:text-white dark:border-blue-400 dark:text-blue-400 dark:hover:bg-blue-500 dark:hover:text-white"
+                        >
+                          Continue →
+                        </Link>
+
+                      </div>
+                    </div>
+                  );
+                })}
+
+              {lessons.filter((lesson) => lesson.isUnlocked).length === 0 &&
+                !loading && (
+                  <p className="py-6 text-center text-sm text-slate-500">
+                    No unlocked lessons available.
+                  </p>
+                )}
+
             </div>
 
           </div>
@@ -381,10 +521,12 @@ export default function DashboardPage() {
 
             <div className="flex items-center gap-3">
               <span className="text-3xl text-red-500">ⓘ</span>
+
               <div>
                 <h2 className="text-xl font-extrabold text-[#10234d] dark:text-white">
                   Weak Words
                 </h2>
+
                 <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">
                   Words you found difficult in quizzes.
                 </p>

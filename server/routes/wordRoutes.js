@@ -9,27 +9,45 @@ const {
   getDailyProgress,
   updateWordProgress,
   completeDailyDay,
+  updateDailyActivity,
 } = require("../controllers/wordController");
 
 const { protect } = require("../middleware/auth");
 
+// Get all words
 router.get("/", getAllWords);
 
+// Get words by lesson and day
 router.get(
   "/lesson/:lessonNumber/day/:dayNumber",
   getWordsByLessonAndDay
 );
 
+// Get daily progress
 router.get(
   "/progress/lesson/:lessonNumber/day/:dayNumber",
   protect,
   getDailyProgress
 );
 
+// Update word progress
 router.put("/progress", protect, updateWordProgress);
 
-router.post("/complete-day", protect, completeDailyDay);
+// Update AI Story / AI Writing activity
+router.put(
+  "/activity",
+  protect,
+  updateDailyActivity
+);
 
+// Complete daily activities
+router.post(
+  "/complete-day",
+  protect,
+  completeDailyDay
+);
+
+// Get a single word
 router.get("/:id", getWordById);
 
 module.exports = router;

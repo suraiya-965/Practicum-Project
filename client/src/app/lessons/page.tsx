@@ -6,6 +6,8 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
 
+const API_URL = "http://localhost:5000/api";
+
 const lessons = [
   { id: 1, level: "Beginner", title: "Basic Vocabulary", range: "1–100" },
   { id: 2, level: "Beginner", title: "Everyday Vocabulary", range: "101–200" },
@@ -19,28 +21,84 @@ const lessons = [
   { id: 10, level: "Advanced", title: "Master Vocabulary", range: "901–1000" },
 ];
 
+interface LessonProgress {
+  lessonNumber: number;
+  isUnlocked: boolean;
+  completedDays: number;
+  completedDayNumbers: number[];
+  isQuizUnlocked: boolean;
+  isQuizCompleted: boolean;
+  quizScore: number | null;
+  quizPercentage: number | null;
+}
+
+interface UserProgress {
+  lessons: LessonProgress[];
+  unlockedLessons: number[];
+  totalObtainedMarks: number;
+  totalFullMarks: number;
+  overallScore: number;
+  completedQuizCount: number;
+  courseCompleted: boolean;
+  certificateEligible: boolean;
+}
+
 export default function LessonsPage() {
   const [profileOpen, setProfileOpen] = useState(false);
   const [selectedLesson, setSelectedLesson] = useState(1);
-  const [quizUnlocked, setQuizUnlocked] = useState(false);
 
-  // Check Day 10 completion
+  const [userProgress, setUserProgress] =
+    useState<UserProgress | null>(null);
+
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+
+  // Fetch real progress from backend
   useEffect(() => {
-    const checkQuizUnlock = () => {
-      const completed = localStorage.getItem(
-        "lesson1-day10-completed"
-      );
+    const fetchProgress = async () => {
+      try {
+        const token = localStorage.getItem("token");
 
-      setQuizUnlocked(completed === "true");
+        if (!token) {
+          window.location.href = "/login";
+          return;
+        }
+
+        const response = await fetch(
+          `${API_URL}/users/progress`,
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          }
+        );
+
+        const data = await response.json();
+
+        if (!response.ok) {
+          throw new Error(
+            data.message || "Failed to load progress."
+          );
+        }
+
+        setUserProgress(data);
+
+        const firstUnlockedLesson =
+          data.unlockedLessons?.[0] || 1;
+
+        setSelectedLesson(firstUnlockedLesson);
+      } catch (err) {
+        setError(
+          err instanceof Error
+            ? err.message
+            : "Something went wrong."
+        );
+      } finally {
+        setLoading(false);
+      }
     };
 
-    checkQuizUnlock();
-
-    window.addEventListener("storage", checkQuizUnlock);
-
-    return () => {
-      window.removeEventListener("storage", checkQuizUnlock);
-    };
+    fetchProgress();
   }, []);
 
   const handleLogout = () => {
@@ -50,7 +108,56 @@ export default function LessonsPage() {
   };
 
   const currentLesson =
-    lessons.find((lesson) => lesson.id === selectedLesson) || lessons[0];
+    lessons.find((lesson) => lesson.id === selectedLesson) ||
+    lessons[0];
+
+  const currentLessonProgress =
+    userProgress?.lessons.find(
+      (item) => item.lessonNumber === selectedLesson
+    );
+
+  const completedDays =
+    currentLessonProgress?.completedDays || 0;
+
+  const progressPercentage = completedDays * 10;
+
+  // Loading state
+  if (loading) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-white dark:bg-slate-950">
+        <div className="text-center">
+          <div className="mx-auto h-12 w-12 animate-spin rounded-full border-4 border-blue-200 border-t-blue-600" />
+          <p className="mt-4 font-semibold text-slate-600 dark:text-slate-300">
+            Loading your lessons...
+          </p>
+        </div>
+      </main>
+    );
+  }
+
+  // Error state
+  if (error || !userProgress) {
+    return (
+      <main className="flex min-h-screen items-center justify-center bg-white px-5 dark:bg-slate-950">
+        <div className="max-w-md rounded-2xl border border-red-200 bg-red-50 p-6 text-center dark:border-red-900 dark:bg-red-950/30">
+          <p className="text-lg font-bold text-red-600">
+            Unable to load your progress
+          </p>
+
+          <p className="mt-2 text-sm text-slate-600 dark:text-slate-300">
+            {error || "Please log in and try again."}
+          </p>
+
+          <button
+            onClick={() => window.location.reload()}
+            className="mt-5 rounded-full bg-blue-600 px-5 py-2.5 text-sm font-bold text-white hover:bg-blue-700"
+          >
+            Try Again
+          </button>
+        </div>
+      </main>
+    );
+  }
 
   return (
     <main className="min-h-screen bg-white text-slate-900 transition-colors duration-300 dark:bg-slate-950 dark:text-white">
@@ -89,7 +196,7 @@ export default function LessonsPage() {
             </Link>
 
             <Link
-              href="/quizzes"
+              href={`/quizzes/${selectedLesson}`}
               className="rounded-xl border-2 border-blue-600 px-4 py-2.5 text-sm font-bold text-blue-600 transition hover:bg-blue-50 dark:border-blue-400 dark:text-blue-400 dark:hover:bg-slate-800 sm:px-6 sm:text-base"
             >
               Quizzes
@@ -209,6 +316,64 @@ export default function LessonsPage() {
 
         </div>
 
+        {/* COURSE SCORE */}
+        <div className="mb-8 rounded-2xl border border-purple-100 bg-purple-50 p-5 dark:border-slate-800 dark:bg-slate-900">
+          <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+            <div>
+              <h2 className="text-lg font-extrabold">
+                🏆 Course Quiz Performance
+              </h2>
+
+              <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
+                Completed Quizzes: {userProgress.completedQuizCount}/10
+              </p>
+            </div>
+
+            <div className="text-left sm:text-right">
+              <p className="text-3xl font-extrabold text-purple-700 dark:text-purple-400">
+                {userProgress.overallScore}%
+              </p>
+
+              <p className="text-xs text-slate-500 dark:text-slate-400">
+                Aggregate Score
+              </p>
+            </div>
+          </div>
+
+          <div className="mt-4 h-3 overflow-hidden rounded-full bg-purple-100 dark:bg-slate-700">
+            <div
+              className="h-full rounded-full bg-purple-600 transition-all"
+              style={{
+                width: `${Math.min(userProgress.overallScore, 100)}%`,
+              }}
+            />
+          </div>
+
+          <p className="mt-3 text-sm font-semibold text-slate-600 dark:text-slate-300">
+            Total Marks: {userProgress.totalObtainedMarks}/
+            {userProgress.totalFullMarks}
+          </p>
+
+          {userProgress.courseCompleted && (
+            <p className="mt-2 text-sm font-bold text-green-700 dark:text-green-400">
+              ✓ Course Completed!
+            </p>
+          )}
+
+          {userProgress.certificateEligible && (
+            <p className="mt-2 text-sm font-bold text-green-700 dark:text-green-400">
+              ✓ You are eligible for the certificate payment process.
+            </p>
+          )}
+
+          {userProgress.courseCompleted &&
+            !userProgress.certificateEligible && (
+              <p className="mt-2 text-sm font-semibold text-orange-700 dark:text-orange-400">
+                Course completed. A minimum aggregate score of 70% is required for certificate eligibility.
+              </p>
+            )}
+        </div>
+
         {/* LESSON LAYOUT */}
         <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
 
@@ -224,35 +389,60 @@ export default function LessonsPage() {
               {lessons.map((lesson) => {
                 const isSelected = selectedLesson === lesson.id;
 
+                const lessonProgress =
+                  userProgress.lessons.find(
+                    (item) => item.lessonNumber === lesson.id
+                  );
+
+                const isUnlocked =
+                  lessonProgress?.isUnlocked || false;
+
+                const isQuizCompleted =
+                  lessonProgress?.isQuizCompleted || false;
+
                 return (
                   <button
                     type="button"
                     key={lesson.id}
-                    onClick={() => setSelectedLesson(lesson.id)}
+                    disabled={!isUnlocked}
+                    onClick={() => {
+                      if (isUnlocked) {
+                        setSelectedLesson(lesson.id);
+                      }
+                    }}
                     className={`flex w-full items-center justify-between gap-2 rounded-xl border-l-4 p-3 text-left transition ${
                       isSelected
                         ? "border-blue-600 bg-blue-50 dark:bg-slate-800"
-                        : "border-transparent bg-slate-50 hover:bg-blue-50 dark:bg-slate-950 dark:hover:bg-slate-800"
+                        : isUnlocked
+                          ? "border-transparent bg-slate-50 hover:bg-blue-50 dark:bg-slate-950 dark:hover:bg-slate-800"
+                          : "cursor-not-allowed border-transparent bg-slate-100 opacity-60 dark:bg-slate-950"
                     }`}
                   >
                     <div className="flex min-w-0 items-center gap-3">
                       <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-xl dark:bg-slate-800">
-                        📖
+                        {isUnlocked ? "📖" : "🔒"}
                       </div>
 
                       <div className="min-w-0">
                         <h3 className="text-sm font-bold">
                           Lesson {lesson.id}
                         </h3>
+
                         <p className="text-xs text-slate-600 dark:text-slate-400">
                           Words {lesson.range}
                         </p>
                       </div>
                     </div>
 
-                    <span className="shrink-0 rounded-full bg-green-100 px-2.5 py-1 text-[10px] font-bold text-green-700 dark:bg-green-950 dark:text-green-400">
-                      ✓ Available
-                    </span>
+                    {isUnlocked ? (
+                      <span className="shrink-0 rounded-full bg-green-100 px-2.5 py-1 text-[10px] font-bold text-green-700 dark:bg-green-950 dark:text-green-400">
+                        {isQuizCompleted ? "✓ Completed" : "✓ Available"}
+                      </span>
+                    ) : (
+                      <span className="shrink-0 rounded-full bg-slate-200 px-2.5 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                        🔒 Locked
+                      </span>
+                    )}
                   </button>
                 );
               })}
@@ -293,17 +483,23 @@ export default function LessonsPage() {
             <div className="mb-8">
               <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
                 <h3 className="font-extrabold">Your Progress</h3>
+
                 <p className="font-bold text-green-700 dark:text-green-400">
-                  Track your progress in each Day
+                  {completedDays}/10 Days Completed
                 </p>
               </div>
 
               <div className="h-3 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-                <div className="h-full w-0 rounded-full bg-blue-600" />
+                <div
+                  className="h-full rounded-full bg-blue-600 transition-all duration-500"
+                  style={{
+                    width: `${progressPercentage}%`,
+                  }}
+                />
               </div>
 
               <p className="mt-2 text-xs text-slate-500 dark:text-slate-400">
-                Complete daily activities to increase your progress.
+                Complete all 10 Days to unlock the Lesson Review Quiz.
               </p>
             </div>
 
@@ -319,29 +515,45 @@ export default function LessonsPage() {
                 {Array.from({ length: 10 }, (_, index) => {
                   const day = index + 1;
 
+                  const isCompleted =
+                    currentLessonProgress?.completedDayNumbers.includes(
+                      day
+                    ) || false;
+
                   return (
                     <div
                       key={day}
                       className="rounded-2xl border border-blue-200 bg-blue-50/70 p-4 shadow-sm transition hover:-translate-y-1 hover:shadow-md dark:border-slate-700 dark:bg-slate-800"
                     >
                       <div className="mb-4 flex items-center justify-between">
-                        <h4 className="font-extrabold">Day {day}</h4>
-                        <span className="text-lg">▶️</span>
+                        <h4 className="font-extrabold">
+                          Day {day}
+                        </h4>
+
+                        <span className="text-lg">
+                          {isCompleted ? "✅" : "▶️"}
+                        </span>
                       </div>
 
-                      <span className="inline-block rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-                        Available
-                      </span>
+                      {isCompleted ? (
+                        <span className="inline-block rounded-full bg-green-100 px-3 py-1 text-xs font-bold text-green-700 dark:bg-green-950 dark:text-green-400">
+                          ✓ Completed
+                        </span>
+                      ) : (
+                        <span className="inline-block rounded-full bg-blue-100 px-3 py-1 text-xs font-bold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                          Available
+                        </span>
+                      )}
 
                       <p className="mt-3 text-sm text-slate-600 dark:text-slate-400">
                         10 Words
                       </p>
 
                       <Link
-                        href={`/lessons/day/${day}`}
+                        href={`/lessons/day/${day}?lesson=${currentLesson.id}`}
                         className="mt-3 inline-block text-sm font-bold text-blue-600 hover:underline dark:text-blue-400"
                       >
-                        Start Learning →
+                        {isCompleted ? "Review Day →" : "Start Learning →"}
                       </Link>
                     </div>
                   );
@@ -361,19 +573,40 @@ export default function LessonsPage() {
                     Lesson Review Quiz
                   </h3>
 
-                  <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
-                    Complete Day 10 to unlock the 20-question review quiz.
-                  </p>
+                  {currentLessonProgress?.isQuizCompleted ? (
+                    <>
+                      <p className="mt-1 text-sm font-semibold text-green-700 dark:text-green-400">
+                        ✓ Quiz Completed
+                      </p>
+
+                      <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                        Score: {currentLessonProgress.quizScore}/20
+                        {" "}({currentLessonProgress.quizPercentage}%)
+                      </p>
+                    </>
+                  ) : currentLessonProgress?.isQuizUnlocked ? (
+                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                      All 10 Days completed. Your review quiz is ready!
+                    </p>
+                  ) : (
+                    <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                      Complete all 10 Days to unlock the 20-question review quiz.
+                    </p>
+                  )}
 
                   <p className="mt-1 text-sm font-semibold text-slate-600 dark:text-slate-300">
-                    Pass mark: 80%
+                    20 Questions • No individual pass mark
                   </p>
                 </div>
               </div>
 
-              {quizUnlocked ? (
+              {currentLessonProgress?.isQuizCompleted ? (
+                <span className="w-fit shrink-0 rounded-full bg-green-100 px-4 py-3 text-sm font-bold text-green-700 dark:bg-green-950 dark:text-green-400">
+                  ✓ Completed
+                </span>
+              ) : currentLessonProgress?.isQuizUnlocked ? (
                 <Link
-                  href="/quizzes"
+                  href={`/quizzes/${currentLesson.id}`}
                   className="w-fit shrink-0 rounded-full bg-green-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-green-700"
                 >
                   ✓ Start 20-Question Quiz

@@ -3,7 +3,7 @@
 
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import { useParams } from "next/navigation";
+import { useParams, useSearchParams } from "next/navigation";
 
 interface Word {
   _id: string;
@@ -25,14 +25,23 @@ interface WordProgress {
   _id: string;
   word: string | { _id: string };
   status: "learned" | "weak" | "bookmarked";
-  reviewCount: number;
 }
 
-const API_URL = "http://localhost:5000/api/words";
+interface DayActivities {
+  wordsCompleted: boolean;
+  storyCompleted: boolean;
+  writingCompleted: boolean;
+}
+
+const API_URL =
+  process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000/api";
 
 export default function DayPage() {
   const params = useParams<{ dayNumber: string }>();
+  const searchParams = useSearchParams();
+
   const dayNumber = Number(params.dayNumber);
+  const lessonNumber = Number(searchParams.get("lesson") || 1);
 
   const [words, setWords] = useState<Word[]>([]);
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -48,12 +57,16 @@ export default function DayPage() {
   const [actionError, setActionError] = useState("");
   const [successMessage, setSuccessMessage] = useState("");
 
-  // Day completion states
   const [dayCompleted, setDayCompleted] = useState(false);
   const [completingDay, setCompletingDay] = useState(false);
   const [completionError, setCompletionError] = useState("");
 
-  // Prevent duplicate completion requests
+  const [activities, setActivities] = useState<DayActivities>({
+    wordsCompleted: false,
+    storyCompleted: false,
+    writingCompleted: false,
+  });
+
   const completionAttempted = useRef(false);
 
   // Load words and saved progress
@@ -61,9 +74,14 @@ export default function DayPage() {
     if (
       !Number.isInteger(dayNumber) ||
       dayNumber < 1 ||
-      dayNumber > 10
+      dayNumber > 10 ||
+      !Number.isInteger(lessonNumber) ||
+      lessonNumber < 1 ||
+      lessonNumber > 10
     ) {
-      setError("Invalid Day. Please select a day between 1 and 10.");
+      setError(
+        "Invalid lesson or day. Please select a lesson and day between 1 and 10."
+      );
       setLoading(false);
       return;
     }
@@ -78,7 +96,7 @@ export default function DayPage() {
         completionAttempted.current = false;
 
         const response = await fetch(
-          `${API_URL}/lesson/1/day/${dayNumber}`
+          `${API_URL}/words/lesson/${lessonNumber}/day/${dayNumber}`
         );
 
         if (!response.ok) {
@@ -98,6 +116,8 @@ export default function DayPage() {
         setWords(fetchedWords);
         setCurrentIndex(0);
         setFlipped(false);
+        setLearned([]);
+        setReview([]);
 
         const token = localStorage.getItem("token");
 
@@ -108,9 +128,8 @@ export default function DayPage() {
           return;
         }
 
-        // Fetch saved word and day progress
         const progressResponse = await fetch(
-          `${API_URL}/progress/lesson/1/day/${dayNumber}`,
+          `${API_URL}/words/progress/lesson/${lessonNumber}/day/${dayNumber}`,
           {
             headers: {
               Authorization: `Bearer ${token}`,
@@ -135,22 +154,33 @@ export default function DayPage() {
           throw new Error("Invalid progress response.");
         }
 
-        // Restore saved day completion after refresh
         const savedDayCompleted = Boolean(
           progressData.isCompleted
         );
 
         setDayCompleted(savedDayCompleted);
 
-        // Prevent duplicate completion request
-        completionAttempted.current = savedDayCompleted;
+        const savedActivities = progressData.activities || {};
 
-        // If already completed, show the last word
+        setActivities({
+          wordsCompleted: Boolean(
+            savedActivities.wordsCompleted
+          ),
+          storyCompleted: Boolean(
+            savedActivities.storyCompleted
+          ),
+          writingCompleted: Boolean(
+            savedActivities.writingCompleted
+          ),
+        });
+
+        completionAttempted.current =
+          Boolean(savedActivities.wordsCompleted);
+
         if (savedDayCompleted && fetchedWords.length > 0) {
           setCurrentIndex(fetchedWords.length - 1);
         }
 
-        // Restore learned and weak word statuses
         const learnedIds: string[] = [];
         const reviewIds: string[] = [];
 
@@ -187,11 +217,10 @@ export default function DayPage() {
     };
 
     fetchData();
-  }, [dayNumber]);
+  }, [dayNumber, lessonNumber]);
 
   const currentWord = words[currentIndex];
 
-  // Progress depends on current card position
   const progress =
     words.length > 0
       ? Math.round(
@@ -199,7 +228,7 @@ export default function DayPage() {
         )
       : 0;
 
-  // Complete day after reaching the last word
+  // Complete vocabulary activity
   const completeDay = async () => {
     if (
       dayCompleted ||
@@ -224,7 +253,7 @@ export default function DayPage() {
 
     try {
       const response = await fetch(
-        `${API_URL}/complete-day`,
+        `${API_URL}/words/complete-day`,
         {
           method: "POST",
           headers: {
@@ -232,7 +261,7 @@ export default function DayPage() {
             Authorization: `Bearer ${token}`,
           },
           body: JSON.stringify({
-            lessonNumber: 1,
+            lessonNumber,
             dayNumber,
           }),
         }
@@ -246,7 +275,12 @@ export default function DayPage() {
         );
       }
 
-      setDayCompleted(true);
+      setActivities((prev) => ({
+        ...prev,
+        wordsCompleted: true,
+      }));
+
+      setDayCompleted(Boolean(data.isCompleted));
     } catch (err) {
       completionAttempted.current = false;
 
@@ -260,18 +294,23 @@ export default function DayPage() {
     }
   };
 
-  // Automatically complete day when last word is reached
+  // Automatically complete vocabulary activity
   useEffect(() => {
     if (
       words.length === 10 &&
       currentIndex === words.length - 1 &&
-      !dayCompleted
+      !activities.wordsCompleted &&
+      !completionAttempted.current
     ) {
       completeDay();
     }
-  }, [currentIndex, words.length, dayCompleted]);
+  }, [
+    currentIndex,
+    words.length,
+    activities.wordsCompleted,
+  ]);
 
-  // Next Word
+  // Next word
   const nextWord = () => {
     if (currentIndex < words.length - 1) {
       setCurrentIndex((prev) => prev + 1);
@@ -281,7 +320,7 @@ export default function DayPage() {
     }
   };
 
-  // Previous Word
+  // Previous word
   const previousWord = () => {
     if (currentIndex > 0) {
       setCurrentIndex((prev) => prev - 1);
@@ -291,7 +330,7 @@ export default function DayPage() {
     }
   };
 
-  // Save word progress to MongoDB
+  // Save word progress
   const saveProgress = async (
     status: "learned" | "weak"
   ) => {
@@ -311,17 +350,20 @@ export default function DayPage() {
     setSuccessMessage("");
 
     try {
-      const response = await fetch(`${API_URL}/progress`, {
-        method: "PUT",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Bearer ${token}`,
-        },
-        body: JSON.stringify({
-          wordId: currentWord._id,
-          status,
-        }),
-      });
+      const response = await fetch(
+        `${API_URL}/words/progress`,
+        {
+          method: "PUT",
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+          body: JSON.stringify({
+            wordId: currentWord._id,
+            status,
+          }),
+        }
+      );
 
       const data = await response.json().catch(() => ({}));
 
@@ -359,7 +401,6 @@ export default function DayPage() {
         setSuccessMessage("Word added to Need Review!");
       }
 
-      // Move to next card after saving
       if (currentIndex < words.length - 1) {
         setCurrentIndex((prev) => prev + 1);
         setFlipped(false);
@@ -389,12 +430,13 @@ export default function DayPage() {
     window.speechSynthesis.speak(utterance);
   };
 
-  // Loading Screen
+  // Loading screen
   if (loading) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-50 dark:bg-slate-950">
         <div className="text-center">
           <div className="mx-auto mb-4 h-12 w-12 animate-spin rounded-full border-4 border-blue-200 border-t-blue-600" />
+
           <p className="font-semibold text-slate-600 dark:text-slate-300">
             Loading your vocabulary...
           </p>
@@ -403,7 +445,7 @@ export default function DayPage() {
     );
   }
 
-  // Error Screen
+  // Error screen
   if (error || words.length === 0) {
     return (
       <main className="flex min-h-screen items-center justify-center bg-slate-50 px-5 dark:bg-slate-950">
@@ -454,7 +496,7 @@ export default function DayPage() {
         {/* TITLE */}
         <div className="mb-8 text-center">
           <span className="rounded-full bg-blue-100 px-4 py-2 text-xs font-bold text-blue-700 dark:bg-blue-950 dark:text-blue-300">
-            LESSON 1 · DAY {dayNumber}
+            LESSON {lessonNumber} · DAY {dayNumber}
           </span>
 
           <h1 className="mt-5 text-3xl font-extrabold text-[#10234d] dark:text-white sm:text-4xl">
@@ -662,6 +704,89 @@ export default function DayPage() {
           </button>
         </div>
 
+        {/* DAILY ACTIVITIES */}
+        <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
+          <h3 className="text-xl font-extrabold">
+            📚 Complete Your Daily Activities
+          </h3>
+
+          <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">
+            Complete all three activities to finish Day {dayNumber}.
+          </p>
+
+          <div className="mt-5 space-y-3">
+            <div className="flex items-center justify-between rounded-xl bg-slate-50 p-4 dark:bg-slate-800">
+              <span className="font-semibold">
+                📖 Vocabulary Learning
+              </span>
+
+              <span
+                className={
+                  activities.wordsCompleted
+                    ? "text-sm font-bold text-emerald-600"
+                    : "text-sm font-bold text-orange-500"
+                }
+              >
+                {activities.wordsCompleted
+                  ? "✓ Completed"
+                  : "Pending"}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between rounded-xl bg-slate-50 p-4 dark:bg-slate-800">
+              <span className="font-semibold">
+                ✨ AI Story
+              </span>
+
+              <span
+                className={
+                  activities.storyCompleted
+                    ? "text-sm font-bold text-emerald-600"
+                    : "text-sm font-bold text-orange-500"
+                }
+              >
+                {activities.storyCompleted
+                  ? "✓ Completed"
+                  : "Pending"}
+              </span>
+            </div>
+
+            <div className="flex items-center justify-between rounded-xl bg-slate-50 p-4 dark:bg-slate-800">
+              <span className="font-semibold">
+                ✍️ AI Writing
+              </span>
+
+              <span
+                className={
+                  activities.writingCompleted
+                    ? "text-sm font-bold text-emerald-600"
+                    : "text-sm font-bold text-orange-500"
+                }
+              >
+                {activities.writingCompleted
+                  ? "✓ Completed"
+                  : "Pending"}
+              </span>
+            </div>
+          </div>
+
+          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <Link
+              href={`/lessons/story/${dayNumber}?lesson=${lessonNumber}`}
+              className="rounded-xl bg-purple-600 px-5 py-4 text-center font-bold text-white transition hover:bg-purple-700"
+            >
+              ✨ Read AI Story
+            </Link>
+
+            <Link
+              href={`/lessons/writing/${dayNumber}?lesson=${lessonNumber}`}
+              className="rounded-xl bg-indigo-600 px-5 py-4 text-center font-bold text-white transition hover:bg-indigo-700"
+            >
+              ✍️ Practice AI Writing
+            </Link>
+          </div>
+        </div>
+
         {/* COMPLETION */}
         {currentIndex === words.length - 1 && (
           <div className="mt-8 rounded-2xl border border-blue-100 bg-blue-50 p-6 text-center dark:border-slate-700 dark:bg-slate-900">
@@ -675,7 +800,7 @@ export default function DayPage() {
 
             {completingDay && (
               <p className="mt-4 text-sm font-semibold text-blue-600 dark:text-blue-400">
-                Saving your day completion...
+                Saving your vocabulary progress...
               </p>
             )}
 
@@ -686,27 +811,15 @@ export default function DayPage() {
             )}
 
             {dayCompleted && (
-              <>
-                <p className="mt-3 font-semibold text-emerald-600 dark:text-emerald-400">
-                  ✓ Day {dayNumber} Completed!
-                </p>
+              <p className="mt-3 font-semibold text-emerald-600 dark:text-emerald-400">
+                ✓ Day {dayNumber} Completed!
+              </p>
+            )}
 
-                {dayNumber < 10 ? (
-                  <Link
-                    href={`/lessons/day/${dayNumber + 1}`}
-                    className="mt-5 inline-block rounded-xl bg-blue-600 px-7 py-3 font-bold text-white transition hover:bg-blue-700"
-                  >
-                    Go to Next Day →
-                  </Link>
-                ) : (
-                  <Link
-                    href="/lessons/quiz/1"
-                    className="mt-5 inline-block rounded-xl bg-emerald-600 px-7 py-3 font-bold text-white transition hover:bg-emerald-700"
-                  >
-                    Unlock Final Quiz →
-                  </Link>
-                )}
-              </>
+            {!dayCompleted && !completingDay && (
+              <p className="mt-4 text-sm font-medium text-slate-600 dark:text-slate-400">
+                Complete your AI Story and AI Writing activities to finish this day.
+              </p>
             )}
 
             {!dayCompleted &&
@@ -719,6 +832,24 @@ export default function DayPage() {
                   Retry Completion
                 </button>
               )}
+
+            {dayCompleted && dayNumber < 10 && (
+              <Link
+                href={`/lessons/day/${dayNumber + 1}?lesson=${lessonNumber}`}
+                className="mt-5 inline-block rounded-xl bg-blue-600 px-7 py-3 font-bold text-white transition hover:bg-blue-700"
+              >
+                Go to Next Day →
+              </Link>
+            )}
+
+            {dayCompleted && dayNumber === 10 && (
+              <Link
+                href={`/lessons/quiz/${lessonNumber}`}
+                className="mt-5 inline-block rounded-xl bg-emerald-600 px-7 py-3 font-bold text-white transition hover:bg-emerald-700"
+              >
+                Unlock Final Quiz →
+              </Link>
+            )}
           </div>
         )}
       </section>

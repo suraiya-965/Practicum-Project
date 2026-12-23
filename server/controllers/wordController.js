@@ -4,6 +4,134 @@ const Word = require("../models/Word");
 const UserWord = require("../models/UserWord");
 const Progress = require("../models/Progress");
 
+// Check whether all three activities are completed
+const checkDayCompletion = (dayProgress) => {
+  const activities = dayProgress.activities || {};
+
+  const allCompleted =
+    activities.wordsCompleted === true &&
+    activities.storyCompleted === true &&
+    activities.writingCompleted === true;
+
+  dayProgress.isCompleted = allCompleted;
+
+  if (allCompleted && !dayProgress.completedAt) {
+    dayProgress.completedAt = new Date();
+  }
+
+  if (!allCompleted) {
+    dayProgress.completedAt = null;
+  }
+
+  return allCompleted;
+};
+
+// Update streak only once when a day becomes completed
+const updateDayCompletionAndStreak = (dayProgress, userProgress) => {
+  const wasCompleted = dayProgress.isCompleted === true;
+
+  const isCompleted = checkDayCompletion(dayProgress);
+
+  // Increase streak only on the first transition to completed
+  if (isCompleted && !wasCompleted) {
+    userProgress.streak = (userProgress.streak || 0) + 1;
+    userProgress.lastActivityDate = new Date();
+  }
+
+  return isCompleted;
+};
+
+// Find or create daily progress
+const getOrCreateDayProgress = async (
+  userProgress,
+  lessonNumber,
+  dayNumber
+) => {
+  let dayProgress = userProgress.completedDays.find(
+    (day) =>
+      day.lessonNumber === lessonNumber &&
+      day.dayNumber === dayNumber
+  );
+
+  if (!dayProgress) {
+    userProgress.completedDays.push({
+      lessonNumber,
+      dayNumber,
+      activities: {
+        wordsCompleted: false,
+        storyCompleted: false,
+        writingCompleted: false,
+      },
+      quizScore: 0,
+      isCompleted: false,
+      completedAt: null,
+    });
+
+    dayProgress = userProgress.completedDays.find(
+      (day) =>
+        day.lessonNumber === lessonNumber &&
+        day.dayNumber === dayNumber
+    );
+  }
+
+  return dayProgress;
+};
+
+// Validate lesson and day numbers
+const validateLessonAndDay = (lessonNumber, dayNumber) => {
+  return (
+    Number.isInteger(lessonNumber) &&
+    lessonNumber >= 1 &&
+    lessonNumber <= 10 &&
+    Number.isInteger(dayNumber) &&
+    dayNumber >= 1 &&
+    dayNumber <= 10
+  );
+};
+
+// Check whether the lesson is unlocked
+const checkLessonAccess = async (userProgress, lessonNumber) => {
+  return userProgress.unlockedLessons.includes(lessonNumber);
+};
+
+// Update Word activity automatically after all 10 words are learned
+const updateWordsActivity = async (
+  userId,
+  lessonNumber,
+  dayNumber,
+  userProgress
+) => {
+  const words = await Word.find({
+    lessonNumber,
+    dayNumber,
+  }).distinct("_id");
+
+  const totalWords = words.length;
+
+  const learnedCount = await UserWord.countDocuments({
+    user: userId,
+    status: "learned",
+    word: { $in: words },
+  });
+
+  const dayProgress = await getOrCreateDayProgress(
+    userProgress,
+    lessonNumber,
+    dayNumber
+  );
+
+  dayProgress.activities.wordsCompleted =
+    totalWords === 10 && learnedCount === 10;
+
+  updateDayCompletionAndStreak(dayProgress, userProgress);
+
+  return {
+    totalWords,
+    learnedCount,
+    dayProgress,
+  };
+};
+
 // Get all words
 const getAllWords = async (req, res) => {
   try {
@@ -48,6 +176,12 @@ const getWordsByLessonAndDay = async (req, res) => {
     const lessonNumber = Number(req.params.lessonNumber);
     const dayNumber = Number(req.params.dayNumber);
 
+    if (!validateLessonAndDay(lessonNumber, dayNumber)) {
+      return res.status(400).json({
+        message: "Invalid lesson or day number",
+      });
+    }
+
     const words = await Word.find({
       lessonNumber,
       dayNumber,
@@ -62,23 +196,30 @@ const getWordsByLessonAndDay = async (req, res) => {
   }
 };
 
-// Complete a day after viewing all 10 words
-const completeDailyDay = async (req, res) => {
+// Update daily activity: AI Story or AI Writing
+const updateDailyActivity = async (req, res) => {
   try {
     const userId = req.user.id;
+
     const lessonNumber = Number(req.body.lessonNumber);
     const dayNumber = Number(req.body.dayNumber);
+    const { activityType, completed } = req.body;
 
-    if (
-      !Number.isInteger(lessonNumber) ||
-      lessonNumber < 1 ||
-      lessonNumber > 10 ||
-      !Number.isInteger(dayNumber) ||
-      dayNumber < 1 ||
-      dayNumber > 10
-    ) {
+    if (!validateLessonAndDay(lessonNumber, dayNumber)) {
       return res.status(400).json({
         message: "Invalid lesson or day number",
+      });
+    }
+
+    if (!["story", "writing"].includes(activityType)) {
+      return res.status(400).json({
+        message: "Activity must be story or writing",
+      });
+    }
+
+    if (completed !== true) {
+      return res.status(400).json({
+        message: "Activity can only be marked completed after finishing it",
       });
     }
 
@@ -103,33 +244,158 @@ const completeDailyDay = async (req, res) => {
       });
     }
 
-    const existingDay = userProgress.completedDays.find(
-      (day) =>
-        day.lessonNumber === lessonNumber &&
-        day.dayNumber === dayNumber
+    const isUnlocked = await checkLessonAccess(
+      userProgress,
+      lessonNumber
     );
 
-    if (!existingDay) {
-      userProgress.completedDays.push({
-        lessonNumber,
-        dayNumber,
-        quizScore: 0,
-        isCompleted: true,
-        completedAt: new Date(),
+    if (!isUnlocked) {
+      return res.status(403).json({
+        message: "This lesson is locked",
       });
-    } else {
-      existingDay.isCompleted = true;
-      existingDay.completedAt =
-        existingDay.completedAt || new Date();
     }
+
+    // Story and Writing require all 10 words to be learned first
+    const words = await Word.find({
+      lessonNumber,
+      dayNumber,
+    }).distinct("_id");
+
+    const learnedCount = await UserWord.countDocuments({
+      user: userId,
+      word: { $in: words },
+      status: "learned",
+    });
+
+    if (learnedCount !== 10) {
+      return res.status(400).json({
+        message: "Please complete all 10 words first",
+        learnedCount,
+        requiredWords: 10,
+      });
+    }
+
+    const dayProgress = await getOrCreateDayProgress(
+      userProgress,
+      lessonNumber,
+      dayNumber
+    );
+
+    if (activityType === "story") {
+      dayProgress.activities.storyCompleted = true;
+    }
+
+    if (activityType === "writing") {
+      dayProgress.activities.writingCompleted = true;
+    }
+
+    const isCompleted = updateDayCompletionAndStreak(
+      dayProgress,
+      userProgress
+    );
 
     await userProgress.save();
 
     res.status(200).json({
-      message: "Day completed successfully",
-      isCompleted: true,
+      message: "Daily activity updated successfully",
       lessonNumber,
       dayNumber,
+      activityType,
+      activities: dayProgress.activities,
+      isCompleted,
+      streak: userProgress.streak,
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: "Failed to update daily activity",
+      error: error.message,
+    });
+  }
+};
+
+// Complete a day after all 10 words are learned
+const completeDailyDay = async (req, res) => {
+  try {
+    const userId = req.user.id;
+    const lessonNumber = Number(req.body.lessonNumber);
+    const dayNumber = Number(req.body.dayNumber);
+
+    if (!validateLessonAndDay(lessonNumber, dayNumber)) {
+      return res.status(400).json({
+        message: "Invalid lesson or day number",
+      });
+    }
+
+    const words = await Word.find({
+      lessonNumber,
+      dayNumber,
+    }).distinct("_id");
+
+    if (words.length !== 10) {
+      return res.status(400).json({
+        message: "This day does not contain exactly 10 words",
+      });
+    }
+
+    let userProgress = await Progress.findOne({
+      user: userId,
+    });
+
+    if (!userProgress) {
+      userProgress = await Progress.create({
+        user: userId,
+      });
+    }
+
+    const isUnlocked = await checkLessonAccess(
+      userProgress,
+      lessonNumber
+    );
+
+    if (!isUnlocked) {
+      return res.status(403).json({
+        message: "This lesson is locked",
+      });
+    }
+
+    const learnedCount = await UserWord.countDocuments({
+      user: userId,
+      word: { $in: words },
+      status: "learned",
+    });
+
+    if (learnedCount !== 10) {
+      return res.status(400).json({
+        message: "Please learn all 10 words first",
+        learnedCount,
+        requiredWords: 10,
+      });
+    }
+
+    const dayProgress = await getOrCreateDayProgress(
+      userProgress,
+      lessonNumber,
+      dayNumber
+    );
+
+    dayProgress.activities.wordsCompleted = true;
+
+    const isCompleted = updateDayCompletionAndStreak(
+      dayProgress,
+      userProgress
+    );
+
+    await userProgress.save();
+
+    res.status(200).json({
+      message: isCompleted
+        ? "Day completed successfully"
+        : "Words completed. Finish the remaining activities.",
+      activities: dayProgress.activities,
+      isCompleted,
+      lessonNumber,
+      dayNumber,
+      streak: userProgress.streak,
     });
   } catch (error) {
     res.status(500).json({
@@ -139,12 +405,18 @@ const completeDailyDay = async (req, res) => {
   }
 };
 
-// Get daily progress including saved day completion
+// Get daily progress including all three activities
 const getDailyProgress = async (req, res) => {
   try {
     const userId = req.user.id;
     const lessonNumber = Number(req.params.lessonNumber);
     const dayNumber = Number(req.params.dayNumber);
+
+    if (!validateLessonAndDay(lessonNumber, dayNumber)) {
+      return res.status(400).json({
+        message: "Invalid lesson or day number",
+      });
+    }
 
     const words = await Word.find({
       lessonNumber,
@@ -153,26 +425,48 @@ const getDailyProgress = async (req, res) => {
 
     const wordIds = words.map((word) => word._id);
 
-    // Get user's word progress
-    const progress = await UserWord.find({
+    const wordProgress = await UserWord.find({
       user: userId,
       word: { $in: wordIds },
     }).populate("word");
 
-    const learnedCount = progress.filter(
+    const learnedCount = wordProgress.filter(
       (item) => item.status === "learned"
     ).length;
 
-    // Get user's saved daily completion
-    const userProgress = await Progress.findOne({
+    let userProgress = await Progress.findOne({
       user: userId,
     });
 
-    const completedDay = userProgress?.completedDays.find(
-      (day) =>
-        day.lessonNumber === lessonNumber &&
-        day.dayNumber === dayNumber
-    );
+    let dayProgress = null;
+
+    if (userProgress) {
+      dayProgress = await getOrCreateDayProgress(
+        userProgress,
+        lessonNumber,
+        dayNumber
+      );
+
+      // Keep words activity synchronized with actual word progress
+      dayProgress.activities.wordsCompleted =
+        words.length === 10 && learnedCount === 10;
+
+      updateDayCompletionAndStreak(dayProgress, userProgress);
+
+      await userProgress.save();
+    }
+
+    const activities = dayProgress?.activities || {
+      wordsCompleted: false,
+      storyCompleted: false,
+      writingCompleted: false,
+    };
+
+    const completedActivities = [
+      activities.wordsCompleted,
+      activities.storyCompleted,
+      activities.writingCompleted,
+    ].filter(Boolean).length;
 
     res.status(200).json({
       message: "Daily progress fetched successfully",
@@ -180,9 +474,16 @@ const getDailyProgress = async (req, res) => {
       dayNumber,
       totalWords: words.length,
       learnedCount,
-      isCompleted: completedDay?.isCompleted || false,
-      completedAt: completedDay?.completedAt || null,
-      progress,
+      activities,
+      completedActivities,
+      totalActivities: 3,
+      dailyProgressPercentage: Math.round(
+        (completedActivities / 3) * 100
+      ),
+      isCompleted: dayProgress?.isCompleted || false,
+      completedAt: dayProgress?.completedAt || null,
+      streak: userProgress?.streak || 0,
+      progress: wordProgress,
     });
   } catch (error) {
     res.status(500).json({
@@ -215,6 +516,27 @@ const updateWordProgress = async (req, res) => {
     if (!word) {
       return res.status(404).json({
         message: "Word not found",
+      });
+    }
+
+    let userProgress = await Progress.findOne({
+      user: userId,
+    });
+
+    if (!userProgress) {
+      userProgress = await Progress.create({
+        user: userId,
+      });
+    }
+
+    const isUnlocked = await checkLessonAccess(
+      userProgress,
+      word.lessonNumber
+    );
+
+    if (!isUnlocked) {
+      return res.status(403).json({
+        message: "This lesson is locked",
       });
     }
 
@@ -252,9 +574,20 @@ const updateWordProgress = async (req, res) => {
       }
     );
 
+    // Automatically update the 10-word activity
+    await updateWordsActivity(
+      userId,
+      word.lessonNumber,
+      word.dayNumber,
+      userProgress
+    );
+
+    await userProgress.save();
+
     res.status(200).json({
       message: "Word progress updated successfully",
       progress: savedProgress,
+      streak: userProgress.streak || 0,
     });
   } catch (error) {
     res.status(500).json({
@@ -271,4 +604,5 @@ module.exports = {
   getDailyProgress,
   updateWordProgress,
   completeDailyDay,
+  updateDailyActivity,
 };

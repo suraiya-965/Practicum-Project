@@ -1,0 +1,1994 @@
+[
+  {
+    "wordNumber": 301,
+    "word": "accessible",
+    "pronunciation": "/əkˈsesəbəl/",
+    "banglaMeaning": "সহজে ব্যবহারযোগ্য; প্রবেশযোগ্য",
+    "englishMeaning": "easy to reach, enter, use, or understand",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The library is accessible to all students.",
+    "exampleTranslation": "লাইব্রেরিটি সব শিক্ষার্থীর জন্য সহজে ব্যবহারযোগ্য।",
+    "synonyms": "available, reachable",
+    "antonyms": "inaccessible, unavailable",
+    "mnemonic": "Accessible = easy to access.",
+    "lessonNumber": 4,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 302,
+    "word": "acknowledge",
+    "pronunciation": "/əkˈnɑːlɪdʒ/",
+    "banglaMeaning": "স্বীকার করা; স্বীকৃতি দেওয়া",
+    "englishMeaning": "to accept or admit that something is true or exists",
+    "partOfSpeech": "verb",
+    "exampleSentence": "He acknowledged that he had made a mistake.",
+    "exampleTranslation": "সে স্বীকার করেছে যে সে একটি ভুল করেছিল।",
+    "synonyms": [
+      "admit",
+      "recognize"
+    ],
+    "antonyms": [
+      "deny",
+      "reject"
+    ],
+    "mnemonic": "Acknowledge means admit or recognize something.",
+    "lessonNumber": 4,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 303,
+    "word": "advantage",
+    "pronunciation": "/ədˈvæntɪdʒ/",
+    "banglaMeaning": "সুবিধা; লাভ",
+    "englishMeaning": "something that helps you succeed or makes a situation better",
+    "partOfSpeech": "noun",
+    "exampleSentence": "Speaking two languages is an advantage in this job.",
+    "exampleTranslation": "দুটি ভাষায় কথা বলতে পারা এই চাকরিতে একটি সুবিধা।",
+    "synonyms": [
+      "benefit",
+      "strength"
+    ],
+    "antonyms": [
+      "disadvantage",
+      "drawback"
+    ],
+    "mnemonic": "An advantage gives you an edge.",
+    "lessonNumber": 4,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 304,
+    "word": "afford",
+    "pronunciation": "/əˈfɔːrd/",
+    "banglaMeaning": "সামর্থ্য থাকা",
+    "englishMeaning": "to have enough money or time to do something",
+    "partOfSpeech": "verb",
+    "exampleSentence": "We cannot afford a larger apartment right now.",
+    "exampleTranslation": "এখন আমাদের বড় অ্যাপার্টমেন্ট কেনার সামর্থ্য নেই।",
+    "synonyms": [
+      "manage",
+      "pay for"
+    ],
+    "antonyms": [
+      "lack",
+      "be unable to pay"
+    ],
+    "mnemonic": "If you can afford it, you have enough resources for it.",
+    "lessonNumber": 4,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 305,
+    "word": "ambition",
+    "pronunciation": "/æmˈbɪʃən/",
+    "banglaMeaning": "উচ্চাকাঙ্ক্ষা",
+    "englishMeaning": "a strong desire to achieve something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "Her ambition is to become a skilled engineer.",
+    "exampleTranslation": "তার উচ্চাকাঙ্ক্ষা একজন দক্ষ প্রকৌশলী হওয়া।",
+    "synonyms": [
+      "aspiration",
+      "goal"
+    ],
+    "antonyms": [
+      "apathy",
+      "lack of ambition"
+    ],
+    "mnemonic": "Ambition is the goal that motivates you to aim higher.",
+    "lessonNumber": 4,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 306,
+    "word": "anxious",
+    "pronunciation": "/ˈæŋkʃəs/",
+    "banglaMeaning": "উদ্বিগ্ন",
+    "englishMeaning": "worried or nervous about something that may happen",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "He felt anxious before his first interview.",
+    "exampleTranslation": "প্রথম সাক্ষাৎকারের আগে সে উদ্বিগ্ন বোধ করেছিল।",
+    "synonyms": [
+      "worried",
+      "nervous"
+    ],
+    "antonyms": [
+      "calm",
+      "relaxed"
+    ],
+    "mnemonic": "Anxious describes a worried feeling about what may happen.",
+    "lessonNumber": 4,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 307,
+    "word": "apologize",
+    "pronunciation": "/əˈpɑːlədʒaɪz/",
+    "banglaMeaning": "ক্ষমা চাওয়া",
+    "englishMeaning": "to say that you are sorry for doing something wrong",
+    "partOfSpeech": "verb",
+    "exampleSentence": "You should apologize for arriving late.",
+    "exampleTranslation": "দেরি করে আসার জন্য তোমার ক্ষমা চাওয়া উচিত।",
+    "synonyms": [
+      "say sorry",
+      "express regret"
+    ],
+    "antonyms": [
+      "accuse",
+      "blame"
+    ],
+    "mnemonic": "To apologize is to tell someone you are sorry.",
+    "lessonNumber": 4,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 308,
+    "word": "approach",
+    "pronunciation": "/əˈproʊtʃ/",
+    "banglaMeaning": "পদ্ধতি; কাছে যাওয়া",
+    "englishMeaning": "a way of dealing with something; to move nearer",
+    "partOfSpeech": "noun/verb",
+    "exampleSentence": "We need a different approach to this problem.",
+    "exampleTranslation": "এই সমস্যার জন্য আমাদের ভিন্ন পদ্ধতি দরকার।",
+    "synonyms": [
+      "method",
+      "strategy"
+    ],
+    "antonyms": [
+      "avoidance",
+      "withdrawal"
+    ],
+    "mnemonic": "An approach is the way you move toward or handle something.",
+    "lessonNumber": 4,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 309,
+    "word": "adopt",
+    "pronunciation": "/əˈdɑːpt/",
+    "banglaMeaning": "গ্রহণ করা; দত্তক নেওয়া",
+    "englishMeaning": "to accept or start using an idea, method, or practice",
+    "partOfSpeech": "verb",
+    "exampleSentence": "Our team decided to adopt a new study method.",
+    "exampleTranslation": "আমাদের দল নতুন একটি পড়ার পদ্ধতি গ্রহণ করার সিদ্ধান্ত নিয়েছে।",
+    "synonyms": "accept, embrace",
+    "antonyms": "reject, abandon",
+    "mnemonic": "Adopt = take an idea as your own.",
+    "lessonNumber": 4,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 310,
+    "word": "alert",
+    "pronunciation": "/əˈlɜːrt/",
+    "banglaMeaning": "সতর্ক; সতর্ক করা",
+    "englishMeaning": "quick to notice danger or important changes",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "Stay alert while crossing the busy road.",
+    "exampleTranslation": "ব্যস্ত রাস্তা পার হওয়ার সময় সতর্ক থাকো।",
+    "synonyms": "watchful, attentive",
+    "antonyms": "unaware, inattentive",
+    "mnemonic": "Alert means ready to notice.",
+    "lessonNumber": 4,
+    "dayNumber": 1
+  },
+  {
+    "wordNumber": 311,
+    "word": "achievable",
+    "pronunciation": "/əˈtʃiːvəbəl/",
+    "banglaMeaning": "অর্জনযোগ্য",
+    "englishMeaning": "possible to do or reach successfully",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "Set small and achievable goals for each week.",
+    "exampleTranslation": "প্রতি সপ্তাহের জন্য ছোট ও অর্জনযোগ্য লক্ষ্য নির্ধারণ করো।",
+    "synonyms": [
+      "attainable",
+      "possible"
+    ],
+    "antonyms": [
+      "impossible",
+      "unattainable"
+    ],
+    "mnemonic": "Achievable means you can realistically reach it.",
+    "lessonNumber": 4,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 312,
+    "word": "attitude",
+    "pronunciation": "/ˈætɪtuːd/",
+    "banglaMeaning": "মনোভাব",
+    "englishMeaning": "the way you think or feel about something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "A positive attitude can help you learn.",
+    "exampleTranslation": "ইতিবাচক মনোভাব তোমাকে শিখতে সাহায্য করতে পারে।",
+    "synonyms": [
+      "mindset",
+      "outlook"
+    ],
+    "antonyms": [
+      "indifference",
+      "negativity"
+    ],
+    "mnemonic": "Your attitude is the way you look at a situation.",
+    "lessonNumber": 4,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 313,
+    "word": "acknowledgment",
+    "pronunciation": "/əkˈnɑːlɪdʒmənt/",
+    "banglaMeaning": "স্বীকৃতি; স্বীকারোক্তি",
+    "englishMeaning": "the act of accepting or recognizing something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "She received acknowledgment for her contribution.",
+    "exampleTranslation": "তার অবদানের জন্য সে স্বীকৃতি পেয়েছে।",
+    "synonyms": [
+      "recognition",
+      "admission"
+    ],
+    "antonyms": [
+      "denial",
+      "rejection"
+    ],
+    "mnemonic": "Acknowledgment is recognition that something is true or valuable.",
+    "lessonNumber": 4,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 314,
+    "word": "aware",
+    "pronunciation": "/əˈwer/",
+    "banglaMeaning": "সচেতন; অবগত",
+    "englishMeaning": "knowing about a situation or fact",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "Are you aware of the new safety rules?",
+    "exampleTranslation": "তুমি কি নতুন নিরাপত্তা নিয়মগুলো সম্পর্কে অবগত? ",
+    "synonyms": [
+      "conscious",
+      "informed"
+    ],
+    "antonyms": [
+      "unaware",
+      "ignorant"
+    ],
+    "mnemonic": "If you are aware, you know that something exists.",
+    "lessonNumber": 4,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 315,
+    "word": "behave",
+    "pronunciation": "/bɪˈheɪv/",
+    "banglaMeaning": "আচরণ করা",
+    "englishMeaning": "to act in a particular way",
+    "partOfSpeech": "verb",
+    "exampleSentence": "Please behave respectfully during the discussion.",
+    "exampleTranslation": "আলোচনার সময় অনুগ্রহ করে সম্মানজনক আচরণ করো।",
+    "synonyms": [
+      "act",
+      "conduct oneself"
+    ],
+    "antonyms": [
+      "misbehave",
+      "act badly"
+    ],
+    "mnemonic": "Behave describes how a person acts.",
+    "lessonNumber": 4,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 316,
+    "word": "adaptation",
+    "pronunciation": "/ˌædæpˈteɪʃən/",
+    "banglaMeaning": "খাপ খাওয়ানোর প্রক্রিয়া",
+    "englishMeaning": "the process of changing to suit new conditions",
+    "partOfSpeech": "noun",
+    "exampleSentence": "Adaptation takes time when you start a new job.",
+    "exampleTranslation": "নতুন চাকরি শুরু করলে মানিয়ে নিতে সময় লাগে।",
+    "synonyms": [
+      "adjustment",
+      "modification"
+    ],
+    "antonyms": [
+      "resistance",
+      "rigidity"
+    ],
+    "mnemonic": "Adaptation is the process of adjusting to change.",
+    "lessonNumber": 4,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 317,
+    "word": "additional",
+    "pronunciation": "/əˈdɪʃənəl/",
+    "banglaMeaning": "অতিরিক্ত",
+    "englishMeaning": "added or extra",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "Please provide additional details in your application.",
+    "exampleTranslation": "আবেদনে অনুগ্রহ করে অতিরিক্ত তথ্য দাও।",
+    "synonyms": [
+      "extra",
+      "further"
+    ],
+    "antonyms": [
+      "less",
+      "reduced"
+    ],
+    "mnemonic": "Additional means added to what is already there.",
+    "lessonNumber": 4,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 318,
+    "word": "capable",
+    "pronunciation": "/ˈkeɪpəbəl/",
+    "banglaMeaning": "সক্ষম",
+    "englishMeaning": "having the ability or qualities needed to do something",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "She is capable of solving difficult problems.",
+    "exampleTranslation": "সে কঠিন সমস্যা সমাধান করতে সক্ষম।",
+    "synonyms": [
+      "able",
+      "competent"
+    ],
+    "antonyms": [
+      "incapable",
+      "unable"
+    ],
+    "mnemonic": "Capable means having the ability to do something.",
+    "lessonNumber": 4,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 319,
+    "word": "alter",
+    "pronunciation": "/ˈɔːltər/",
+    "banglaMeaning": "পরিবর্তন করা",
+    "englishMeaning": "to make a change to something",
+    "partOfSpeech": "verb",
+    "exampleSentence": "We may need to alter our travel plans.",
+    "exampleTranslation": "আমাদের ভ্রমণ পরিকল্পনা পরিবর্তন করতে হতে পারে।",
+    "synonyms": "change, modify",
+    "antonyms": "keep, maintain",
+    "mnemonic": "Alter = make an adjustment.",
+    "lessonNumber": 4,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 320,
+    "word": "circumstance",
+    "pronunciation": "/ˈsɜːrkəmstæns/",
+    "banglaMeaning": "পরিস্থিতি",
+    "englishMeaning": "a fact or condition that affects a situation",
+    "partOfSpeech": "noun",
+    "exampleSentence": "We had to change our plans because of unexpected circumstances.",
+    "exampleTranslation": "অপ্রত্যাশিত পরিস্থিতির কারণে আমাদের পরিকল্পনা বদলাতে হয়েছিল।",
+    "synonyms": [
+      "condition",
+      "situation"
+    ],
+    "antonyms": [
+      "certainty",
+      "constant"
+    ],
+    "mnemonic": "Circumstances are the conditions around an event.",
+    "lessonNumber": 4,
+    "dayNumber": 2
+  },
+  {
+    "wordNumber": 321,
+    "word": "combine",
+    "pronunciation": "/kəmˈbaɪn/",
+    "banglaMeaning": "একত্রিত করা",
+    "englishMeaning": "to join two or more things together",
+    "partOfSpeech": "verb",
+    "exampleSentence": "Combine the flour and water in a bowl.",
+    "exampleTranslation": "একটি বাটিতে ময়দা ও পানি একত্রিত করো।",
+    "synonyms": [
+      "merge",
+      "unite"
+    ],
+    "antonyms": [
+      "separate",
+      "divide"
+    ],
+    "mnemonic": "Combine means bring things together.",
+    "lessonNumber": 4,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 322,
+    "word": "admission",
+    "pronunciation": "/ədˈmɪʃən/",
+    "banglaMeaning": "ভর্তি; স্বীকারোক্তি",
+    "englishMeaning": "the process of being allowed to enter; a statement accepting something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "Admission to the program is competitive.",
+    "exampleTranslation": "প্রোগ্রামটিতে ভর্তি হওয়া প্রতিযোগিতামূলক।",
+    "synonyms": [
+      "entry",
+      "acceptance"
+    ],
+    "antonyms": [
+      "refusal",
+      "denial"
+    ],
+    "mnemonic": "Admission can mean being allowed in or admitting a fact.",
+    "lessonNumber": 4,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 323,
+    "word": "approximate",
+    "pronunciation": "/əˈprɑːksɪmət/",
+    "banglaMeaning": "আনুমানিক",
+    "englishMeaning": "close to the actual amount but not exact",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The approximate cost is five hundred taka.",
+    "exampleTranslation": "আনুমানিক খরচ পাঁচশ টাকা।",
+    "synonyms": "estimated, rough",
+    "antonyms": "exact, precise",
+    "mnemonic": "Approximate means nearly exact.",
+    "lessonNumber": 4,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 324,
+    "word": "complain",
+    "pronunciation": "/kəmˈpleɪn/",
+    "banglaMeaning": "অভিযোগ করা",
+    "englishMeaning": "to say that something is wrong or unsatisfactory",
+    "partOfSpeech": "verb",
+    "exampleSentence": "Customers may complain if the service is slow.",
+    "exampleTranslation": "সেবা ধীর হলে গ্রাহকেরা অভিযোগ করতে পারেন।",
+    "synonyms": [
+      "protest",
+      "object"
+    ],
+    "antonyms": [
+      "praise",
+      "approve"
+    ],
+    "mnemonic": "Complain means express that you are unhappy about something.",
+    "lessonNumber": 4,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 325,
+    "word": "concentrate",
+    "pronunciation": "/ˈkɑːnsəntreɪt/",
+    "banglaMeaning": "মনোযোগ কেন্দ্রীভূত করা",
+    "englishMeaning": "to give all your attention to something",
+    "partOfSpeech": "verb",
+    "exampleSentence": "I cannot concentrate when the room is noisy.",
+    "exampleTranslation": "ঘর шумপূর্ণ হলে আমি মনোযোগ দিতে পারি না।",
+    "synonyms": [
+      "focus",
+      "pay attention"
+    ],
+    "antonyms": [
+      "distract",
+      "ignore"
+    ],
+    "mnemonic": "Concentrate means focus your attention in one place.",
+    "lessonNumber": 4,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 326,
+    "word": "analysis",
+    "pronunciation": "/əˈnæləsɪs/",
+    "banglaMeaning": "বিশ্লেষণ",
+    "englishMeaning": "a detailed examination of something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The report includes an analysis of the survey results.",
+    "exampleTranslation": "প্রতিবেদনটিতে জরিপের ফলাফলের বিশ্লেষণ রয়েছে।",
+    "synonyms": [
+      "examination",
+      "evaluation"
+    ],
+    "antonyms": [
+      "guess",
+      "neglect"
+    ],
+    "mnemonic": "Analysis means studying details to understand something.",
+    "lessonNumber": 4,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 327,
+    "word": "arise",
+    "pronunciation": "/əˈraɪz/",
+    "banglaMeaning": "উদ্ভূত হওয়া",
+    "englishMeaning": "to happen or begin to exist",
+    "partOfSpeech": "verb",
+    "exampleSentence": "Problems may arise during the project.",
+    "exampleTranslation": "প্রকল্প চলাকালে সমস্যা দেখা দিতে পারে।",
+    "synonyms": "occur, emerge",
+    "antonyms": "disappear, end",
+    "mnemonic": "Arise = come up or appear.",
+    "lessonNumber": 4,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 328,
+    "word": "beneficial",
+    "pronunciation": "/ˌbenɪˈfɪʃəl/",
+    "banglaMeaning": "উপকারী",
+    "englishMeaning": "producing a good result or helpful effect",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "Daily practice is beneficial for language learning.",
+    "exampleTranslation": "প্রতিদিন অনুশীলন ভাষা শেখার জন্য উপকারী।",
+    "synonyms": "helpful, useful",
+    "antonyms": "harmful, damaging",
+    "mnemonic": "Beneficial means giving a benefit.",
+    "lessonNumber": 4,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 329,
+    "word": "consider",
+    "pronunciation": "/kənˈsɪdər/",
+    "banglaMeaning": "বিবেচনা করা",
+    "englishMeaning": "to think carefully about something before deciding",
+    "partOfSpeech": "verb",
+    "exampleSentence": "Please consider all the options.",
+    "exampleTranslation": "অনুগ্রহ করে সব বিকল্প বিবেচনা করো।",
+    "synonyms": [
+      "think about",
+      "reflect on"
+    ],
+    "antonyms": [
+      "disregard",
+      "ignore"
+    ],
+    "mnemonic": "Consider means think about something carefully.",
+    "lessonNumber": 4,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 330,
+    "word": "capability",
+    "pronunciation": "/ˌkeɪpəˈbɪləti/",
+    "banglaMeaning": "সামর্থ্য; সক্ষমতা",
+    "englishMeaning": "the ability to do something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The software has the capability to save files automatically.",
+    "exampleTranslation": "সফটওয়্যারটির স্বয়ংক্রিয়ভাবে ফাইল সংরক্ষণের সক্ষমতা আছে।",
+    "synonyms": "ability, capacity",
+    "antonyms": "inability, weakness",
+    "mnemonic": "Capability = what someone can do.",
+    "lessonNumber": 4,
+    "dayNumber": 3
+  },
+  {
+    "wordNumber": 331,
+    "word": "application",
+    "pronunciation": "/ˌæplɪˈkeɪʃən/",
+    "banglaMeaning": "আবেদন; প্রয়োগ",
+    "englishMeaning": "a formal request; the practical use of something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "She submitted her application before the deadline.",
+    "exampleTranslation": "সে শেষ সময়ের আগে তার আবেদন জমা দিয়েছে।",
+    "synonyms": [
+      "request",
+      "use"
+    ],
+    "antonyms": [
+      "withdrawal",
+      "disuse"
+    ],
+    "mnemonic": "An application can be a request or the use of an idea.",
+    "lessonNumber": 4,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 332,
+    "word": "convenient",
+    "pronunciation": "/kənˈviːniənt/",
+    "banglaMeaning": "সুবিধাজনক",
+    "englishMeaning": "easy and suitable for a particular purpose",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "Online banking is convenient for busy people.",
+    "exampleTranslation": "ব্যস্ত মানুষের জন্য অনলাইন ব্যাংকিং সুবিধাজনক।",
+    "synonyms": [
+      "handy",
+      "practical"
+    ],
+    "antonyms": [
+      "inconvenient",
+      "difficult"
+    ],
+    "mnemonic": "Convenient means easy to use or suitable.",
+    "lessonNumber": 4,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 333,
+    "word": "cooperate",
+    "pronunciation": "/koʊˈɑːpəreɪt/",
+    "banglaMeaning": "সহযোগিতা করা",
+    "englishMeaning": "to work together with others toward a shared goal",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The students cooperate on group projects.",
+    "exampleTranslation": "শিক্ষার্থীরা দলীয় প্রকল্পে একসঙ্গে কাজ করে।",
+    "synonyms": [
+      "collaborate",
+      "work together"
+    ],
+    "antonyms": [
+      "compete",
+      "oppose"
+    ],
+    "mnemonic": "Cooperate means work together rather than alone.",
+    "lessonNumber": 4,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 334,
+    "word": "curious",
+    "pronunciation": "/ˈkjʊriəs/",
+    "banglaMeaning": "কৌতূহলী",
+    "englishMeaning": "eager to know or learn something",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "Children are often curious about the world.",
+    "exampleTranslation": "শিশুরা প্রায়ই পৃথিবী সম্পর্কে কৌতূহলী হয়।",
+    "synonyms": [
+      "interested",
+      "inquiring"
+    ],
+    "antonyms": [
+      "indifferent",
+      "uninterested"
+    ],
+    "mnemonic": "Curious people want to find out more.",
+    "lessonNumber": 4,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 335,
+    "word": "decision",
+    "pronunciation": "/dɪˈsɪʒən/",
+    "banglaMeaning": "সিদ্ধান্ত",
+    "englishMeaning": "a choice that you make after thinking",
+    "partOfSpeech": "noun",
+    "exampleSentence": "It was a difficult decision to make.",
+    "exampleTranslation": "সিদ্ধান্তটি নেওয়া কঠিন ছিল।",
+    "synonyms": [
+      "choice",
+      "judgment"
+    ],
+    "antonyms": [
+      "hesitation",
+      "indecision"
+    ],
+    "mnemonic": "A decision is a choice you settle on.",
+    "lessonNumber": 4,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 336,
+    "word": "decrease",
+    "pronunciation": "/dɪˈkriːs/",
+    "banglaMeaning": "কমে যাওয়া; হ্রাস করা",
+    "englishMeaning": "to become smaller in amount, size, or number",
+    "partOfSpeech": "verb/noun",
+    "exampleSentence": "We need to decrease our monthly expenses.",
+    "exampleTranslation": "আমাদের মাসিক খরচ কমাতে হবে।",
+    "synonyms": [
+      "reduce",
+      "decline"
+    ],
+    "antonyms": [
+      "increase",
+      "rise"
+    ],
+    "mnemonic": "Decrease means make or become less.",
+    "lessonNumber": 4,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 337,
+    "word": "colleague",
+    "pronunciation": "/ˈkɑːliːɡ/",
+    "banglaMeaning": "সহকর্মী",
+    "englishMeaning": "a person you work with",
+    "partOfSpeech": "noun",
+    "exampleSentence": "I discussed the report with my colleague.",
+    "exampleTranslation": "আমি সহকর্মীর সঙ্গে প্রতিবেদনটি নিয়ে আলোচনা করেছি।",
+    "synonyms": "coworker, associate",
+    "antonyms": "opponent, competitor",
+    "mnemonic": "A colleague works alongside you.",
+    "lessonNumber": 4,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 338,
+    "word": "commence",
+    "pronunciation": "/kəˈmens/",
+    "banglaMeaning": "শুরু করা",
+    "englishMeaning": "to begin something",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The meeting will commence at ten.",
+    "exampleTranslation": "সভাটি দশটায় শুরু হবে।",
+    "synonyms": "begin, start",
+    "antonyms": "finish, conclude",
+    "mnemonic": "Commence is a formal word for begin.",
+    "lessonNumber": 4,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 339,
+    "word": "approval",
+    "pronunciation": "/əˈpruːvəl/",
+    "banglaMeaning": "অনুমোদন; সম্মতি",
+    "englishMeaning": "the belief that something is good or the act of officially accepting it",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The plan needs approval from the manager.",
+    "exampleTranslation": "পরিকল্পনাটির জন্য ম্যানেজারের অনুমোদন প্রয়োজন।",
+    "synonyms": [
+      "acceptance",
+      "consent"
+    ],
+    "antonyms": [
+      "rejection",
+      "disapproval"
+    ],
+    "mnemonic": "Approval means permission or a positive opinion.",
+    "lessonNumber": 4,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 340,
+    "word": "argument",
+    "pronunciation": "/ˈɑːrɡjumənt/",
+    "banglaMeaning": "তর্ক; যুক্তি",
+    "englishMeaning": "a disagreement, or a reason given to support an idea",
+    "partOfSpeech": "noun",
+    "exampleSentence": "They had an argument about the best solution.",
+    "exampleTranslation": "সেরা সমাধান নিয়ে তাদের মধ্যে তর্ক হয়েছিল।",
+    "synonyms": [
+      "dispute",
+      "reason"
+    ],
+    "antonyms": [
+      "agreement",
+      "harmony"
+    ],
+    "mnemonic": "An argument can be a disagreement or a supporting reason.",
+    "lessonNumber": 4,
+    "dayNumber": 4
+  },
+  {
+    "wordNumber": 341,
+    "word": "difference",
+    "pronunciation": "/ˈdɪfərəns/",
+    "banglaMeaning": "পার্থক্য",
+    "englishMeaning": "the way in which two or more things are not the same",
+    "partOfSpeech": "noun",
+    "exampleSentence": "There is a clear difference between the two methods.",
+    "exampleTranslation": "দুটি পদ্ধতির মধ্যে স্পষ্ট পার্থক্য আছে।",
+    "synonyms": [
+      "distinction",
+      "variation"
+    ],
+    "antonyms": [
+      "similarity",
+      "likeness"
+    ],
+    "mnemonic": "A difference is what makes things unlike each other.",
+    "lessonNumber": 4,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 342,
+    "word": "disappoint",
+    "pronunciation": "/ˌdɪsəˈpɔɪnt/",
+    "banglaMeaning": "হতাশ করা",
+    "englishMeaning": "to make someone feel unhappy because something was not as good as expected",
+    "partOfSpeech": "verb",
+    "exampleSentence": "I do not want to disappoint my team.",
+    "exampleTranslation": "আমি আমার দলকে হতাশ করতে চাই না।",
+    "synonyms": [
+      "let down",
+      "upset"
+    ],
+    "antonyms": [
+      "please",
+      "satisfy"
+    ],
+    "mnemonic": "Disappoint means fail to meet someone's hopes.",
+    "lessonNumber": 4,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 343,
+    "word": "aspect",
+    "pronunciation": "/ˈæspekt/",
+    "banglaMeaning": "দিক; বৈশিষ্ট্য",
+    "englishMeaning": "one part or feature of a situation or idea",
+    "partOfSpeech": "noun",
+    "exampleSentence": "We considered every aspect of the proposal.",
+    "exampleTranslation": "আমরা প্রস্তাবটির প্রতিটি দিক বিবেচনা করেছি।",
+    "synonyms": [
+      "feature",
+      "element"
+    ],
+    "antonyms": [
+      "whole",
+      "entirety"
+    ],
+    "mnemonic": "An aspect is one part of a bigger subject.",
+    "lessonNumber": 4,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 344,
+    "word": "discuss",
+    "pronunciation": "/dɪˈskʌs/",
+    "banglaMeaning": "আলোচনা করা",
+    "englishMeaning": "to talk about something with another person or group",
+    "partOfSpeech": "verb",
+    "exampleSentence": "We will discuss the plan tomorrow.",
+    "exampleTranslation": "আমরা আগামীকাল পরিকল্পনাটি নিয়ে আলোচনা করব।",
+    "synonyms": [
+      "talk about",
+      "debate"
+    ],
+    "antonyms": [
+      "avoid",
+      "ignore"
+    ],
+    "mnemonic": "Discuss means talk together about a topic.",
+    "lessonNumber": 4,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 345,
+    "word": "effect",
+    "pronunciation": "/ɪˈfekt/",
+    "banglaMeaning": "প্রভাব; ফল",
+    "englishMeaning": "a change that is caused by something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The new rule had a positive effect on attendance.",
+    "exampleTranslation": "নতুন নিয়মটি উপস্থিতির ওপর ইতিবাচক প্রভাব ফেলেছিল।",
+    "synonyms": [
+      "result",
+      "impact"
+    ],
+    "antonyms": [
+      "cause",
+      "origin"
+    ],
+    "mnemonic": "An effect is a result produced by a cause.",
+    "lessonNumber": 4,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 346,
+    "word": "attempt",
+    "pronunciation": "/əˈtempt/",
+    "banglaMeaning": "চেষ্টা; চেষ্টা করা",
+    "englishMeaning": "an effort to do something difficult",
+    "partOfSpeech": "noun/verb",
+    "exampleSentence": "She made an attempt to contact the office.",
+    "exampleTranslation": "সে অফিসে যোগাযোগের চেষ্টা করেছিল।",
+    "synonyms": [
+      "try",
+      "effort"
+    ],
+    "antonyms": [
+      "avoidance",
+      "inaction"
+    ],
+    "mnemonic": "An attempt is an effort to do something.",
+    "lessonNumber": 4,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 347,
+    "word": "available",
+    "pronunciation": "/əˈveɪləbəl/",
+    "banglaMeaning": "পাওয়া যায় এমন; উপলব্ধ",
+    "englishMeaning": "able to be used, obtained, or reached",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The required information is available online.",
+    "exampleTranslation": "প্রয়োজনীয় তথ্য অনলাইনে পাওয়া যায়।",
+    "synonyms": [
+      "accessible",
+      "obtainable"
+    ],
+    "antonyms": [
+      "unavailable",
+      "inaccessible"
+    ],
+    "mnemonic": "Available means ready for use or easy to get.",
+    "lessonNumber": 4,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 348,
+    "word": "environment",
+    "pronunciation": "/ɪnˈvaɪrənmənt/",
+    "banglaMeaning": "পরিবেশ",
+    "englishMeaning": "the natural world or the conditions in which someone lives or works",
+    "partOfSpeech": "noun",
+    "exampleSentence": "We should protect the environment.",
+    "exampleTranslation": "আমাদের পরিবেশ রক্ষা করা উচিত।",
+    "synonyms": [
+      "surroundings",
+      "habitat"
+    ],
+    "antonyms": [
+      "interior",
+      "inside"
+    ],
+    "mnemonic": "Environment means the world or conditions around us.",
+    "lessonNumber": 4,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 349,
+    "word": "background",
+    "pronunciation": "/ˈbækɡraʊnd/",
+    "banglaMeaning": "পটভূমি; পূর্ব অভিজ্ঞতা",
+    "englishMeaning": "a person's education or experience; the situation behind an event",
+    "partOfSpeech": "noun",
+    "exampleSentence": "Her technical background helped her get the position.",
+    "exampleTranslation": "তার প্রযুক্তিগত অভিজ্ঞতা পদটি পেতে সাহায্য করেছে।",
+    "synonyms": [
+      "experience",
+      "history"
+    ],
+    "antonyms": [
+      "foreground",
+      "present"
+    ],
+    "mnemonic": "Background is the experience or context behind something.",
+    "lessonNumber": 4,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 350,
+    "word": "commitment",
+    "pronunciation": "/kəˈmɪtmənt/",
+    "banglaMeaning": "অঙ্গীকার; প্রতিশ্রুতি",
+    "englishMeaning": "a promise or strong decision to do something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "Learning a language requires commitment.",
+    "exampleTranslation": "ভাষা শিখতে অঙ্গীকারবদ্ধ থাকা প্রয়োজন।",
+    "synonyms": "dedication, promise",
+    "antonyms": "disinterest, neglect",
+    "mnemonic": "Commitment means staying dedicated.",
+    "lessonNumber": 4,
+    "dayNumber": 5
+  },
+  {
+    "wordNumber": 351,
+    "word": "eventually",
+    "pronunciation": "/ɪˈventʃuəli/",
+    "banglaMeaning": "অবশেষে",
+    "englishMeaning": "in the end, especially after some time or difficulty",
+    "partOfSpeech": "adverb",
+    "exampleSentence": "After several attempts, she eventually succeeded.",
+    "exampleTranslation": "কয়েকবার চেষ্টা করার পর সে অবশেষে সফল হয়েছিল।",
+    "synonyms": [
+      "finally",
+      "ultimately"
+    ],
+    "antonyms": [
+      "initially",
+      "at first"
+    ],
+    "mnemonic": "Eventually means after everything else has happened.",
+    "lessonNumber": 4,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 352,
+    "word": "evidence",
+    "pronunciation": "/ˈevɪdəns/",
+    "banglaMeaning": "প্রমাণ",
+    "englishMeaning": "facts or information that show whether something is true",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The police found evidence near the building.",
+    "exampleTranslation": "পুলিশ ভবনের কাছে প্রমাণ পেয়েছে।",
+    "synonyms": [
+      "proof",
+      "indication"
+    ],
+    "antonyms": [
+      "disproof",
+      "refutation"
+    ],
+    "mnemonic": "Evidence is information that helps prove a claim.",
+    "lessonNumber": 4,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 353,
+    "word": "examine",
+    "pronunciation": "/ɪɡˈzæmɪn/",
+    "banglaMeaning": "পরীক্ষা করা; খুঁটিয়ে দেখা",
+    "englishMeaning": "to look at something carefully to understand it",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The doctor will examine your hand.",
+    "exampleTranslation": "ডাক্তার তোমার হাত পরীক্ষা করবেন।",
+    "synonyms": [
+      "inspect",
+      "check"
+    ],
+    "antonyms": [
+      "ignore",
+      "neglect"
+    ],
+    "mnemonic": "Examine means look closely to learn more.",
+    "lessonNumber": 4,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 354,
+    "word": "barrier",
+    "pronunciation": "/ˈbæriər/",
+    "banglaMeaning": "বাধা",
+    "englishMeaning": "something that blocks movement or makes progress difficult",
+    "partOfSpeech": "noun",
+    "exampleSentence": "Lack of confidence can be a barrier to speaking.",
+    "exampleTranslation": "আত্মবিশ্বাসের অভাব কথা বলার ক্ষেত্রে বাধা হতে পারে।",
+    "synonyms": [
+      "obstacle",
+      "hindrance"
+    ],
+    "antonyms": [
+      "assistance",
+      "opening"
+    ],
+    "mnemonic": "A barrier is something that blocks the way.",
+    "lessonNumber": 4,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 355,
+    "word": "experience",
+    "pronunciation": "/ɪkˈspɪriəns/",
+    "banglaMeaning": "অভিজ্ঞতা; অভিজ্ঞতা অর্জন করা",
+    "englishMeaning": "knowledge or skill gained by doing something",
+    "partOfSpeech": "noun/verb",
+    "exampleSentence": "She has experience in customer service.",
+    "exampleTranslation": "গ্রাহকসেবায় তার অভিজ্ঞতা আছে।",
+    "synonyms": [
+      "practice",
+      "exposure"
+    ],
+    "antonyms": [
+      "inexperience",
+      "ignorance"
+    ],
+    "mnemonic": "Experience is knowledge gained by doing.",
+    "lessonNumber": 4,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 356,
+    "word": "basis",
+    "pronunciation": "/ˈbeɪsɪs/",
+    "banglaMeaning": "ভিত্তি",
+    "englishMeaning": "the main reason, support, or starting point for something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "Trust is the basis of a strong relationship.",
+    "exampleTranslation": "বিশ্বাস একটি দৃঢ় সম্পর্কের ভিত্তি।",
+    "synonyms": [
+      "foundation",
+      "ground"
+    ],
+    "antonyms": [
+      "result",
+      "outcome"
+    ],
+    "mnemonic": "A basis is the foundation on which something is built.",
+    "lessonNumber": 4,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 357,
+    "word": "category",
+    "pronunciation": "/ˈkætəɡɔːri/",
+    "banglaMeaning": "শ্রেণি; বিভাগ",
+    "englishMeaning": "a group of people or things with similar features",
+    "partOfSpeech": "noun",
+    "exampleSentence": "Put each book into the correct category.",
+    "exampleTranslation": "প্রতিটি বই সঠিক শ্রেণিতে রাখো।",
+    "synonyms": [
+      "group",
+      "class"
+    ],
+    "antonyms": [
+      "individual",
+      "exception"
+    ],
+    "mnemonic": "A category groups similar things together.",
+    "lessonNumber": 4,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 358,
+    "word": "complex",
+    "pronunciation": "/kəmˈpleks/",
+    "banglaMeaning": "জটিল",
+    "englishMeaning": "having many connected parts and not easy to understand",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "The instructions seemed complex at first.",
+    "exampleTranslation": "নির্দেশনাগুলো প্রথমে জটিল মনে হয়েছিল।",
+    "synonyms": [
+      "complicated",
+      "involved"
+    ],
+    "antonyms": [
+      "simple",
+      "straightforward"
+    ],
+    "mnemonic": "Complex means made of many parts.",
+    "lessonNumber": 4,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 359,
+    "word": "focus",
+    "pronunciation": "/ˈfoʊkəs/",
+    "banglaMeaning": "মনোযোগ; মনোযোগ দেওয়া",
+    "englishMeaning": "the main point of interest; to give attention to something",
+    "partOfSpeech": "noun/verb",
+    "exampleSentence": "Our focus is on improving the service.",
+    "exampleTranslation": "আমাদের মনোযোগ সেবার মান উন্নত করার দিকে।",
+    "synonyms": [
+      "concentrate",
+      "center"
+    ],
+    "antonyms": [
+      "distract",
+      "neglect"
+    ],
+    "mnemonic": "Focus means direct your attention toward one thing.",
+    "lessonNumber": 4,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 360,
+    "word": "component",
+    "pronunciation": "/kəmˈpoʊnənt/",
+    "banglaMeaning": "উপাদান; অংশ",
+    "englishMeaning": "one of the parts that make up something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "Each component plays an important role.",
+    "exampleTranslation": "প্রতিটি উপাদান গুরুত্বপূর্ণ ভূমিকা পালন করে।",
+    "synonyms": [
+      "part",
+      "element"
+    ],
+    "antonyms": [
+      "whole",
+      "entirety"
+    ],
+    "mnemonic": "A component is one piece of a larger system.",
+    "lessonNumber": 4,
+    "dayNumber": 6
+  },
+  {
+    "wordNumber": 361,
+    "word": "function",
+    "pronunciation": "/ˈfʌŋkʃən/",
+    "banglaMeaning": "কাজ; কার্যক্রম",
+    "englishMeaning": "the purpose of something or the way it works",
+    "partOfSpeech": "noun/verb",
+    "exampleSentence": "The main function of this button is to save your work.",
+    "exampleTranslation": "এই বোতামটির প্রধান কাজ হলো তোমার কাজ সংরক্ষণ করা।",
+    "synonyms": [
+      "purpose",
+      "role"
+    ],
+    "antonyms": [
+      "malfunction",
+      "failure"
+    ],
+    "mnemonic": "A function is what something is designed to do.",
+    "lessonNumber": 4,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 362,
+    "word": "generally",
+    "pronunciation": "/ˈdʒenərəli/",
+    "banglaMeaning": "সাধারণত; মোটের ওপর",
+    "englishMeaning": "in most cases or situations",
+    "partOfSpeech": "adverb",
+    "exampleSentence": "People generally prefer clear instructions.",
+    "exampleTranslation": "মানুষ সাধারণত স্পষ্ট নির্দেশনা পছন্দ করে।",
+    "synonyms": [
+      "usually",
+      "typically"
+    ],
+    "antonyms": [
+      "rarely",
+      "unusually"
+    ],
+    "mnemonic": "Generally means true in most situations.",
+    "lessonNumber": 4,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 363,
+    "word": "concept",
+    "pronunciation": "/ˈkɑːnsept/",
+    "banglaMeaning": "ধারণা",
+    "englishMeaning": "an idea or principle",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The teacher explained the concept with an example.",
+    "exampleTranslation": "শিক্ষক উদাহরণ দিয়ে ধারণাটি ব্যাখ্যা করেছেন।",
+    "synonyms": [
+      "idea",
+      "principle"
+    ],
+    "antonyms": [
+      "reality",
+      "fact"
+    ],
+    "mnemonic": "A concept is an idea you can think about.",
+    "lessonNumber": 4,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 364,
+    "word": "habit",
+    "pronunciation": "/ˈhæbɪt/",
+    "banglaMeaning": "অভ্যাস",
+    "englishMeaning": "something that you do regularly, often without thinking",
+    "partOfSpeech": "noun",
+    "exampleSentence": "Reading every night is a useful habit.",
+    "exampleTranslation": "প্রতি রাতে পড়া একটি উপকারী অভ্যাস।",
+    "synonyms": [
+      "routine",
+      "custom"
+    ],
+    "antonyms": [
+      "exception",
+      "irregularity"
+    ],
+    "mnemonic": "A habit is an action repeated regularly.",
+    "lessonNumber": 4,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 365,
+    "word": "comply",
+    "pronunciation": "/kəmˈplaɪ/",
+    "banglaMeaning": "মেনে চলা",
+    "englishMeaning": "to act according to a rule or request",
+    "partOfSpeech": "verb",
+    "exampleSentence": "All visitors must comply with the safety rules.",
+    "exampleTranslation": "সব দর্শনার্থীকে নিরাপত্তা বিধি মেনে চলতে হবে।",
+    "synonyms": "obey, follow",
+    "antonyms": "disobey, resist",
+    "mnemonic": "Comply = follow a rule.",
+    "lessonNumber": 4,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 366,
+    "word": "confidence",
+    "pronunciation": "/ˈkɑːnfɪdəns/",
+    "banglaMeaning": "আত্মবিশ্বাস",
+    "englishMeaning": "belief in your own ability or in someone or something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "Speaking every day can build your confidence.",
+    "exampleTranslation": "প্রতিদিন কথা বললে তোমার আত্মবিশ্বাস বাড়তে পারে।",
+    "synonyms": "self-assurance, trust",
+    "antonyms": "doubt, uncertainty",
+    "mnemonic": "Confidence = belief that you can do it.",
+    "lessonNumber": 4,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 367,
+    "word": "connection",
+    "pronunciation": "/kəˈnekʃən/",
+    "banglaMeaning": "সংযোগ; সম্পর্ক",
+    "englishMeaning": "a link or relationship between people or things",
+    "partOfSpeech": "noun",
+    "exampleSentence": "There is a strong connection between sleep and health.",
+    "exampleTranslation": "ঘুম ও স্বাস্থ্যের মধ্যে দৃঢ় সম্পর্ক রয়েছে।",
+    "synonyms": [
+      "link",
+      "relationship"
+    ],
+    "antonyms": [
+      "separation",
+      "disconnection"
+    ],
+    "mnemonic": "A connection links two things together.",
+    "lessonNumber": 4,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 368,
+    "word": "contact",
+    "pronunciation": "/ˈkɑːntækt/",
+    "banglaMeaning": "যোগাযোগ; যোগাযোগ করা",
+    "englishMeaning": "communication with someone; to communicate with someone",
+    "partOfSpeech": "noun/verb",
+    "exampleSentence": "Please contact the support team if you need help.",
+    "exampleTranslation": "সাহায্য প্রয়োজন হলে অনুগ্রহ করে সহায়তা দলের সঙ্গে যোগাযোগ করো।",
+    "synonyms": [
+      "communicate",
+      "reach"
+    ],
+    "antonyms": [
+      "avoid",
+      "disconnect"
+    ],
+    "mnemonic": "Contact means communicate with someone.",
+    "lessonNumber": 4,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 369,
+    "word": "impact",
+    "pronunciation": "/ˈɪmpækt/",
+    "banglaMeaning": "প্রভাব",
+    "englishMeaning": "a strong effect or influence",
+    "partOfSpeech": "noun/verb",
+    "exampleSentence": "The decision may impact the whole team.",
+    "exampleTranslation": "সিদ্ধান্তটি পুরো দলের ওপর প্রভাব ফেলতে পারে।",
+    "synonyms": [
+      "effect",
+      "influence"
+    ],
+    "antonyms": [
+      "insignificance",
+      "lack of effect"
+    ],
+    "mnemonic": "Impact is the effect something has on another thing.",
+    "lessonNumber": 4,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 370,
+    "word": "context",
+    "pronunciation": "/ˈkɑːntekst/",
+    "banglaMeaning": "প্রসঙ্গ; প্রেক্ষাপট",
+    "englishMeaning": "the situation or information that helps explain something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The meaning of a word can change with context.",
+    "exampleTranslation": "প্রসঙ্গ অনুযায়ী একটি শব্দের অর্থ বদলাতে পারে।",
+    "synonyms": [
+      "setting",
+      "background"
+    ],
+    "antonyms": [
+      "isolation",
+      "irrelevance"
+    ],
+    "mnemonic": "Context is the surrounding information that gives meaning.",
+    "lessonNumber": 4,
+    "dayNumber": 7
+  },
+  {
+    "wordNumber": 371,
+    "word": "contrast",
+    "pronunciation": "/ˈkɑːntræst/",
+    "banglaMeaning": "বৈপরীত্য; পার্থক্য দেখানো",
+    "englishMeaning": "a clear difference between things; to compare differences",
+    "partOfSpeech": "noun/verb",
+    "exampleSentence": "The contrast between the two designs is clear.",
+    "exampleTranslation": "দুটি নকশার মধ্যে বৈপরীত্য স্পষ্ট।",
+    "synonyms": [
+      "difference",
+      "distinction"
+    ],
+    "antonyms": [
+      "similarity",
+      "likeness"
+    ],
+    "mnemonic": "Contrast highlights how things are different.",
+    "lessonNumber": 4,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 372,
+    "word": "consult",
+    "pronunciation": "/kənˈsʌlt/",
+    "banglaMeaning": "পরামর্শ করা",
+    "englishMeaning": "to ask someone for advice or information",
+    "partOfSpeech": "verb",
+    "exampleSentence": "You should consult a teacher about the assignment.",
+    "exampleTranslation": "অ্যাসাইনমেন্টটি নিয়ে শিক্ষকের পরামর্শ নেওয়া উচিত।",
+    "synonyms": "ask, seek advice",
+    "antonyms": "ignore, avoid",
+    "mnemonic": "Consult = ask an expert.",
+    "lessonNumber": 4,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 373,
+    "word": "convenience",
+    "pronunciation": "/kənˈviːniəns/",
+    "banglaMeaning": "সুবিধা; সুবিধাজনক অবস্থা",
+    "englishMeaning": "the quality of being easy or suitable",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The app was designed for the convenience of users.",
+    "exampleTranslation": "ব্যবহারকারীদের সুবিধার জন্য অ্যাপটি তৈরি করা হয়েছিল।",
+    "synonyms": [
+      "ease",
+      "comfort"
+    ],
+    "antonyms": [
+      "difficulty",
+      "inconvenience"
+    ],
+    "mnemonic": "Convenience means ease or lack of difficulty.",
+    "lessonNumber": 4,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 374,
+    "word": "indicate",
+    "pronunciation": "/ˈɪndɪkeɪt/",
+    "banglaMeaning": "ইঙ্গিত করা; নির্দেশ করা",
+    "englishMeaning": "to show or suggest that something exists or is true",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The results indicate steady progress.",
+    "exampleTranslation": "ফলাফল ধারাবাহিক অগ্রগতির ইঙ্গিত দেয়।",
+    "synonyms": [
+      "show",
+      "suggest"
+    ],
+    "antonyms": [
+      "hide",
+      "conceal"
+    ],
+    "mnemonic": "Indicate means point out or give a sign.",
+    "lessonNumber": 4,
+    "dayNumber": 8
+  },
+  {
+  "wordNumber": 375,
+  "word": "distinguish",
+  "pronunciation": "/dɪˈstɪŋɡwɪʃ/",
+  "banglaMeaning": "পার্থক্য করা, আলাদা করে চেনা",
+  "englishMeaning": "To recognize or show the difference between two or more people or things.",
+  "partOfSpeech": "verb",
+  "exampleSentence": "It is important to distinguish between facts and opinions.",
+  "exampleTranslation": "তথ্য এবং মতামতের মধ্যে পার্থক্য করা গুরুত্বপূর্ণ।",
+  "synonyms": "differentiate, recognize, identify",
+  "antonyms": "confuse, mix up",
+  "mnemonic": "Distinguish means to notice how two things are different.",
+  "lessonNumber": 4,
+  "dayNumber": 8
+},
+  {
+    "wordNumber": 376,
+    "word": "inform",
+    "pronunciation": "/ɪnˈfɔːrm/",
+    "banglaMeaning": "জানানো",
+    "englishMeaning": "to tell someone about something",
+    "partOfSpeech": "verb",
+    "exampleSentence": "Please inform me about any changes.",
+    "exampleTranslation": "কোনো পরিবর্তন হলে অনুগ্রহ করে আমাকে জানিও।",
+    "synonyms": [
+      "notify",
+      "tell"
+    ],
+    "antonyms": [
+      "mislead",
+      "conceal"
+    ],
+    "mnemonic": "Inform means give someone information.",
+    "lessonNumber": 4,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 377,
+    "word": "instead",
+    "pronunciation": "/ɪnˈsted/",
+    "banglaMeaning": "পরিবর্তে",
+    "englishMeaning": "in place of someone or something",
+    "partOfSpeech": "adverb",
+    "exampleSentence": "We stayed home instead of going out.",
+    "exampleTranslation": "বাইরে যাওয়ার পরিবর্তে আমরা বাড়িতে ছিলাম।",
+    "synonyms": [
+      "alternatively",
+      "rather"
+    ],
+    "antonyms": [
+      "also",
+      "additionally"
+    ],
+    "mnemonic": "Instead shows that one choice replaces another.",
+    "lessonNumber": 4,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 378,
+    "word": "intend",
+    "pronunciation": "/ɪnˈtend/",
+    "banglaMeaning": "ইচ্ছা করা; পরিকল্পনা করা",
+    "englishMeaning": "to plan or want to do something",
+    "partOfSpeech": "verb",
+    "exampleSentence": "I intend to finish the course this year.",
+    "exampleTranslation": "আমি এ বছর কোর্সটি শেষ করার পরিকল্পনা করছি।",
+    "synonyms": [
+      "plan",
+      "mean"
+    ],
+    "antonyms": [
+      "avoid",
+      "neglect"
+    ],
+    "mnemonic": "Intend means have a plan or purpose.",
+    "lessonNumber": 4,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 379,
+    "word": "involve",
+    "pronunciation": "/ɪnˈvɑːlv/",
+    "banglaMeaning": "জড়িত করা; অন্তর্ভুক্ত করা",
+    "englishMeaning": "to include someone or something in an activity or situation",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The project will involve several departments.",
+    "exampleTranslation": "প্রকল্পটিতে কয়েকটি বিভাগ জড়িত থাকবে।",
+    "synonyms": [
+      "include",
+      "engage"
+    ],
+    "antonyms": [
+      "exclude",
+      "omit"
+    ],
+    "mnemonic": "Involve means make someone or something part of an activity.",
+    "lessonNumber": 4,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 380,
+    "word": "issue",
+    "pronunciation": "/ˈɪʃuː/",
+    "banglaMeaning": "সমস্যা; বিষয়",
+    "englishMeaning": "an important topic or problem that people discuss",
+    "partOfSpeech": "noun",
+    "exampleSentence": "We need to solve this issue quickly.",
+    "exampleTranslation": "আমাদের দ্রুত এই সমস্যার সমাধান করতে হবে।",
+    "synonyms": [
+      "problem",
+      "matter"
+    ],
+    "antonyms": [
+      "solution",
+      "resolution"
+    ],
+    "mnemonic": "An issue is a matter that needs attention.",
+    "lessonNumber": 4,
+    "dayNumber": 8
+  },
+  {
+    "wordNumber": 381,
+    "word": "despite",
+    "pronunciation": "/dɪˈspaɪt/",
+    "banglaMeaning": "সত্ত্বেও",
+    "englishMeaning": "without being prevented by something",
+    "partOfSpeech": "preposition",
+    "exampleSentence": "Despite the rain, the match continued.",
+    "exampleTranslation": "বৃষ্টি সত্ত্বেও খেলাটি চলতে থাকে।",
+    "synonyms": "in spite of, notwithstanding",
+    "antonyms": "because of",
+    "mnemonic": "Despite introduces a contrast.",
+    "lessonNumber": 4,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 382,
+    "word": "current",
+    "pronunciation": "/ˈkɜːrənt/",
+    "banglaMeaning": "বর্তমান; চলতি",
+    "englishMeaning": "happening or existing now",
+    "partOfSpeech": "adjective/noun",
+    "exampleSentence": "Please check the current version of the document.",
+    "exampleTranslation": "অনুগ্রহ করে নথিটির বর্তমান সংস্করণটি পরীক্ষা করো।",
+    "synonyms": [
+      "present",
+      "existing"
+    ],
+    "antonyms": [
+      "past",
+      "outdated"
+    ],
+    "mnemonic": "Current means happening at this time.",
+    "lessonNumber": 4,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 383,
+    "word": "method",
+    "pronunciation": "/ˈmeθəd/",
+    "banglaMeaning": "পদ্ধতি",
+    "englishMeaning": "a particular way of doing something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "This method makes learning easier.",
+    "exampleTranslation": "এই পদ্ধতিটি শেখাকে সহজ করে।",
+    "synonyms": [
+      "technique",
+      "approach"
+    ],
+    "antonyms": [
+      "disorder",
+      "randomness"
+    ],
+    "mnemonic": "A method is an organized way to do something.",
+    "lessonNumber": 4,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 384,
+    "word": "necessary",
+    "pronunciation": "/ˈnesəseri/",
+    "banglaMeaning": "প্রয়োজনীয়",
+    "englishMeaning": "needed in order to do something or achieve a result",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "It is necessary to check the information.",
+    "exampleTranslation": "তথ্য যাচাই করা প্রয়োজনীয়।",
+    "synonyms": [
+      "essential",
+      "required"
+    ],
+    "antonyms": [
+      "unnecessary",
+      "optional"
+    ],
+    "mnemonic": "Necessary means something is needed.",
+    "lessonNumber": 4,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 385,
+    "word": "data",
+    "pronunciation": "/ˈdeɪtə/",
+    "banglaMeaning": "তথ্য-উপাত্ত",
+    "englishMeaning": "facts or information collected for reference or analysis",
+    "partOfSpeech": "noun",
+    "exampleSentence": "The team collected data from the survey.",
+    "exampleTranslation": "দলটি জরিপ থেকে তথ্য-উপাত্ত সংগ্রহ করেছে।",
+    "synonyms": [
+      "information",
+      "facts"
+    ],
+    "antonyms": [
+      "misinformation",
+      "fiction"
+    ],
+    "mnemonic": "Data is information that can be examined.",
+    "lessonNumber": 4,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 386,
+    "word": "dilemma",
+    "pronunciation": "/dɪˈlemə/",
+    "banglaMeaning": "উভয় সংকট",
+    "englishMeaning": "a situation in which a difficult choice must be made",
+    "partOfSpeech": "noun",
+    "exampleSentence": "She faced a dilemma about choosing a job or further study.",
+    "exampleTranslation": "চাকরি নাকি উচ্চশিক্ষা বেছে নেবে, তা নিয়ে সে উভয় সংকটে পড়েছিল।",
+    "synonyms": "predicament, difficult choice",
+    "antonyms": "solution, certainty",
+    "mnemonic": "A dilemma is a difficult choice.",
+    "lessonNumber": 4,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 387,
+    "word": "detail",
+    "pronunciation": "/ˈdiːteɪl/",
+    "banglaMeaning": "বিস্তারিত তথ্য; খুঁটিনাটি",
+    "englishMeaning": "a small piece of information about something",
+    "partOfSpeech": "noun/verb",
+    "exampleSentence": "Please check every detail before submitting the form.",
+    "exampleTranslation": "ফর্ম জমা দেওয়ার আগে প্রতিটি খুঁটিনাটি পরীক্ষা করো।",
+    "synonyms": [
+      "particular",
+      "specifics"
+    ],
+    "antonyms": [
+      "overview",
+      "summary"
+    ],
+    "mnemonic": "A detail is one small piece of a bigger picture.",
+    "lessonNumber": 4,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 388,
+    "word": "ordinary",
+    "pronunciation": "/ˈɔːrdəneri/",
+    "banglaMeaning": "সাধারণ",
+    "englishMeaning": "not special, different, or unusual",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "It was an ordinary day at the office.",
+    "exampleTranslation": "অফিসে দিনটি ছিল সাধারণ।",
+    "synonyms": [
+      "usual",
+      "common"
+    ],
+    "antonyms": [
+      "unusual",
+      "extraordinary"
+    ],
+    "mnemonic": "Ordinary means normal and not special.",
+    "lessonNumber": 4,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 389,
+    "word": "organize",
+    "pronunciation": "/ˈɔːrɡənaɪz/",
+    "banglaMeaning": "গুছিয়ে রাখা; আয়োজন করা",
+    "englishMeaning": "to arrange things or plan an activity",
+    "partOfSpeech": "verb",
+    "exampleSentence": "Let's organize the files by date.",
+    "exampleTranslation": "চলো তারিখ অনুযায়ী ফাইলগুলো গুছিয়ে রাখি।",
+    "synonyms": [
+      "arrange",
+      "coordinate"
+    ],
+    "antonyms": [
+      "disorganize",
+      "scatter"
+    ],
+    "mnemonic": "Organize means put things in a useful order.",
+    "lessonNumber": 4,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 390,
+    "word": "accelerate",
+    "pronunciation": "/əkˈseləreɪt/",
+    "banglaMeaning": "গতি বাড়ানো",
+    "englishMeaning": "to make something happen faster",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The new system will accelerate the process.",
+    "exampleTranslation": "নতুন সিস্টেমটি প্রক্রিয়াটির গতি বাড়াবে।",
+    "synonyms": "speed up, hasten",
+    "antonyms": "slow down, delay",
+    "mnemonic": "Accelerate = make something faster.",
+    "lessonNumber": 4,
+    "dayNumber": 9
+  },
+  {
+    "wordNumber": 391,
+    "word": "particular",
+    "pronunciation": "/pərˈtɪkjələr/",
+    "banglaMeaning": "নির্দিষ্ট; বিশেষ",
+    "englishMeaning": "specific or special rather than general",
+    "partOfSpeech": "adjective",
+    "exampleSentence": "Is there a particular reason for your choice?",
+    "exampleTranslation": "তোমার পছন্দের পেছনে কি নির্দিষ্ট কোনো কারণ আছে? ",
+    "synonyms": [
+      "specific",
+      "certain"
+    ],
+    "antonyms": [
+      "general",
+      "unspecific"
+    ],
+    "mnemonic": "Particular points to one specific thing.",
+    "lessonNumber": 4,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 392,
+    "word": "distribute",
+    "pronunciation": "/dɪˈstrɪbjuːt/",
+    "banglaMeaning": "বিতরণ করা",
+    "englishMeaning": "to give or deliver things to several people or places",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The teacher will distribute the worksheets.",
+    "exampleTranslation": "শিক্ষক ওয়ার্কশিটগুলো বিতরণ করবেন।",
+    "synonyms": [
+      "deliver",
+      "share"
+    ],
+    "antonyms": [
+      "collect",
+      "gather"
+    ],
+    "mnemonic": "Distribute means give things out to different people.",
+    "lessonNumber": 4,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 393,
+    "word": "document",
+    "pronunciation": "/ˈdɑːkjəmənt/",
+    "banglaMeaning": "নথি; নথিভুক্ত করা",
+    "englishMeaning": "an official or written record; to record information",
+    "partOfSpeech": "noun/verb",
+    "exampleSentence": "Save the document before closing the program.",
+    "exampleTranslation": "প্রোগ্রাম বন্ধ করার আগে নথিটি সংরক্ষণ করো।",
+    "synonyms": [
+      "record",
+      "file"
+    ],
+    "antonyms": [
+      "erase",
+      "delete"
+    ],
+    "mnemonic": "A document stores written or recorded information.",
+    "lessonNumber": 4,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 394,
+    "word": "element",
+    "pronunciation": "/ˈelɪmənt/",
+    "banglaMeaning": "উপাদান; অংশ",
+    "englishMeaning": "a basic part of something",
+    "partOfSpeech": "noun",
+    "exampleSentence": "Trust is an important element of teamwork.",
+    "exampleTranslation": "বিশ্বাস দলগত কাজের একটি গুরুত্বপূর্ণ উপাদান।",
+    "synonyms": [
+      "component",
+      "factor"
+    ],
+    "antonyms": [
+      "whole",
+      "totality"
+    ],
+    "mnemonic": "An element is one basic part of something.",
+    "lessonNumber": 4,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 395,
+    "word": "prevent",
+    "pronunciation": "/prɪˈvent/",
+    "banglaMeaning": "প্রতিরোধ করা",
+    "englishMeaning": "to stop something from happening",
+    "partOfSpeech": "verb",
+    "exampleSentence": "Washing your hands can prevent illness.",
+    "exampleTranslation": "হাত ধোয়া অসুস্থতা প্রতিরোধ করতে পারে।",
+    "synonyms": [
+      "stop",
+      "avoid"
+    ],
+    "antonyms": [
+      "allow",
+      "cause"
+    ],
+    "mnemonic": "Prevent means stop something before it happens.",
+    "lessonNumber": 4,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 396,
+    "word": "priority",
+    "pronunciation": "/praɪˈɔːrəti/",
+    "banglaMeaning": "অগ্রাধিকার",
+    "englishMeaning": "something that is more important than other things",
+    "partOfSpeech": "noun",
+    "exampleSentence": "Finishing the report is my top priority.",
+    "exampleTranslation": "প্রতিবেদনটি শেষ করা আমার সর্বোচ্চ অগ্রাধিকার।",
+    "synonyms": [
+      "importance",
+      "precedence"
+    ],
+    "antonyms": [
+      "triviality",
+      "unimportance"
+    ],
+    "mnemonic": "A priority is what matters most and should be done first.",
+    "lessonNumber": 4,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 397,
+    "word": "provide",
+    "pronunciation": "/prəˈvaɪd/",
+    "banglaMeaning": "সরবরাহ করা; প্রদান করা",
+    "englishMeaning": "to give someone something that they need",
+    "partOfSpeech": "verb",
+    "exampleSentence": "The school provides computers for students.",
+    "exampleTranslation": "স্কুল শিক্ষার্থীদের জন্য কম্পিউটার সরবরাহ করে।",
+    "synonyms": [
+      "supply",
+      "offer"
+    ],
+    "antonyms": [
+      "withhold",
+      "take"
+    ],
+    "mnemonic": "Provide means give or make something available.",
+    "lessonNumber": 4,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 398,
+    "word": "purpose",
+    "pronunciation": "/ˈpɜːrpəs/",
+    "banglaMeaning": "উদ্দেশ্য",
+    "englishMeaning": "the reason why something is done or exists",
+    "partOfSpeech": "noun",
+    "exampleSentence": "What is the purpose of this meeting?",
+    "exampleTranslation": "এই মিটিংয়ের উদ্দেশ্য কী? ",
+    "synonyms": [
+      "aim",
+      "intention"
+    ],
+    "antonyms": [
+      "meaninglessness",
+      "aimlessness"
+    ],
+    "mnemonic": "Purpose is the reason behind an action.",
+    "lessonNumber": 4,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 399,
+    "word": "realize",
+    "pronunciation": "/ˈriːəlaɪz/",
+    "banglaMeaning": "উপলব্ধি করা",
+    "englishMeaning": "to understand or become aware of something",
+    "partOfSpeech": "verb",
+    "exampleSentence": "I did not realize how late it was.",
+    "exampleTranslation": "সময় কত দেরি হয়েছে তা আমি বুঝতে পারিনি।",
+    "synonyms": [
+      "understand",
+      "recognize"
+    ],
+    "antonyms": [
+      "misunderstand",
+      "overlook"
+    ],
+    "mnemonic": "Realize means suddenly understand something.",
+    "lessonNumber": 4,
+    "dayNumber": 10
+  },
+  {
+    "wordNumber": 400,
+    "word": "recommend",
+    "pronunciation": "/ˌrekəˈmend/",
+    "banglaMeaning": "সুপারিশ করা",
+    "englishMeaning": "to suggest that someone or something is good or suitable",
+    "partOfSpeech": "verb",
+    "exampleSentence": "Can you recommend a useful English dictionary?",
+    "exampleTranslation": "তুমি কি একটি উপকারী ইংরেজি অভিধান সুপারিশ করতে পারবে? ",
+    "synonyms": [
+      "suggest",
+      "advise"
+    ],
+    "antonyms": [
+      "discourage",
+      "oppose"
+    ],
+    "mnemonic": "Recommend means suggest something as a good choice.",
+    "lessonNumber": 4,
+    "dayNumber": 10
+  }
+]

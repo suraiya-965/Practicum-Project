@@ -23,6 +23,7 @@ interface QuizResult {
   percentage: number;
   unlockedNextLesson: boolean;
   nextLesson: number | null;
+  paymentRequired?: boolean;
 }
 
 const API_URL = "http://localhost:5000/api/quiz";
@@ -180,6 +181,7 @@ export default function QuizPage() {
         percentage: data.percentage,
         unlockedNextLesson: data.unlockedNextLesson,
         nextLesson: data.nextLesson,
+        paymentRequired: Boolean(data.paymentRequired),
       });
     } catch (err) {
       setError(
@@ -277,14 +279,27 @@ export default function QuizPage() {
               </p>
             )}
 
-            {!result.nextLesson && (
+            {result.paymentRequired && (
+              <p className="mt-2 text-sm font-semibold text-amber-700 dark:text-amber-300">
+                Complete a one-time payment (৳499) to unlock Lessons 6–10.
+              </p>
+            )}
+
+            {!result.nextLesson && !result.paymentRequired && (
               <p className="mt-2 text-sm text-emerald-700 dark:text-emerald-300">
                 Congratulations! You have completed all 10 lessons.
               </p>
             )}
           </div>
 
-          {result.nextLesson ? (
+          {result.paymentRequired ? (
+            <Link
+              href="/payment"
+              className="mt-7 inline-block w-full rounded-xl bg-gradient-to-r from-pink-600 to-blue-600 px-7 py-4 font-bold text-white transition hover:opacity-95"
+            >
+              👑 Proceed to Payment (৳499) →
+            </Link>
+          ) : result.nextLesson ? (
             <Link
               href="/lessons"
               className="mt-7 inline-block w-full rounded-xl bg-blue-600 px-7 py-4 font-bold text-white transition hover:bg-blue-700"

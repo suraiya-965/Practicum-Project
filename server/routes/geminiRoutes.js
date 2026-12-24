@@ -4,6 +4,7 @@ const router = express.Router();
 
 const {
   testGemini,
+  getDailyContent,
   generateStory,
   markStoryAsRead,
   evaluateWriting,
@@ -13,6 +14,13 @@ const { protect } = require("../middleware/auth");
 
 // Test Gemini API
 router.get("/test", testGemini);
+
+// Get saved AI story, writing evaluation, and day's target words
+router.get(
+  "/content/lesson/:lessonNumber/day/:dayNumber",
+  protect,
+  getDailyContent
+);
 
 // Generate AI Story
 router.post("/generate-story", protect, generateStory);

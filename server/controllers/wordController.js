@@ -150,6 +150,60 @@ const getAllWords = async (req, res) => {
   }
 };
 
+const searchWords = async (req, res) => {
+  try {
+    const query = typeof req.query.q === "string" ? req.query.q.trim() : "";
+
+    if (!query || query.length < 2) {
+      return res.status(200).json({
+        success: true,
+        word: null,
+      });
+    }
+
+    const escaped = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    const exactRegex = new RegExp(`^${escaped}$`, "i");
+    const prefixRegex = new RegExp(`^${escaped}`, "i");
+    const partialRegex = new RegExp(escaped, "i");
+
+    const fields =
+      "wordNumber word banglaMeaning englishMeaning partOfSpeech pronunciation exampleSentence exampleTranslation synonyms antonyms mnemonic lessonNumber dayNumber";
+
+    // 1. Exact match on English word or Bangla meaning
+    let match = await Word.findOne({
+      $or: [{ word: exactRegex }, { banglaMeaning: exactRegex }],
+    }).select(fields);
+
+    // 2. Prefix match on English word
+    if (!match) {
+      match = await Word.findOne({ word: prefixRegex })
+        .sort({ wordNumber: 1 })
+        .select(fields);
+    }
+
+    // 3. Partial match on English word or Bangla meaning only
+    if (!match) {
+      match = await Word.findOne({
+        $or: [{ word: partialRegex }, { banglaMeaning: partialRegex }],
+      })
+        .sort({ wordNumber: 1 })
+        .select(fields);
+    }
+
+    return res.status(200).json({
+      success: true,
+      word: match || null,
+    });
+  } catch (error) {
+    console.error("Search words error:", error);
+    return res.status(500).json({
+      success: false,
+      message: "Failed to search vocabulary.",
+      error: error.message,
+    });
+  }
+};
+
 // Get a single word
 const getWordById = async (req, res) => {
   try {
@@ -599,6 +653,7 @@ const updateWordProgress = async (req, res) => {
 
 module.exports = {
   getAllWords,
+  searchWords,
   getWordById,
   getWordsByLessonAndDay,
   getDailyProgress,

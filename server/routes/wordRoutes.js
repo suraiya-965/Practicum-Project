@@ -4,6 +4,7 @@ const router = express.Router();
 
 const {
   getAllWords,
+  searchWords,
   getWordById,
   getWordsByLessonAndDay,
   getDailyProgress,
@@ -16,6 +17,9 @@ const { protect } = require("../middleware/auth");
 
 // Get all words
 router.get("/", getAllWords);
+
+// Search words by English or Bangla meaning (must be before /:id)
+router.get("/search", searchWords);
 
 // Get words by lesson and day
 router.get(

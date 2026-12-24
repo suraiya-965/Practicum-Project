@@ -302,18 +302,28 @@ const submitQuiz = async (req, res) => {
     // Clear active quiz session
     userProgress.activeQuiz = null;
 
-    // Unlock next lesson regardless of score
-    if (lessonNumber < 10) {
-      if (!userProgress.unlockedLessons.includes(lessonNumber + 1)) {
-        userProgress.unlockedLessons.push(lessonNumber + 1);
+    // Unlock next lesson: Lessons 6–10 require completed course payment
+    const nextLessonNumber = lessonNumber < 10 ? lessonNumber + 1 : null;
+    const requiresPaymentForNext =
+      nextLessonNumber !== null &&
+      nextLessonNumber >= 6 &&
+      !userProgress.hasPaid;
+
+    let unlockedNextLesson = false;
+
+    if (nextLessonNumber !== null && !requiresPaymentForNext) {
+      if (!userProgress.unlockedLessons.includes(nextLessonNumber)) {
+        userProgress.unlockedLessons.push(nextLessonNumber);
+        userProgress.unlockedLessons.sort((a, b) => a - b);
       }
 
       userProgress.currentLesson = Math.max(
         userProgress.currentLesson,
-        lessonNumber + 1
+        nextLessonNumber
       );
 
       userProgress.currentDay = 1;
+      unlockedNextLesson = true;
     }
 
     // Calculate aggregate score
@@ -355,9 +365,9 @@ const submitQuiz = async (req, res) => {
       percentage,
       isCompleted: true,
 
-      unlockedNextLesson: lessonNumber < 10,
-      nextLesson:
-        lessonNumber < 10 ? lessonNumber + 1 : null,
+      unlockedNextLesson,
+      nextLesson: unlockedNextLesson ? nextLessonNumber : null,
+      paymentRequired: requiresPaymentForNext,
 
       completedQuizCount: completedQuizzes.length,
       totalObtainedMarks,

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import ThemeToggle from "@/components/theme-toggle";
+import WordSearchModal from "@/components/word-search-modal";
 
 const API_URL = "http://localhost:5000/api";
 
@@ -24,6 +25,7 @@ const lessons = [
 interface LessonProgress {
   lessonNumber: number;
   isUnlocked: boolean;
+  requiresPayment?: boolean;
   completedDays: number;
   completedDayNumbers: number[];
   isQuizUnlocked: boolean;
@@ -35,6 +37,8 @@ interface LessonProgress {
 interface UserProgress {
   lessons: LessonProgress[];
   unlockedLessons: number[];
+  hasPaid?: boolean;
+  paymentRequiredForLesson6?: boolean;
   totalObtainedMarks: number;
   totalFullMarks: number;
   overallScore: number;
@@ -45,6 +49,7 @@ interface UserProgress {
 
 export default function LessonsPage() {
   const [profileOpen, setProfileOpen] = useState(false);
+  const [searchOpen, setSearchOpen] = useState(false);
   const [selectedLesson, setSelectedLesson] = useState(1);
 
   const [userProgress, setUserProgress] =
@@ -196,7 +201,7 @@ export default function LessonsPage() {
             </Link>
 
             <Link
-              href={`/quizzes/${selectedLesson}`}
+              href="/quizzes"
               className="rounded-xl border-2 border-blue-600 px-4 py-2.5 text-sm font-bold text-blue-600 transition hover:bg-blue-50 dark:border-blue-400 dark:text-blue-400 dark:hover:bg-slate-800 sm:px-6 sm:text-base"
             >
               Quizzes
@@ -205,6 +210,7 @@ export default function LessonsPage() {
             {/* Search */}
             <button
               type="button"
+              onClick={() => setSearchOpen(true)}
               aria-label="Search"
               className="flex h-10 w-10 items-center justify-center rounded-xl text-xl text-blue-600 transition hover:bg-blue-50 dark:text-blue-400 dark:hover:bg-slate-800"
             >
@@ -252,6 +258,10 @@ export default function LessonsPage() {
       </header>
 
       {/* MAIN CONTENT */}
+      <WordSearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+      />
       <section className="mx-auto max-w-[1500px] px-5 py-8 md:px-10 lg:px-14">
 
         {/* PAGE TITLE */}
@@ -327,6 +337,12 @@ export default function LessonsPage() {
               <p className="mt-1 text-sm text-slate-600 dark:text-slate-400">
                 Completed Quizzes: {userProgress.completedQuizCount}/10
               </p>
+              <Link
+                href="/quizzes"
+                className="mt-2 inline-block text-xs font-bold text-purple-700 hover:underline dark:text-purple-400"
+              >
+                View All Quizzes →
+              </Link>
             </div>
 
             <div className="text-left sm:text-right">
@@ -374,6 +390,32 @@ export default function LessonsPage() {
             )}
         </div>
 
+        {/* PAYMENT UNLOCK BANNER AFTER LESSON 5 */}
+        {userProgress.paymentRequiredForLesson6 && (
+          <div className="mb-8 flex flex-col justify-between gap-4 rounded-2xl border-2 border-amber-300 bg-gradient-to-r from-amber-50 via-orange-50 to-pink-50 p-5 shadow-sm dark:border-amber-700 dark:from-amber-950/40 dark:via-slate-900 dark:to-slate-900 sm:flex-row sm:items-center sm:p-6">
+            <div className="flex items-start gap-4">
+              <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-amber-100 text-2xl dark:bg-amber-950">
+                👑
+              </div>
+              <div>
+                <h2 className="text-lg font-extrabold text-[#10234d] dark:text-white">
+                  Unlock Lessons 6–10
+                </h2>
+                <p className="mt-1 text-sm text-slate-600 dark:text-slate-300">
+                  Great job completing Lesson 5! Complete a one-time payment (৳499) via bKash, Nagad, or Card to unlock Lesson 6 and continue through Lesson 10.
+                </p>
+              </div>
+            </div>
+
+            <Link
+              href="/payment"
+              className="w-fit shrink-0 rounded-full bg-gradient-to-r from-pink-600 to-blue-600 px-6 py-3 text-sm font-bold text-white shadow-md transition hover:opacity-95"
+            >
+              Proceed to Payment →
+            </Link>
+          </div>
+        )}
+
         {/* LESSON LAYOUT */}
         <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[320px_minmax(0,1fr)]">
 
@@ -400,50 +442,68 @@ export default function LessonsPage() {
                 const isQuizCompleted =
                   lessonProgress?.isQuizCompleted || false;
 
+                const requiresPayment =
+                  Boolean(lessonProgress?.requiresPayment);
+
                 return (
-                  <button
-                    type="button"
-                    key={lesson.id}
-                    disabled={!isUnlocked}
-                    onClick={() => {
-                      if (isUnlocked) {
-                        setSelectedLesson(lesson.id);
-                      }
-                    }}
-                    className={`flex w-full items-center justify-between gap-2 rounded-xl border-l-4 p-3 text-left transition ${
-                      isSelected
-                        ? "border-blue-600 bg-blue-50 dark:bg-slate-800"
-                        : isUnlocked
-                          ? "border-transparent bg-slate-50 hover:bg-blue-50 dark:bg-slate-950 dark:hover:bg-slate-800"
-                          : "cursor-not-allowed border-transparent bg-slate-100 opacity-60 dark:bg-slate-950"
-                    }`}
-                  >
-                    <div className="flex min-w-0 items-center gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-xl dark:bg-slate-800">
-                        {isUnlocked ? "📖" : "🔒"}
-                      </div>
-
-                      <div className="min-w-0">
-                        <h3 className="text-sm font-bold">
-                          Lesson {lesson.id}
-                        </h3>
-
-                        <p className="text-xs text-slate-600 dark:text-slate-400">
-                          Words {lesson.range}
-                        </p>
-                      </div>
-                    </div>
-
-                    {isUnlocked ? (
-                      <span className="shrink-0 rounded-full bg-green-100 px-2.5 py-1 text-[10px] font-bold text-green-700 dark:bg-green-950 dark:text-green-400">
-                        {isQuizCompleted ? "✓ Completed" : "✓ Available"}
-                      </span>
-                    ) : (
-                      <span className="shrink-0 rounded-full bg-slate-200 px-2.5 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-400">
-                        🔒 Locked
-                      </span>
+                  <div key={lesson.id}>
+                    {lesson.id === 6 && !userProgress.hasPaid && (
+                      <Link
+                        href="/payment"
+                        className="my-3 flex items-center justify-between gap-2 rounded-xl border border-amber-300 bg-amber-50 px-3 py-2.5 text-xs font-bold text-amber-800 transition hover:bg-amber-100 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300"
+                      >
+                        <span>👑 Lessons 6–10 (৳499)</span>
+                        <span className="underline">Unlock →</span>
+                      </Link>
                     )}
-                  </button>
+
+                    <button
+                      type="button"
+                      disabled={!isUnlocked}
+                      onClick={() => {
+                        if (isUnlocked) {
+                          setSelectedLesson(lesson.id);
+                        }
+                      }}
+                      className={`flex w-full items-center justify-between gap-2 rounded-xl border-l-4 p-3 text-left transition ${
+                        isSelected
+                          ? "border-blue-600 bg-blue-50 dark:bg-slate-800"
+                          : isUnlocked
+                            ? "border-transparent bg-slate-50 hover:bg-blue-50 dark:bg-slate-950 dark:hover:bg-slate-800"
+                            : "cursor-not-allowed border-transparent bg-slate-100 opacity-60 dark:bg-slate-950"
+                      }`}
+                    >
+                      <div className="flex min-w-0 items-center gap-3">
+                        <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-blue-100 text-xl dark:bg-slate-800">
+                          {isUnlocked ? "📖" : "🔒"}
+                        </div>
+
+                        <div className="min-w-0">
+                          <h3 className="text-sm font-bold">
+                            Lesson {lesson.id}
+                          </h3>
+
+                          <p className="text-xs text-slate-600 dark:text-slate-400">
+                            Words {lesson.range}
+                          </p>
+                        </div>
+                      </div>
+
+                      {isUnlocked ? (
+                        <span className="shrink-0 rounded-full bg-green-100 px-2.5 py-1 text-[10px] font-bold text-green-700 dark:bg-green-950 dark:text-green-400">
+                          {isQuizCompleted ? "✓ Completed" : "✓ Available"}
+                        </span>
+                      ) : requiresPayment ? (
+                        <span className="shrink-0 rounded-full bg-amber-100 px-2.5 py-1 text-[10px] font-bold text-amber-800 dark:bg-amber-950 dark:text-amber-300">
+                          👑 Pay
+                        </span>
+                      ) : (
+                        <span className="shrink-0 rounded-full bg-slate-200 px-2.5 py-1 text-[10px] font-bold text-slate-600 dark:bg-slate-800 dark:text-slate-400">
+                          🔒 Locked
+                        </span>
+                      )}
+                    </button>
+                  </div>
                 );
               })}
             </div>
@@ -606,7 +666,7 @@ export default function LessonsPage() {
                 </span>
               ) : currentLessonProgress?.isQuizUnlocked ? (
                 <Link
-                  href={`/quizzes/${currentLesson.id}`}
+                  href={`/lessons/quiz/${currentLesson.id}`}
                   className="w-fit shrink-0 rounded-full bg-green-600 px-5 py-3 text-sm font-bold text-white transition hover:bg-green-700"
                 >
                   ✓ Start 20-Question Quiz

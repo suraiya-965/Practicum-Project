@@ -1,5 +1,6 @@
 
-require("dotenv").config();
+const path = require("path");
+require("dotenv").config({ path: path.join(__dirname, ".env") });
 
 const express = require("express");
 const cors = require("cors");
@@ -11,6 +12,7 @@ const userRoutes = require("./routes/userRoutes");
 const wordRoutes = require("./routes/wordRoutes");
 const quizRoutes = require("./routes/quizRoutes");
 const geminiRoutes = require("./routes/geminiRoutes");
+const paymentRoutes = require("./routes/paymentRoutes");
 
 const app = express();
 
@@ -29,6 +31,7 @@ app.use("/api/users", userRoutes);
 app.use("/api/words", wordRoutes);
 app.use("/api/quiz", quizRoutes);
 app.use("/api/gemini", geminiRoutes);
+app.use("/api/payment", paymentRoutes);
 
 // Start Server
 const PORT = process.env.PORT || 5000;

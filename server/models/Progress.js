@@ -201,6 +201,23 @@ const progressSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+
+    // Course payment status (required to unlock Lessons 6–10)
+    hasPaid: {
+      type: Boolean,
+      default: false,
+    },
+
+    paymentId: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "Payment",
+      default: null,
+    },
+
+    paidAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,

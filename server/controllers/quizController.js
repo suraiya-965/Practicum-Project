@@ -1,7 +1,14 @@
 
+const crypto = require("crypto");
 const mongoose = require("mongoose");
 const Word = require("../models/Word");
 const Progress = require("../models/Progress");
+
+const generateCertificateId = () => {
+  const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+  const randomPart = crypto.randomBytes(3).toString("hex").toUpperCase();
+  return `EJ-CERT-${datePart}-${randomPart}`;
+};
 
 // Fisher-Yates shuffle
 const shuffle = (array) => {
@@ -351,9 +358,14 @@ const submitQuiz = async (req, res) => {
       lessonNumber === 10 &&
       completedQuizzes.length === 10;
 
-    // Certificate eligibility
+    // Certificate eligibility (requires all 10 quizzes, >=70% overall, and paid access)
     const certificateEligible =
-      courseCompleted && overallScore >= 70;
+      courseCompleted && overallScore >= 70 && Boolean(userProgress.hasPaid);
+
+    if (certificateEligible && !userProgress.certificateId) {
+      userProgress.certificateId = generateCertificateId();
+      userProgress.certificateIssuedAt = new Date();
+    }
 
     await userProgress.save();
 
@@ -376,6 +388,8 @@ const submitQuiz = async (req, res) => {
 
       courseCompleted,
       certificateEligible,
+      certificateId: userProgress.certificateId || null,
+      certificateIssuedAt: userProgress.certificateIssuedAt || null,
     });
   } catch (error) {
     console.error("Submit quiz error:", error);

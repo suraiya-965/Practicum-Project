@@ -45,3 +45,18 @@ body {
 .rotate-y-180 {
   transform: rotateY(180deg);
 }
+
+/* Clean landscape PDF/print layout for Certificate page */
+@media print {
+  @page {
+    size: landscape;
+    margin: 0.4in;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}

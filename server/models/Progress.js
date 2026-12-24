@@ -218,6 +218,17 @@ const progressSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+
+    // Issued certificate metadata (set once when eligible)
+    certificateId: {
+      type: String,
+      default: null,
+    },
+
+    certificateIssuedAt: {
+      type: Date,
+      default: null,
+    },
   },
   {
     timestamps: true,

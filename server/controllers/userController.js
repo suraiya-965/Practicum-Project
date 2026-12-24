@@ -1,8 +1,15 @@
+const crypto = require("crypto");
 const bcrypt = require("bcryptjs");
 const User = require("../models/User");
 const Progress = require("../models/Progress");
 const UserWord = require("../models/UserWord");
 const Payment = require("../models/Payment");
+
+const generateCertificateId = () => {
+  const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, "");
+  const randomPart = crypto.randomBytes(3).toString("hex").toUpperCase();
+  return `EJ-CERT-${datePart}-${randomPart}`;
+};
 
 // Get Logged-in User Profile + real learning/payment summary stats
 const getUserProfile = async (req, res) => {
@@ -59,7 +66,9 @@ const getUserProfile = async (req, res) => {
       completedQuizzes.length === 10 &&
       finalQuizzes.some((quiz) => quiz.lessonNumber === 10 && quiz.isCompleted);
 
-    const certificateEligible = courseCompleted && overallScore >= 70;
+    const hasPaid = Boolean(progress?.hasPaid);
+    const certificateEligible =
+      courseCompleted && overallScore >= 70 && hasPaid;
 
     const weakWords = weakWordDocs
       .filter((item) => item.word && typeof item.word === "object")
@@ -89,7 +98,9 @@ const getUserProfile = async (req, res) => {
         currentDay: progress?.currentDay || 1,
         courseCompleted,
         certificateEligible,
-        hasPaid: Boolean(progress?.hasPaid),
+        certificateId: progress?.certificateId || null,
+        certificateIssuedAt: progress?.certificateIssuedAt || null,
+        hasPaid,
         paidAt: progress?.paidAt || null,
       },
       weakWords,
@@ -433,12 +444,26 @@ const getUserProgress = async (req, res) => {
     const overallScore =
       totalFullMarks > 0 ? (totalObtainedMarks / totalFullMarks) * 100 : 0;
 
-    const courseCompleted = finalQuizzes.some(
-      (quiz) => quiz.lessonNumber === 10 && quiz.isCompleted
-    );
+    const courseCompleted =
+      completedQuizzes.length === 10 &&
+      finalQuizzes.some(
+        (quiz) => quiz.lessonNumber === 10 && quiz.isCompleted
+      );
 
     const certificateEligible =
-      courseCompleted && completedQuizzes.length === 10 && overallScore >= 70;
+      courseCompleted && overallScore >= 70 && hasPaid;
+
+    // Persist a unique certificate ID once eligible
+    let certificateId = progress?.certificateId || null;
+    let certificateIssuedAt = progress?.certificateIssuedAt || null;
+
+    if (certificateEligible && progress && !certificateId) {
+      certificateId = generateCertificateId();
+      certificateIssuedAt = new Date();
+      progress.certificateId = certificateId;
+      progress.certificateIssuedAt = certificateIssuedAt;
+      await progress.save();
+    }
 
     const lesson5QuizCompleted = finalQuizzes.some(
       (quiz) => quiz.lessonNumber === 5 && quiz.isCompleted
@@ -493,6 +518,8 @@ const getUserProgress = async (req, res) => {
       // Course completion and certificate
       courseCompleted,
       certificateEligible,
+      certificateId,
+      certificateIssuedAt,
     });
   } catch (error) {
     console.error("Get progress error:", error);

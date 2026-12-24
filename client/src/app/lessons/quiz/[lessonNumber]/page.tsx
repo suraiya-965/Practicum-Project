@@ -308,10 +308,10 @@ export default function QuizPage() {
             </Link>
           ) : (
             <Link
-              href="/dashboard"
-              className="mt-7 inline-block w-full rounded-xl bg-blue-600 px-7 py-4 font-bold text-white transition hover:bg-blue-700"
+              href="/certificate"
+              className="mt-7 inline-block w-full rounded-xl bg-gradient-to-r from-amber-500 to-blue-600 px-7 py-4 font-bold text-white transition hover:opacity-95"
             >
-              Go to Dashboard →
+              🎓 View Your Certificate / Result →
             </Link>
           )}
         </div>

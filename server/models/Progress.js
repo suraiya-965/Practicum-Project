@@ -229,6 +229,12 @@ const progressSchema = new mongoose.Schema(
       type: Date,
       default: null,
     },
+
+    certificateStatus: {
+      type: String,
+      enum: ["pending", "issued", "revoked"],
+      default: "pending",
+    },
   },
   {
     timestamps: true,

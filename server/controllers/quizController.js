@@ -3,6 +3,7 @@ const crypto = require("crypto");
 const mongoose = require("mongoose");
 const Word = require("../models/Word");
 const Progress = require("../models/Progress");
+const QuizQuestion = require("../models/QuizQuestion");
 
 const generateCertificateId = () => {
   const datePart = new Date().toISOString().slice(0, 10).replace(/-/g, "");
@@ -89,49 +90,79 @@ const generateQuiz = async (req, res) => {
       });
     }
 
-    // Get all lesson words
-    const words = await Word.find({
-      lessonNumber,
-    }).select("_id word banglaMeaning");
+    // Get active admin-managed custom questions + lesson words
+    const [customQuestions, words] = await Promise.all([
+      QuizQuestion.find({ lessonNumber, isActive: true }).lean(),
+      Word.find({ lessonNumber }).select("_id word banglaMeaning"),
+    ]);
 
-    if (words.length !== 100) {
+    if (customQuestions.length < 20 && words.length !== 100) {
       return res.status(400).json({
-        message: "This lesson must contain exactly 100 words.",
+        message: "This lesson must contain 100 words or 20 custom questions.",
       });
     }
 
-    // Select 20 random questions
-    const selectedWords = shuffle(words).slice(0, 20);
+    // Prioritize custom admin questions (up to 20), then fill remaining slots from lesson words
+    const selectedCustom = shuffle(customQuestions).slice(0, 20);
+    const remainingSlots = 20 - selectedCustom.length;
 
-    const sessionQuestions = [];
+    const customQuestionItems = selectedCustom.map((cq) => {
+      const correctOpt = cq.options[cq.correctOptionIndex];
+      const shuffledOptions = shuffle(cq.options);
 
-    const publicQuestions = selectedWords.map((word, index) => {
+      return {
+        session: {
+          wordId: cq._id,
+          correctOptionId: correctOpt._id,
+          allowedOptionIds: cq.options.map((opt) => opt._id),
+        },
+        publicQuestion: {
+          wordId: cq._id.toString(),
+          question: cq.question,
+          isCustom: true,
+          options: shuffledOptions.map((opt) => ({
+            optionId: opt._id.toString(),
+            meaning: opt.text,
+          })),
+        },
+      };
+    });
+
+    const selectedWords =
+      remainingSlots > 0 ? shuffle(words).slice(0, remainingSlots) : [];
+
+    const wordQuestionItems = selectedWords.map((word) => {
       const distractors = shuffle(
-        words.filter(
-          (item) => item._id.toString() !== word._id.toString()
-        )
+        words.filter((item) => item._id.toString() !== word._id.toString())
       ).slice(0, 3);
 
       const optionWords = shuffle([word, ...distractors]);
 
-      const options = optionWords.map((item) => ({
-        optionId: item._id.toString(),
-        meaning: item.banglaMeaning,
-      }));
-
-      sessionQuestions.push({
-        wordId: word._id,
-        correctOptionId: word._id,
-        allowedOptionIds: optionWords.map((item) => item._id),
-      });
-
       return {
-        questionNumber: index + 1,
-        wordId: word._id.toString(),
-        question: word.word,
-        options,
+        session: {
+          wordId: word._id,
+          correctOptionId: word._id,
+          allowedOptionIds: optionWords.map((item) => item._id),
+        },
+        publicQuestion: {
+          wordId: word._id.toString(),
+          question: word.word,
+          isCustom: false,
+          options: optionWords.map((item) => ({
+            optionId: item._id.toString(),
+            meaning: item.banglaMeaning,
+          })),
+        },
       };
     });
+
+    const combinedItems = shuffle([...customQuestionItems, ...wordQuestionItems]);
+
+    const sessionQuestions = combinedItems.map((item) => item.session);
+    const publicQuestions = combinedItems.map((item, index) => ({
+      questionNumber: index + 1,
+      ...item.publicQuestion,
+    }));
 
     // Save active quiz session
     userProgress.activeQuiz = {
@@ -360,11 +391,15 @@ const submitQuiz = async (req, res) => {
 
     // Certificate eligibility (requires all 10 quizzes, >=70% overall, and paid access)
     const certificateEligible =
-      courseCompleted && overallScore >= 70 && Boolean(userProgress.hasPaid);
+      courseCompleted &&
+      overallScore >= 70 &&
+      Boolean(userProgress.hasPaid) &&
+      userProgress.certificateStatus !== "revoked";
 
     if (certificateEligible && !userProgress.certificateId) {
       userProgress.certificateId = generateCertificateId();
       userProgress.certificateIssuedAt = new Date();
+      userProgress.certificateStatus = "issued";
     }
 
     await userProgress.save();

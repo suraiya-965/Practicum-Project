@@ -109,6 +109,19 @@ const loginUser = async (req, res) => {
       });
     }
 
+    // Keep Student and Admin roles strictly separated
+    if (user.role !== "student") {
+      return res.status(403).json({
+        message: "Admin accounts must sign in through the Admin Login portal.",
+      });
+    }
+
+    if (user.isSuspended) {
+      return res.status(403).json({
+        message: "Your account has been suspended. Please contact the administrator.",
+      });
+    }
+
     // Generate token
     const token = generateToken(user);
 

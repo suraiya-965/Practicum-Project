@@ -9,18 +9,18 @@ const {
   getUserProgress,
 } = require("../controllers/userController");
 
-const { protect } = require("../middleware/auth");
+const { protect, studentOnly } = require("../middleware/auth");
 
-// Get Logged-in User Profile & Summary Stats
-router.get("/profile", protect, getUserProfile);
+// Get Logged-in Student Profile & Summary Stats
+router.get("/profile", protect, studentOnly, getUserProfile);
 
-// Update Logged-in User Profile (name)
-router.put("/profile", protect, updateUserProfile);
+// Update Logged-in Student Profile (name)
+router.put("/profile", protect, studentOnly, updateUserProfile);
 
-// Change Logged-in User Password
-router.put("/password", protect, changePassword);
+// Change Logged-in Student Password
+router.put("/password", protect, studentOnly, changePassword);
 
-// Get Logged-in User Learning Progress
-router.get("/progress", protect, getUserProgress);
+// Get Logged-in Student Learning Progress
+router.get("/progress", protect, studentOnly, getUserProgress);
 
 module.exports = router;

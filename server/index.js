@@ -13,6 +13,7 @@ const wordRoutes = require("./routes/wordRoutes");
 const quizRoutes = require("./routes/quizRoutes");
 const geminiRoutes = require("./routes/geminiRoutes");
 const paymentRoutes = require("./routes/paymentRoutes");
+const adminRoutes = require("./routes/adminRoutes");
 
 const app = express();
 
@@ -32,6 +33,7 @@ app.use("/api/words", wordRoutes);
 app.use("/api/quiz", quizRoutes);
 app.use("/api/gemini", geminiRoutes);
 app.use("/api/payment", paymentRoutes);
+app.use("/api/admin", adminRoutes);
 
 // Start Server
 const PORT = process.env.PORT || 5000;

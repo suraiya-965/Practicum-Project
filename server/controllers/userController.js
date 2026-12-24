@@ -67,8 +67,9 @@ const getUserProfile = async (req, res) => {
       finalQuizzes.some((quiz) => quiz.lessonNumber === 10 && quiz.isCompleted);
 
     const hasPaid = Boolean(progress?.hasPaid);
+    const isRevoked = progress?.certificateStatus === "revoked";
     const certificateEligible =
-      courseCompleted && overallScore >= 70 && hasPaid;
+      courseCompleted && overallScore >= 70 && hasPaid && !isRevoked;
 
     const weakWords = weakWordDocs
       .filter((item) => item.word && typeof item.word === "object")
@@ -450,8 +451,9 @@ const getUserProgress = async (req, res) => {
         (quiz) => quiz.lessonNumber === 10 && quiz.isCompleted
       );
 
+    const isRevoked = progress?.certificateStatus === "revoked";
     const certificateEligible =
-      courseCompleted && overallScore >= 70 && hasPaid;
+      courseCompleted && overallScore >= 70 && hasPaid && !isRevoked;
 
     // Persist a unique certificate ID once eligible
     let certificateId = progress?.certificateId || null;
@@ -462,6 +464,10 @@ const getUserProgress = async (req, res) => {
       certificateIssuedAt = new Date();
       progress.certificateId = certificateId;
       progress.certificateIssuedAt = certificateIssuedAt;
+      progress.certificateStatus = "issued";
+      await progress.save();
+    } else if (certificateEligible && progress && progress.certificateStatus === "pending") {
+      progress.certificateStatus = "issued";
       await progress.save();
     }
 

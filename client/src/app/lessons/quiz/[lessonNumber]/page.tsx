@@ -14,6 +14,7 @@ interface Question {
   questionNumber: number;
   wordId: string;
   question: string;
+  isCustom?: boolean;
   options: QuizOption[];
 }
 
@@ -407,10 +408,18 @@ export default function QuizPage() {
             </div>
 
             <h2 className="mt-9 text-center text-sm font-semibold text-slate-500 dark:text-slate-400">
-              What is the Bangla meaning of this word?
+              {currentQuestion.isCustom
+                ? "Choose the correct answer:"
+                : "What is the Bangla meaning of this word?"}
             </h2>
 
-            <h3 className="mt-5 break-words text-center text-4xl font-extrabold text-[#10234d] dark:text-white sm:text-5xl">
+            <h3
+              className={`mt-5 break-words text-center font-extrabold text-[#10234d] dark:text-white ${
+                currentQuestion.isCustom
+                  ? "text-2xl sm:text-3xl"
+                  : "text-4xl sm:text-5xl"
+              }`}
+            >
               {currentQuestion.question}
             </h3>
 

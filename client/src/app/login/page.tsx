@@ -238,6 +238,16 @@ export default function LoginPage() {
               </Link>
             </p>
 
+            <p className="mt-3 text-center text-xs text-slate-500 dark:text-slate-400">
+              Are you an administrator?{" "}
+              <Link
+                href="/admin/login"
+                className="font-bold text-indigo-600 hover:underline dark:text-indigo-400"
+              >
+                Admin Portal →
+              </Link>
+            </p>
+
           </div>
         </div>
       </section>

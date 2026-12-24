@@ -52,6 +52,29 @@ const paymentSchema = new mongoose.Schema(
       default: "completed",
     },
 
+    verificationStatus: {
+      type: String,
+      enum: ["pending", "verified", "rejected"],
+      default: "verified",
+    },
+
+    verifiedBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "User",
+      default: null,
+    },
+
+    verifiedAt: {
+      type: Date,
+      default: null,
+    },
+
+    adminNote: {
+      type: String,
+      default: "",
+      trim: true,
+    },
+
     paidAt: {
       type: Date,
       default: Date.now,
